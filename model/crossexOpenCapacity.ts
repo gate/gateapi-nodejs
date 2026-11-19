@@ -9,7 +9,9 @@
  * Do not edit the class manually.
  */
 
-import { BigNumber } from 'bignumber.js';
+// Bind the CommonJS export as a type so emitted declarations retain its module.
+// A named value import can disappear and leave BigNumber dependent on a global.
+import type BigNumber = require('bignumber.js');
 
 export class CrossexOpenCapacity {
     /**

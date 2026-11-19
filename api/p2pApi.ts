@@ -33,12 +33,14 @@ import { P2pMerchantUserInfoResponse } from '../model/p2pMerchantUserInfoRespons
 import { P2pMerchantWorkHoursResponse } from '../model/p2pMerchantWorkHoursResponse';
 import { P2pMyAdsListResponse } from '../model/p2pMyAdsListResponse';
 import { P2pPaymentMethodsResponse } from '../model/p2pPaymentMethodsResponse';
+import { P2pPreUploadChatFileResponse } from '../model/p2pPreUploadChatFileResponse';
 import { P2pSendChatMessageResponse } from '../model/p2pSendChatMessageResponse';
 import { P2pTransactionActionResponse } from '../model/p2pTransactionActionResponse';
 import { P2pTransactionDetailResponse } from '../model/p2pTransactionDetailResponse';
 import { P2pTransactionListResponse } from '../model/p2pTransactionListResponse';
 import { P2pUploadChatFileResponse } from '../model/p2pUploadChatFileResponse';
 import { PlaceBizPushOrder } from '../model/placeBizPushOrder';
+import { PreUploadChatFileRequest } from '../model/preUploadChatFileRequest';
 import { SendChatMessageRequest } from '../model/sendChatMessageRequest';
 import { SetMerchantWorkHoursRequest } from '../model/setMerchantWorkHoursRequest';
 import { UploadChatFile } from '../model/uploadChatFile';
@@ -62,7 +64,7 @@ export class P2pApi {
     }
 
     /**
-     * To query the spot account balance, use the Spot API [`GET /spot/accounts`](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+     * To query the spot account balance, use the Spot API [`GET /spot/accounts`](/apiv4/en/spot/#list-spot-trading-accounts).
      * @summary Get account information
      */
     public async p2pMerchantAccountGetUserInfo(): Promise<{
@@ -717,7 +719,7 @@ export class P2pApi {
     }
 
     /**
-     *
+     * This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
      * @summary Upload chat file
      * @param uploadChatFile
      */
@@ -753,5 +755,44 @@ export class P2pApi {
 
         const authSettings = ['apiv4'];
         return this.client.request<P2pUploadChatFileResponse>(config, 'P2pUploadChatFileResponse', authSettings);
+    }
+
+    /**
+     * Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type=1 and the returned file_key as message.
+     * @summary Pre-upload chat file
+     * @param preUploadChatFileRequest
+     */
+    public async p2pMerchantChatPreUploadChatFile(
+        preUploadChatFileRequest: PreUploadChatFileRequest,
+    ): Promise<{ response: AxiosResponse; body: P2pPreUploadChatFileResponse }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/p2p/merchant/chat/pre_upload_chat_file';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        // verify required parameter 'preUploadChatFileRequest' is not null or undefined
+        if (preUploadChatFileRequest === null || preUploadChatFileRequest === undefined) {
+            throw new Error(
+                'Required parameter preUploadChatFileRequest was null or undefined when calling p2pMerchantChatPreUploadChatFile.',
+            );
+        }
+
+        const config: AxiosRequestConfig = {
+            method: 'POST',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+            data: ObjectSerializer.serialize(preUploadChatFileRequest, 'PreUploadChatFileRequest'),
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<P2pPreUploadChatFileResponse>(config, 'P2pPreUploadChatFileResponse', authSettings);
     }
 }

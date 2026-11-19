@@ -254,7 +254,6 @@ export * from './earnFixedTermPreRedeemRequest';
 export * from './eligibility';
 export * from './eligibilityResponse';
 export * from './eligibilityResponseAllOf';
-export * from './errCodeMsg';
 export * from './errorResponse';
 export * from './evaluateItem';
 export * from './evaluateResp';
@@ -280,29 +279,8 @@ export * from './fixedTermProductInfo';
 export * from './fixedTermProductSimple';
 export * from './flashSwapCurrencyPair';
 export * from './flashSwapErrorResponse';
-export * from './flashSwapMultiCurrencyCreateParam';
-export * from './flashSwapMultiCurrencyManyToOneOrderCreateReq';
-export * from './flashSwapMultiCurrencyManyToOneOrderCreateResp';
-export * from './flashSwapMultiCurrencyManyToOneOrderCreateRespData';
-export * from './flashSwapMultiCurrencyManyToOneOrderPreviewReq';
-export * from './flashSwapMultiCurrencyManyToOneOrderPreviewResp';
-export * from './flashSwapMultiCurrencyManyToOneOrderPreviewRespData';
-export * from './flashSwapMultiCurrencyOneToManyOrderCreateReq';
-export * from './flashSwapMultiCurrencyOneToManyOrderCreateResp';
-export * from './flashSwapMultiCurrencyOneToManyOrderCreateRespData';
-export * from './flashSwapMultiCurrencyOneToManyOrderPreviewReq';
-export * from './flashSwapMultiCurrencyOneToManyOrderPreviewResp';
-export * from './flashSwapMultiCurrencyOneToManyOrderPreviewRespData';
-export * from './flashSwapMultiCurrencyOrder';
-export * from './flashSwapMultiCurrencyPreviewOrder';
-export * from './flashSwapMultiCurrencyPreviewParam';
 export * from './flashSwapOrder';
-export * from './flashSwapOrderCreateReq';
-export * from './flashSwapOrderCreateResp';
-export * from './flashSwapOrderCreateRespData';
 export * from './flashSwapOrderPreview';
-export * from './flashSwapOrderPreviewResp';
-export * from './flashSwapOrderPreviewRespData';
 export * from './flashSwapOrderRequest';
 export * from './flashSwapPreviewRequest';
 export * from './flashSwapV1CurrencyPair';
@@ -565,6 +543,8 @@ export * from './p2pMyAdsListResult';
 export * from './p2pPaymentMethodAccount';
 export * from './p2pPaymentMethodGroup';
 export * from './p2pPaymentMethodsResponse';
+export * from './p2pPreUploadChatFileResponse';
+export * from './p2pPreUploadChatFileResult';
 export * from './p2pSendChatMessageResponse';
 export * from './p2pSendChatMessageResult';
 export * from './p2pTransactionActionResponse';
@@ -613,6 +593,7 @@ export * from './positionListData';
 export * from './positionListDataList';
 export * from './positionListItem';
 export * from './positionTimerange';
+export * from './preUploadChatFileRequest';
 export * from './previewFromParam';
 export * from './previewOrder';
 export * from './previewOrderDetail';
@@ -658,6 +639,73 @@ export * from './spotPovOrderCreator';
 export * from './spotPricePutOrder';
 export * from './spotPriceTrigger';
 export * from './spotPriceTriggeredOrder';
+export * from './stockOptionApiResponse';
+export * from './stockOptionCancelAllOrdersRequest';
+export * from './stockOptionCancelAllOrdersResponse';
+export * from './stockOptionCancelAllOrdersResponseAllOf';
+export * from './stockOptionCancelAllOrdersResult';
+export * from './stockOptionCancelOrderResponse';
+export * from './stockOptionCancelOrderResponseAllOf';
+export * from './stockOptionCancelOrderResult';
+export * from './stockOptionClosePositionRequest';
+export * from './stockOptionClosePositionResponse';
+export * from './stockOptionClosePositionResponseAllOf';
+export * from './stockOptionClosePositionResult';
+export * from './stockOptionConfig';
+export * from './stockOptionConfigResponse';
+export * from './stockOptionConfigResponseAllOf';
+export * from './stockOptionContractList';
+export * from './stockOptionContractListItem';
+export * from './stockOptionContractListResponse';
+export * from './stockOptionContractListResponseAllOf';
+export * from './stockOptionExpirationList';
+export * from './stockOptionExpirationListItem';
+export * from './stockOptionExpirationListResponse';
+export * from './stockOptionExpirationListResponseAllOf';
+export * from './stockOptionOptionChain';
+export * from './stockOptionOptionChainItem';
+export * from './stockOptionOptionChainResponse';
+export * from './stockOptionOptionChainResponseAllOf';
+export * from './stockOptionOptionType';
+export * from './stockOptionOrderBook';
+export * from './stockOptionOrderBookItem';
+export * from './stockOptionOrderBookResponse';
+export * from './stockOptionOrderBookResponseAllOf';
+export * from './stockOptionOrderDetail';
+export * from './stockOptionOrderDetailResponse';
+export * from './stockOptionOrderDetailResponseAllOf';
+export * from './stockOptionOrderHistory';
+export * from './stockOptionOrderHistoryListItem';
+export * from './stockOptionOrderHistoryResponse';
+export * from './stockOptionOrderHistoryResponseAllOf';
+export * from './stockOptionOrderList';
+export * from './stockOptionOrderListItem';
+export * from './stockOptionOrderListResponse';
+export * from './stockOptionOrderListResponseAllOf';
+export * from './stockOptionOrderListSide';
+export * from './stockOptionOrderSide';
+export * from './stockOptionOrderType';
+export * from './stockOptionPositionList';
+export * from './stockOptionPositionListItem';
+export * from './stockOptionPositionListResponse';
+export * from './stockOptionPositionListResponseAllOf';
+export * from './stockOptionPositionPnlPriceType';
+export * from './stockOptionPutOrderRequest';
+export * from './stockOptionPutOrderResponse';
+export * from './stockOptionPutOrderResponseAllOf';
+export * from './stockOptionPutOrderResult';
+export * from './stockOptionSymbolList';
+export * from './stockOptionSymbolListItem';
+export * from './stockOptionSymbolListItemDescs';
+export * from './stockOptionSymbolListResponse';
+export * from './stockOptionSymbolListResponseAllOf';
+export * from './stockOptionTimeInForce';
+export * from './stockOptionTradeMode';
+export * from './stockOptionTradeStatus';
+export * from './stockOptionUpdateOrderRequest';
+export * from './stockOptionUpdateOrderResponse';
+export * from './stockOptionUpdateOrderResponseAllOf';
+export * from './stockOptionUpdateOrderResult';
 export * from './stopAllChaseOrdersReq';
 export * from './stopAllChaseOrdersResp';
 export * from './stopAllTrailOrders';
@@ -1060,7 +1108,6 @@ import { EarnFixedTermPreRedeemRequest } from './earnFixedTermPreRedeemRequest';
 import { Eligibility } from './eligibility';
 import { EligibilityResponse } from './eligibilityResponse';
 import { EligibilityResponseAllOf } from './eligibilityResponseAllOf';
-import { ErrCodeMsg } from './errCodeMsg';
 import { ErrorResponse } from './errorResponse';
 import { EvaluateItem } from './evaluateItem';
 import { EvaluateResp } from './evaluateResp';
@@ -1086,29 +1133,8 @@ import { FixedTermProductInfo } from './fixedTermProductInfo';
 import { FixedTermProductSimple } from './fixedTermProductSimple';
 import { FlashSwapCurrencyPair } from './flashSwapCurrencyPair';
 import { FlashSwapErrorResponse } from './flashSwapErrorResponse';
-import { FlashSwapMultiCurrencyCreateParam } from './flashSwapMultiCurrencyCreateParam';
-import { FlashSwapMultiCurrencyManyToOneOrderCreateReq } from './flashSwapMultiCurrencyManyToOneOrderCreateReq';
-import { FlashSwapMultiCurrencyManyToOneOrderCreateResp } from './flashSwapMultiCurrencyManyToOneOrderCreateResp';
-import { FlashSwapMultiCurrencyManyToOneOrderCreateRespData } from './flashSwapMultiCurrencyManyToOneOrderCreateRespData';
-import { FlashSwapMultiCurrencyManyToOneOrderPreviewReq } from './flashSwapMultiCurrencyManyToOneOrderPreviewReq';
-import { FlashSwapMultiCurrencyManyToOneOrderPreviewResp } from './flashSwapMultiCurrencyManyToOneOrderPreviewResp';
-import { FlashSwapMultiCurrencyManyToOneOrderPreviewRespData } from './flashSwapMultiCurrencyManyToOneOrderPreviewRespData';
-import { FlashSwapMultiCurrencyOneToManyOrderCreateReq } from './flashSwapMultiCurrencyOneToManyOrderCreateReq';
-import { FlashSwapMultiCurrencyOneToManyOrderCreateResp } from './flashSwapMultiCurrencyOneToManyOrderCreateResp';
-import { FlashSwapMultiCurrencyOneToManyOrderCreateRespData } from './flashSwapMultiCurrencyOneToManyOrderCreateRespData';
-import { FlashSwapMultiCurrencyOneToManyOrderPreviewReq } from './flashSwapMultiCurrencyOneToManyOrderPreviewReq';
-import { FlashSwapMultiCurrencyOneToManyOrderPreviewResp } from './flashSwapMultiCurrencyOneToManyOrderPreviewResp';
-import { FlashSwapMultiCurrencyOneToManyOrderPreviewRespData } from './flashSwapMultiCurrencyOneToManyOrderPreviewRespData';
-import { FlashSwapMultiCurrencyOrder } from './flashSwapMultiCurrencyOrder';
-import { FlashSwapMultiCurrencyPreviewOrder } from './flashSwapMultiCurrencyPreviewOrder';
-import { FlashSwapMultiCurrencyPreviewParam } from './flashSwapMultiCurrencyPreviewParam';
 import { FlashSwapOrder } from './flashSwapOrder';
-import { FlashSwapOrderCreateReq } from './flashSwapOrderCreateReq';
-import { FlashSwapOrderCreateResp } from './flashSwapOrderCreateResp';
-import { FlashSwapOrderCreateRespData } from './flashSwapOrderCreateRespData';
 import { FlashSwapOrderPreview } from './flashSwapOrderPreview';
-import { FlashSwapOrderPreviewResp } from './flashSwapOrderPreviewResp';
-import { FlashSwapOrderPreviewRespData } from './flashSwapOrderPreviewRespData';
 import { FlashSwapOrderRequest } from './flashSwapOrderRequest';
 import { FlashSwapPreviewRequest } from './flashSwapPreviewRequest';
 import { FlashSwapV1CurrencyPair } from './flashSwapV1CurrencyPair';
@@ -1371,6 +1397,8 @@ import { P2pMyAdsListResult } from './p2pMyAdsListResult';
 import { P2pPaymentMethodAccount } from './p2pPaymentMethodAccount';
 import { P2pPaymentMethodGroup } from './p2pPaymentMethodGroup';
 import { P2pPaymentMethodsResponse } from './p2pPaymentMethodsResponse';
+import { P2pPreUploadChatFileResponse } from './p2pPreUploadChatFileResponse';
+import { P2pPreUploadChatFileResult } from './p2pPreUploadChatFileResult';
 import { P2pSendChatMessageResponse } from './p2pSendChatMessageResponse';
 import { P2pSendChatMessageResult } from './p2pSendChatMessageResult';
 import { P2pTransactionActionResponse } from './p2pTransactionActionResponse';
@@ -1419,6 +1447,7 @@ import { PositionListData } from './positionListData';
 import { PositionListDataList } from './positionListDataList';
 import { PositionListItem } from './positionListItem';
 import { PositionTimerange } from './positionTimerange';
+import { PreUploadChatFileRequest } from './preUploadChatFileRequest';
 import { PreviewFromParam } from './previewFromParam';
 import { PreviewOrder } from './previewOrder';
 import { PreviewOrderDetail } from './previewOrderDetail';
@@ -1464,6 +1493,73 @@ import { SpotPovOrderCreator } from './spotPovOrderCreator';
 import { SpotPricePutOrder } from './spotPricePutOrder';
 import { SpotPriceTrigger } from './spotPriceTrigger';
 import { SpotPriceTriggeredOrder } from './spotPriceTriggeredOrder';
+import { StockOptionApiResponse } from './stockOptionApiResponse';
+import { StockOptionCancelAllOrdersRequest } from './stockOptionCancelAllOrdersRequest';
+import { StockOptionCancelAllOrdersResponse } from './stockOptionCancelAllOrdersResponse';
+import { StockOptionCancelAllOrdersResponseAllOf } from './stockOptionCancelAllOrdersResponseAllOf';
+import { StockOptionCancelAllOrdersResult } from './stockOptionCancelAllOrdersResult';
+import { StockOptionCancelOrderResponse } from './stockOptionCancelOrderResponse';
+import { StockOptionCancelOrderResponseAllOf } from './stockOptionCancelOrderResponseAllOf';
+import { StockOptionCancelOrderResult } from './stockOptionCancelOrderResult';
+import { StockOptionClosePositionRequest } from './stockOptionClosePositionRequest';
+import { StockOptionClosePositionResponse } from './stockOptionClosePositionResponse';
+import { StockOptionClosePositionResponseAllOf } from './stockOptionClosePositionResponseAllOf';
+import { StockOptionClosePositionResult } from './stockOptionClosePositionResult';
+import { StockOptionConfig } from './stockOptionConfig';
+import { StockOptionConfigResponse } from './stockOptionConfigResponse';
+import { StockOptionConfigResponseAllOf } from './stockOptionConfigResponseAllOf';
+import { StockOptionContractList } from './stockOptionContractList';
+import { StockOptionContractListItem } from './stockOptionContractListItem';
+import { StockOptionContractListResponse } from './stockOptionContractListResponse';
+import { StockOptionContractListResponseAllOf } from './stockOptionContractListResponseAllOf';
+import { StockOptionExpirationList } from './stockOptionExpirationList';
+import { StockOptionExpirationListItem } from './stockOptionExpirationListItem';
+import { StockOptionExpirationListResponse } from './stockOptionExpirationListResponse';
+import { StockOptionExpirationListResponseAllOf } from './stockOptionExpirationListResponseAllOf';
+import { StockOptionOptionChain } from './stockOptionOptionChain';
+import { StockOptionOptionChainItem } from './stockOptionOptionChainItem';
+import { StockOptionOptionChainResponse } from './stockOptionOptionChainResponse';
+import { StockOptionOptionChainResponseAllOf } from './stockOptionOptionChainResponseAllOf';
+import { StockOptionOptionType } from './stockOptionOptionType';
+import { StockOptionOrderBook } from './stockOptionOrderBook';
+import { StockOptionOrderBookItem } from './stockOptionOrderBookItem';
+import { StockOptionOrderBookResponse } from './stockOptionOrderBookResponse';
+import { StockOptionOrderBookResponseAllOf } from './stockOptionOrderBookResponseAllOf';
+import { StockOptionOrderDetail } from './stockOptionOrderDetail';
+import { StockOptionOrderDetailResponse } from './stockOptionOrderDetailResponse';
+import { StockOptionOrderDetailResponseAllOf } from './stockOptionOrderDetailResponseAllOf';
+import { StockOptionOrderHistory } from './stockOptionOrderHistory';
+import { StockOptionOrderHistoryListItem } from './stockOptionOrderHistoryListItem';
+import { StockOptionOrderHistoryResponse } from './stockOptionOrderHistoryResponse';
+import { StockOptionOrderHistoryResponseAllOf } from './stockOptionOrderHistoryResponseAllOf';
+import { StockOptionOrderList } from './stockOptionOrderList';
+import { StockOptionOrderListItem } from './stockOptionOrderListItem';
+import { StockOptionOrderListResponse } from './stockOptionOrderListResponse';
+import { StockOptionOrderListResponseAllOf } from './stockOptionOrderListResponseAllOf';
+import { StockOptionOrderListSide } from './stockOptionOrderListSide';
+import { StockOptionOrderSide } from './stockOptionOrderSide';
+import { StockOptionOrderType } from './stockOptionOrderType';
+import { StockOptionPositionList } from './stockOptionPositionList';
+import { StockOptionPositionListItem } from './stockOptionPositionListItem';
+import { StockOptionPositionListResponse } from './stockOptionPositionListResponse';
+import { StockOptionPositionListResponseAllOf } from './stockOptionPositionListResponseAllOf';
+import { StockOptionPositionPnlPriceType } from './stockOptionPositionPnlPriceType';
+import { StockOptionPutOrderRequest } from './stockOptionPutOrderRequest';
+import { StockOptionPutOrderResponse } from './stockOptionPutOrderResponse';
+import { StockOptionPutOrderResponseAllOf } from './stockOptionPutOrderResponseAllOf';
+import { StockOptionPutOrderResult } from './stockOptionPutOrderResult';
+import { StockOptionSymbolList } from './stockOptionSymbolList';
+import { StockOptionSymbolListItem } from './stockOptionSymbolListItem';
+import { StockOptionSymbolListItemDescs } from './stockOptionSymbolListItemDescs';
+import { StockOptionSymbolListResponse } from './stockOptionSymbolListResponse';
+import { StockOptionSymbolListResponseAllOf } from './stockOptionSymbolListResponseAllOf';
+import { StockOptionTimeInForce } from './stockOptionTimeInForce';
+import { StockOptionTradeMode } from './stockOptionTradeMode';
+import { StockOptionTradeStatus } from './stockOptionTradeStatus';
+import { StockOptionUpdateOrderRequest } from './stockOptionUpdateOrderRequest';
+import { StockOptionUpdateOrderResponse } from './stockOptionUpdateOrderResponse';
+import { StockOptionUpdateOrderResponseAllOf } from './stockOptionUpdateOrderResponseAllOf';
+import { StockOptionUpdateOrderResult } from './stockOptionUpdateOrderResult';
 import { StopAllChaseOrdersReq } from './stopAllChaseOrdersReq';
 import { StopAllChaseOrdersResp } from './stopAllChaseOrdersResp';
 import { StopAllTrailOrders } from './stopAllTrailOrders';
@@ -1801,6 +1897,7 @@ let enumsMap: { [index: string]: any } = {
     'PositionHistoryListDataList.PositionDir': PositionHistoryListDataList.PositionDir,
     'PositionListItem.Exchange': PositionListItem.Exchange,
     'PositionListItem.TradeStatus': PositionListItem.TradeStatus,
+    'PreUploadChatFileRequest.ContentType': PreUploadChatFileRequest.ContentType,
     'SendChatMessageRequest.Type': SendChatMessageRequest.Type,
     'SetMerchantWorkHoursRequest.WorkStatus': SetMerchantWorkHoursRequest.WorkStatus,
     'SetMerchantWorkHoursRequest.CycleType': SetMerchantWorkHoursRequest.CycleType,
@@ -1813,6 +1910,17 @@ let enumsMap: { [index: string]: any } = {
     'SpotPricePutOrder.Account': SpotPricePutOrder.Account,
     'SpotPricePutOrder.TimeInForce': SpotPricePutOrder.TimeInForce,
     'SpotPriceTrigger.Rule': SpotPriceTrigger.Rule,
+    StockOptionOptionType: StockOptionOptionType,
+    'StockOptionOrderHistoryListItem.Status': StockOptionOrderHistoryListItem.Status,
+    'StockOptionOrderListItem.Status': StockOptionOrderListItem.Status,
+    StockOptionOrderListSide: StockOptionOrderListSide,
+    StockOptionOrderSide: StockOptionOrderSide,
+    StockOptionOrderType: StockOptionOrderType,
+    'StockOptionPositionListItem.Side': StockOptionPositionListItem.Side,
+    StockOptionPositionPnlPriceType: StockOptionPositionPnlPriceType,
+    StockOptionTimeInForce: StockOptionTimeInForce,
+    StockOptionTradeMode: StockOptionTradeMode,
+    StockOptionTradeStatus: StockOptionTradeStatus,
     'StopAllTrailOrders.RelatedPosition': StopAllTrailOrders.RelatedPosition,
     StrategyType: StrategyType,
     'SymbolDetailItem.Exchange': SymbolDetailItem.Exchange,
@@ -2110,7 +2218,6 @@ let typeMap: { [index: string]: any } = {
     Eligibility: Eligibility,
     EligibilityResponse: EligibilityResponse,
     EligibilityResponseAllOf: EligibilityResponseAllOf,
-    ErrCodeMsg: ErrCodeMsg,
     ErrorResponse: ErrorResponse,
     EvaluateItem: EvaluateItem,
     EvaluateResp: EvaluateResp,
@@ -2136,29 +2243,8 @@ let typeMap: { [index: string]: any } = {
     FixedTermProductSimple: FixedTermProductSimple,
     FlashSwapCurrencyPair: FlashSwapCurrencyPair,
     FlashSwapErrorResponse: FlashSwapErrorResponse,
-    FlashSwapMultiCurrencyCreateParam: FlashSwapMultiCurrencyCreateParam,
-    FlashSwapMultiCurrencyManyToOneOrderCreateReq: FlashSwapMultiCurrencyManyToOneOrderCreateReq,
-    FlashSwapMultiCurrencyManyToOneOrderCreateResp: FlashSwapMultiCurrencyManyToOneOrderCreateResp,
-    FlashSwapMultiCurrencyManyToOneOrderCreateRespData: FlashSwapMultiCurrencyManyToOneOrderCreateRespData,
-    FlashSwapMultiCurrencyManyToOneOrderPreviewReq: FlashSwapMultiCurrencyManyToOneOrderPreviewReq,
-    FlashSwapMultiCurrencyManyToOneOrderPreviewResp: FlashSwapMultiCurrencyManyToOneOrderPreviewResp,
-    FlashSwapMultiCurrencyManyToOneOrderPreviewRespData: FlashSwapMultiCurrencyManyToOneOrderPreviewRespData,
-    FlashSwapMultiCurrencyOneToManyOrderCreateReq: FlashSwapMultiCurrencyOneToManyOrderCreateReq,
-    FlashSwapMultiCurrencyOneToManyOrderCreateResp: FlashSwapMultiCurrencyOneToManyOrderCreateResp,
-    FlashSwapMultiCurrencyOneToManyOrderCreateRespData: FlashSwapMultiCurrencyOneToManyOrderCreateRespData,
-    FlashSwapMultiCurrencyOneToManyOrderPreviewReq: FlashSwapMultiCurrencyOneToManyOrderPreviewReq,
-    FlashSwapMultiCurrencyOneToManyOrderPreviewResp: FlashSwapMultiCurrencyOneToManyOrderPreviewResp,
-    FlashSwapMultiCurrencyOneToManyOrderPreviewRespData: FlashSwapMultiCurrencyOneToManyOrderPreviewRespData,
-    FlashSwapMultiCurrencyOrder: FlashSwapMultiCurrencyOrder,
-    FlashSwapMultiCurrencyPreviewOrder: FlashSwapMultiCurrencyPreviewOrder,
-    FlashSwapMultiCurrencyPreviewParam: FlashSwapMultiCurrencyPreviewParam,
     FlashSwapOrder: FlashSwapOrder,
-    FlashSwapOrderCreateReq: FlashSwapOrderCreateReq,
-    FlashSwapOrderCreateResp: FlashSwapOrderCreateResp,
-    FlashSwapOrderCreateRespData: FlashSwapOrderCreateRespData,
     FlashSwapOrderPreview: FlashSwapOrderPreview,
-    FlashSwapOrderPreviewResp: FlashSwapOrderPreviewResp,
-    FlashSwapOrderPreviewRespData: FlashSwapOrderPreviewRespData,
     FlashSwapOrderRequest: FlashSwapOrderRequest,
     FlashSwapPreviewRequest: FlashSwapPreviewRequest,
     FlashSwapV1CurrencyPair: FlashSwapV1CurrencyPair,
@@ -2421,6 +2507,8 @@ let typeMap: { [index: string]: any } = {
     P2pPaymentMethodAccount: P2pPaymentMethodAccount,
     P2pPaymentMethodGroup: P2pPaymentMethodGroup,
     P2pPaymentMethodsResponse: P2pPaymentMethodsResponse,
+    P2pPreUploadChatFileResponse: P2pPreUploadChatFileResponse,
+    P2pPreUploadChatFileResult: P2pPreUploadChatFileResult,
     P2pSendChatMessageResponse: P2pSendChatMessageResponse,
     P2pSendChatMessageResult: P2pSendChatMessageResult,
     P2pTransactionActionResponse: P2pTransactionActionResponse,
@@ -2469,6 +2557,7 @@ let typeMap: { [index: string]: any } = {
     PositionListDataList: PositionListDataList,
     PositionListItem: PositionListItem,
     PositionTimerange: PositionTimerange,
+    PreUploadChatFileRequest: PreUploadChatFileRequest,
     PreviewFromParam: PreviewFromParam,
     PreviewOrder: PreviewOrder,
     PreviewOrderDetail: PreviewOrderDetail,
@@ -2514,6 +2603,65 @@ let typeMap: { [index: string]: any } = {
     SpotPricePutOrder: SpotPricePutOrder,
     SpotPriceTrigger: SpotPriceTrigger,
     SpotPriceTriggeredOrder: SpotPriceTriggeredOrder,
+    StockOptionApiResponse: StockOptionApiResponse,
+    StockOptionCancelAllOrdersRequest: StockOptionCancelAllOrdersRequest,
+    StockOptionCancelAllOrdersResponse: StockOptionCancelAllOrdersResponse,
+    StockOptionCancelAllOrdersResponseAllOf: StockOptionCancelAllOrdersResponseAllOf,
+    StockOptionCancelAllOrdersResult: StockOptionCancelAllOrdersResult,
+    StockOptionCancelOrderResponse: StockOptionCancelOrderResponse,
+    StockOptionCancelOrderResponseAllOf: StockOptionCancelOrderResponseAllOf,
+    StockOptionCancelOrderResult: StockOptionCancelOrderResult,
+    StockOptionClosePositionRequest: StockOptionClosePositionRequest,
+    StockOptionClosePositionResponse: StockOptionClosePositionResponse,
+    StockOptionClosePositionResponseAllOf: StockOptionClosePositionResponseAllOf,
+    StockOptionClosePositionResult: StockOptionClosePositionResult,
+    StockOptionConfig: StockOptionConfig,
+    StockOptionConfigResponse: StockOptionConfigResponse,
+    StockOptionConfigResponseAllOf: StockOptionConfigResponseAllOf,
+    StockOptionContractList: StockOptionContractList,
+    StockOptionContractListItem: StockOptionContractListItem,
+    StockOptionContractListResponse: StockOptionContractListResponse,
+    StockOptionContractListResponseAllOf: StockOptionContractListResponseAllOf,
+    StockOptionExpirationList: StockOptionExpirationList,
+    StockOptionExpirationListItem: StockOptionExpirationListItem,
+    StockOptionExpirationListResponse: StockOptionExpirationListResponse,
+    StockOptionExpirationListResponseAllOf: StockOptionExpirationListResponseAllOf,
+    StockOptionOptionChain: StockOptionOptionChain,
+    StockOptionOptionChainItem: StockOptionOptionChainItem,
+    StockOptionOptionChainResponse: StockOptionOptionChainResponse,
+    StockOptionOptionChainResponseAllOf: StockOptionOptionChainResponseAllOf,
+    StockOptionOrderBook: StockOptionOrderBook,
+    StockOptionOrderBookItem: StockOptionOrderBookItem,
+    StockOptionOrderBookResponse: StockOptionOrderBookResponse,
+    StockOptionOrderBookResponseAllOf: StockOptionOrderBookResponseAllOf,
+    StockOptionOrderDetail: StockOptionOrderDetail,
+    StockOptionOrderDetailResponse: StockOptionOrderDetailResponse,
+    StockOptionOrderDetailResponseAllOf: StockOptionOrderDetailResponseAllOf,
+    StockOptionOrderHistory: StockOptionOrderHistory,
+    StockOptionOrderHistoryListItem: StockOptionOrderHistoryListItem,
+    StockOptionOrderHistoryResponse: StockOptionOrderHistoryResponse,
+    StockOptionOrderHistoryResponseAllOf: StockOptionOrderHistoryResponseAllOf,
+    StockOptionOrderList: StockOptionOrderList,
+    StockOptionOrderListItem: StockOptionOrderListItem,
+    StockOptionOrderListResponse: StockOptionOrderListResponse,
+    StockOptionOrderListResponseAllOf: StockOptionOrderListResponseAllOf,
+    StockOptionPositionList: StockOptionPositionList,
+    StockOptionPositionListItem: StockOptionPositionListItem,
+    StockOptionPositionListResponse: StockOptionPositionListResponse,
+    StockOptionPositionListResponseAllOf: StockOptionPositionListResponseAllOf,
+    StockOptionPutOrderRequest: StockOptionPutOrderRequest,
+    StockOptionPutOrderResponse: StockOptionPutOrderResponse,
+    StockOptionPutOrderResponseAllOf: StockOptionPutOrderResponseAllOf,
+    StockOptionPutOrderResult: StockOptionPutOrderResult,
+    StockOptionSymbolList: StockOptionSymbolList,
+    StockOptionSymbolListItem: StockOptionSymbolListItem,
+    StockOptionSymbolListItemDescs: StockOptionSymbolListItemDescs,
+    StockOptionSymbolListResponse: StockOptionSymbolListResponse,
+    StockOptionSymbolListResponseAllOf: StockOptionSymbolListResponseAllOf,
+    StockOptionUpdateOrderRequest: StockOptionUpdateOrderRequest,
+    StockOptionUpdateOrderResponse: StockOptionUpdateOrderResponse,
+    StockOptionUpdateOrderResponseAllOf: StockOptionUpdateOrderResponseAllOf,
+    StockOptionUpdateOrderResult: StockOptionUpdateOrderResult,
     StopAllChaseOrdersReq: StopAllChaseOrdersReq,
     StopAllChaseOrdersResp: StopAllChaseOrdersResp,
     StopAllTrailOrders: StopAllTrailOrders,

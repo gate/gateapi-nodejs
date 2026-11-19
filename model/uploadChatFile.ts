@@ -18,7 +18,7 @@ export class UploadChatFile {
      */
     'imageContentType': UploadChatFile.ImageContentType;
     /**
-     * Base64 file content; max 20 MB.
+     * Base64-encoded file content.
      */
     'base64Img': string;
 

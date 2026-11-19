@@ -49,6 +49,8 @@ export * from './squareApi';
 import { SquareApi } from './squareApi';
 export * from './stockApi';
 import { StockApi } from './stockApi';
+export * from './stockOptionsApi';
+import { StockOptionsApi } from './stockOptionsApi';
 export * from './subAccountApi';
 import { SubAccountApi } from './subAccountApi';
 export * from './unifiedApi';
@@ -86,6 +88,7 @@ export const APIS = [
     SpotApi,
     SquareApi,
     StockApi,
+    StockOptionsApi,
     SubAccountApi,
     UnifiedApi,
     WalletApi,

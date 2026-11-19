@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **fxRate** | **string** | Quote currency to USD exchange rate | [optional] [default to undefined]
 **symbolDesc** | **string** | Symbol description | [optional] [default to undefined]
 **tradeStatus** | **OrderListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] [default to undefined]
-**tradeMode** | **OrderListItem.TradeMode** | Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended. | [optional] [default to undefined]
+**tradeMode** | **OrderListItem.TradeMode** | Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. | [optional] [default to undefined]
 **priceType** | **OrderListItem.PriceType** | Price type (market &#x3D; market order, limit &#x3D; limit order) | [optional] [default to undefined]
 **side** | **OrderListItem.Side** | Side (1&#x3D;sell, 2&#x3D;buy) | [optional] [default to undefined]
 **status** | **OrderListItem.Status** | Order status. - 0: Unknown. - 1: New order; the order has been validated and is waiting to be processed. - 2: Partially filled. - 3: Filled. - 4: Canceled. - 5: Order rejected. - 6: Cancellation rejected. - 7: Order update succeeded. - 8: Order update rejected. | [optional] [default to undefined]
@@ -61,12 +61,6 @@ Name | Type | Description | Notes
 * `NUMBER_4` (value: `4`)
 
 * `NUMBER_5` (value: `5`)
-
-* `NUMBER_6` (value: `6`)
-
-* `NUMBER_7` (value: `7`)
-
-* `NUMBER_8` (value: `8`)
 
 
 ## Enum: OrderListItem.PriceType

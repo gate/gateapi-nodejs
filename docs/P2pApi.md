@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**p2pMerchantChatGetChatsList**](P2pApi.md#p2pMerchantChatGetChatsList) | **POST** /p2p/merchant/chat/get_chats_list | Get chat history
 [**p2pMerchantChatSendChatMessage**](P2pApi.md#p2pMerchantChatSendChatMessage) | **POST** /p2p/merchant/chat/send_chat_message | Send text message
 [**p2pMerchantChatUploadChatFile**](P2pApi.md#p2pMerchantChatUploadChatFile) | **POST** /p2p/merchant/chat/upload_chat_file | Upload chat file
+[**p2pMerchantChatPreUploadChatFile**](P2pApi.md#p2pMerchantChatPreUploadChatFile) | **POST** /p2p/merchant/chat/pre_upload_chat_file | Pre-upload chat file
 
 
 ## p2pMerchantAccountGetUserInfo
@@ -30,7 +31,7 @@ Method | HTTP request | Description
 
 Get account information
 
-To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
 
 ### Example
 
@@ -769,6 +770,8 @@ Promise<{ response: AxiosResponse; body: P2pSendChatMessageResponse; }> [P2pSend
 
 Upload chat file
 
+This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
+
 ### Example
 
 ```typescript
@@ -796,6 +799,51 @@ Name | Type | Description  | Notes
 ### Return type
 
 Promise<{ response: AxiosResponse; body: P2pUploadChatFileResponse; }> [P2pUploadChatFileResponse](P2pUploadChatFileResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+## p2pMerchantChatPreUploadChatFile
+
+> Promise<{ response: http.IncomingMessage; body: P2pPreUploadChatFileResponse; }> p2pMerchantChatPreUploadChatFile(preUploadChatFileRequest)
+
+Pre-upload chat file
+
+Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.P2pApi(client);
+const preUploadChatFileRequest = new PreUploadChatFileRequest(); // PreUploadChatFileRequest | 
+api.p2pMerchantChatPreUploadChatFile(preUploadChatFileRequest)
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **preUploadChatFileRequest** | [**PreUploadChatFileRequest**](PreUploadChatFileRequest.md)|  | 
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: P2pPreUploadChatFileResponse; }> [P2pPreUploadChatFileResponse](P2pPreUploadChatFileResponse.md)
 
 ### Authorization
 

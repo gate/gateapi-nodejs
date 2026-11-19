@@ -105,7 +105,7 @@ export class SymbolDetailItem {
      */
     'tradeStatus'?: SymbolDetailItem.TradeStatus;
     /**
-     * Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended.
+     * Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended.
      */
     'tradeMode'?: SymbolDetailItem.TradeMode;
     /**
@@ -362,9 +362,6 @@ export namespace SymbolDetailItem {
         NUMBER_2 = <any>2,
         NUMBER_4 = <any>4,
         NUMBER_5 = <any>5,
-        NUMBER_6 = <any>6,
-        NUMBER_7 = <any>7,
-        NUMBER_8 = <any>8,
     }
     export enum OrderFillTiming {
         NUMBER_1 = <any>1,
