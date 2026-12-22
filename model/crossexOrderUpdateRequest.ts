@@ -14,11 +14,11 @@
  */
 export class CrossexOrderUpdateRequest {
     /**
-     * modify amount
+     * New quantity. Omit this field or send `\"0\"` to keep the current quantity.
      */
     'qty'?: string;
     /**
-     * modify price
+     * New price. Omit this field or send `\"0\"` to keep the current price.
      */
     'price'?: string;
 

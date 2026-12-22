@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **fillVolume** | **string** | Trading size | [optional] [default to undefined]
 **price** | **string** | Order price | [optional] [default to undefined]
 **avgFillPrice** | **string &#124; null** | Average fill price | [optional] [default to undefined]
-**commission** | **string** | fee | [optional] [default to undefined]
+**commission** | **string** | Fee | [optional] [default to undefined]
 **timeSetup** | **number &#124; bigint** | Order creation time (Unix timestamp, seconds) | [optional] [default to undefined]
 **timeDone** | **number &#124; bigint** | Order completion time (Unix timestamp in seconds) | [optional] [default to undefined]
 

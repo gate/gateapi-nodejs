@@ -39,11 +39,11 @@ export class CrossexOrder {
      */
     'type': string;
     /**
-     * Order attributes (`COMMON` normal / `LIQ` liquidation takeover / `REDUCE` liquidation reduction / `ADL` auto-deleverage / `SETTLEMENT` delisting settlement).
+     * Order attribute (`COMMON`: regular order, `LIQ`: liquidation takeover order, `REDUCE`: position reduction during liquidation, `ADL`: auto-deleveraging order, `SETTLEMENT`: delisting settlement order, `REBASE`: system-generated rebase order).  When a contract rebase converts a position, the system creates one order that closes the original position and one that opens the adjusted position. Both orders have status `FILLED` and attribute `REBASE`.  If the venue\'s rules only allow the original position to be closed, CrossEx does not open a replacement position automatically. The closing order has status `FILLED` and attribute `SETTLEMENT`.
      */
     'attribute': string;
     /**
-     * Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)
+     * Trading venue (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, or `ASTER`). For stocks and ETFs, returns the listing market (`US`, `HK`, `KR`, or `JP`).
      */
     'exchangeType': string;
     /**
@@ -95,7 +95,7 @@ export class CrossexOrder {
      */
     'leverage': string;
     /**
-     * Failure reason description.
+     * Reason for an order failure or cancellation. A system-generated `REBASE` order uses this field for the position adjustment ratio, such as `POSITION_REBASE_RATIO=10`.
      */
     'reason': string;
     /**

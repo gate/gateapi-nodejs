@@ -722,7 +722,7 @@ const opts = {
   'beginTime': BigInt('1769378400'), // number | Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be >= begin_time, query range must not exceed 3 months.
   'endTime': BigInt('1769464800'), // number | End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be >= begin_time, query range must not exceed 3 months.
   'refId': "transfer-202607070001", // string | Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size
-  'type': "deposit", // 'deposit' | 'withdraw' | 'fee' | 'dividend' | 'sell' | 'buy' | 'award' | 'stock_transfer_in' | 'stock_transfer_out' | 流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。
+  'type': "deposit", // 'deposit' | 'withdraw' | 'fee' | 'dividend' | 'sell' | 'buy' | 'award' | 'stock_transfer_in' | 'stock_transfer_out' | Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out.
   'page': 1, // number | Page number, defaults to 1
   'pageSize': 100 // number | Page size, defaults to 10, max 500; server caps at 500
 };
@@ -739,7 +739,7 @@ Name | Type | Description  | Notes
  **beginTime** | **number &#124; bigint**| Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. | [optional] [default to undefined]
  **endTime** | **number &#124; bigint**| End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. | [optional] [default to undefined]
  **refId** | **string**| Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size | [optional] [default to undefined]
- **type** | **Type**| 流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 | [optional] [default to undefined]
+ **type** | **Type**| Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. | [optional] [default to undefined]
  **page** | **number**| Page number, defaults to 1 | [optional] [default to undefined]
  **pageSize** | **number**| Page size, defaults to 10, max 500; server caps at 500 | [optional] [default to undefined]
 

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **userId** | **string** | User ID | [optional] [default to undefined]
 **coin** | **string** | Currency | [optional] [default to undefined]
 **exchangeType** | **string** | Exchange | [optional] [default to undefined]
+**price** | **string** | Asset valuation price in USDT. Returns &#x60;\&quot;1\&quot;&#x60; for USDT. For other assets, returns the index price if available, or the latest price for the corresponding spot pair if no index price is available. | [optional] [default to undefined]
 **balance** | **string** | Balance | [optional] [default to undefined]
 **upnl** | **string** | Unrealized P&amp;L | [optional] [default to undefined]
 **equity** | **string** | Net margin equity for the currency | [optional] [default to undefined]

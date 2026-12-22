@@ -15,6 +15,7 @@ import { BatchOrder } from '../model/batchOrder';
 import { CancelBatchOrder } from '../model/cancelBatchOrder';
 import { CancelOrderResult } from '../model/cancelOrderResult';
 import { CountdownCancelAllSpotTask } from '../model/countdownCancelAllSpotTask';
+import { CreateSpotOrder } from '../model/createSpotOrder';
 import { Currency } from '../model/currency';
 import { CurrencyPair } from '../model/currencyPair';
 import { LiquidateOrder } from '../model/liquidateOrder';
@@ -55,7 +56,7 @@ export class SpotApi {
     }
 
     /**
-     * When a currency is associated with multiple blockchains, use `chains` to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+     * `chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
      * @summary Query all currency information
      */
     public async listCurrencies(): Promise<{ response: AxiosResponse; body: Array<Currency> }> {
@@ -83,7 +84,7 @@ export class SpotApi {
     }
 
     /**
-     *
+     * `chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
      * @summary Query single currency information
      * @param currency Currency name
      */
@@ -886,7 +887,7 @@ export class SpotApi {
     }
 
     /**
-     * Batch order requirements:  1. Custom order field `text` must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all `account` fields in the same request must be identical
+     * Batch order requirements:  1. Set the custom order field `text` for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same `account` for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support `rpi_taker_access`.
      * @summary Batch place orders
      * @param order
      * @param opts Optional parameters
@@ -1181,12 +1182,12 @@ export class SpotApi {
     /**
      * Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the `account` field to select the account type. The default is `spot`, which places an order from the spot account. For a `unified` account, orders use the unified account by default.  When trading with a margin account by setting `account` to `margin`, you can set `auto_borrow` to `true`. If the account balance is insufficient, the system automatically calls `POST /margin/uni/loans` to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user\'s isolated-margin **account**. Use `/margin/auto_repay` to query or update this account-level automatic repayment setting.  When trading with a unified account by setting `account` to `unified`, `auto_borrow` can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order\'s `auto_repay` setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both `auto_borrow` and `auto_repay`.  Automatic repayment is triggered when the order finishes, that is, when `status` becomes `cancelled` or `closed`.  **Order status**  A resting order remains `open` until its entire quantity is filled. Once fully filled, the order finishes and its status becomes `closed`. If the order is cancelled before being fully filled, its status becomes `cancelled` regardless of whether it was partially filled.  **Iceberg orders**  Use `iceberg` to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set `stp_act` to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through `trade_quote`. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query `GET /spot/currency_pairs` for the quote currencies supported by each unified market.
      * @summary Create order
-     * @param order
+     * @param createSpotOrder
      * @param opts Optional parameters
      * @param opts.xGateExptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected
      */
     public async createOrder(
-        order: Order,
+        createSpotOrder: CreateSpotOrder,
         opts?: { xGateExptime?: string },
     ): Promise<{ response: AxiosResponse; body: Order }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
@@ -1201,9 +1202,9 @@ export class SpotApi {
             localVarHeaderParams.Accept = produces.join(',');
         }
 
-        // verify required parameter 'order' is not null or undefined
-        if (order === null || order === undefined) {
-            throw new Error('Required parameter order was null or undefined when calling createOrder.');
+        // verify required parameter 'createSpotOrder' is not null or undefined
+        if (createSpotOrder === null || createSpotOrder === undefined) {
+            throw new Error('Required parameter createSpotOrder was null or undefined when calling createOrder.');
         }
 
         opts = opts || {};
@@ -1216,7 +1217,7 @@ export class SpotApi {
             params: localVarQueryParameters,
             headers: localVarHeaderParams,
             url: localVarPath,
-            data: ObjectSerializer.serialize(order, 'Order'),
+            data: ObjectSerializer.serialize(createSpotOrder, 'CreateSpotOrder'),
         };
 
         const authSettings = ['apiv4'];

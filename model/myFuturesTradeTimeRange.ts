@@ -19,6 +19,10 @@ export class MyFuturesTradeTimeRange {
      */
     'createTime'?: number;
     /**
+     * Trade creation time, Unix timestamp in microseconds. Returned only when the header is set to `microsecond`, the account uses Futures 3.0, and the query path supports microsecond timestamps
+     */
+    'createTimeUs'?: number | bigint;
+    /**
      * Futures contract
      */
     'contract'?: string;
@@ -67,6 +71,11 @@ export class MyFuturesTradeTimeRange {
             name: 'createTime',
             baseName: 'create_time',
             type: 'double',
+        },
+        {
+            name: 'createTimeUs',
+            baseName: 'create_time_us',
+            type: 'int64',
         },
         {
             name: 'contract',

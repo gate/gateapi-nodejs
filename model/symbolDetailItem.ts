@@ -148,6 +148,10 @@ export class SymbolDetailItem {
      * Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available.
      */
     'shortBorrowingRate'?: string;
+    /**
+     * International Securities Identification Number (ISIN)
+     */
+    'isin'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -320,6 +324,11 @@ export class SymbolDetailItem {
         {
             name: 'shortBorrowingRate',
             baseName: 'short_borrowing_rate',
+            type: 'string',
+        },
+        {
+            name: 'isin',
+            baseName: 'isin',
             type: 'string',
         },
     ];

@@ -22,7 +22,7 @@ export class PositionHistoryListDataRealizedPnlDetail {
      */
     'swap'?: string;
     /**
-     * fee
+     * Fee
      */
     'fee'?: string;
 

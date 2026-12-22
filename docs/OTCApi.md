@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**cancelOtcOrder**](OTCApi.md#cancelOtcOrder) | **POST** /otc/order/cancel | Fiat order cancellation
 [**listOtcOrders**](OTCApi.md#listOtcOrders) | **GET** /otc/order/list | Fiat order list
 [**listStableCoinOrders**](OTCApi.md#listStableCoinOrders) | **GET** /otc/stable_coin/order/list | Stablecoin order list
+[**getStableCoinOrderDetail**](OTCApi.md#getStableCoinOrderDetail) | **GET** /otc/stable_coin/order/detail | Stablecoin order details
 [**getOtcOrderDetail**](OTCApi.md#getOtcOrderDetail) | **GET** /otc/order/detail | Fiat order details
 
 
@@ -763,6 +764,51 @@ Name | Type | Description  | Notes
 ### Return type
 
 Promise<{ response: AxiosResponse; body: OtcStableCoinOrderListResponse; }> [OtcStableCoinOrderListResponse](OtcStableCoinOrderListResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+## getStableCoinOrderDetail
+
+> Promise<{ response: http.IncomingMessage; body: OtcStableCoinOrderDetailResponse; }> getStableCoinOrderDetail(orderId)
+
+Stablecoin order details
+
+Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.OTCApi(client);
+const orderId = BigInt('1'); // number | Online stablecoin order ID from the order list field data.lists[].id
+api.getStableCoinOrderDetail(orderId)
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderId** | **number &#124; bigint**| Online stablecoin order ID from the order list field data.lists[].id | [default to undefined]
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: OtcStableCoinOrderDetailResponse; }> [OtcStableCoinOrderDetailResponse](OtcStableCoinOrderDetailResponse.md)
 
 ### Authorization
 

@@ -101,6 +101,10 @@ export class FuturesBBOOrder {
      * Position ID
      */
     'pid'?: number | bigint;
+    /**
+     * Whether to request RPI taker eligibility for this order through Speed Bump. Only BBO orders with `tif=ioc` or `tif=fok` are supported. Omitting `tif` defaults to `gtc`, which cannot use true. true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior. The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill. Single orders only. See [RPI liquidity access (Speed Bump)](/apiv4/en/#rpi-taker-access).
+     */
+    'rpiTakerAccess'?: boolean;
 
     static discriminator: string | undefined = undefined;
 
@@ -214,6 +218,11 @@ export class FuturesBBOOrder {
             name: 'pid',
             baseName: 'pid',
             type: 'int64',
+        },
+        {
+            name: 'rpiTakerAccess',
+            baseName: 'rpi_taker_access',
+            type: 'boolean',
         },
     ];
 

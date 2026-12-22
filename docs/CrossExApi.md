@@ -51,7 +51,7 @@ Method | HTTP request | Description
 
 Query symbol information
 
-List trading pair information. Stock and ETF symbols use &#x60;{market}_{business_type}_{security_code}_USDT&#x60;, for example &#x60;US_STOCK_AAPL_USDT&#x60;, &#x60;HK_STOCK_00700_USDT&#x60;, or &#x60;US_ETF_SPY_USDT&#x60;.
+Query trading symbols and their rules.  Stock and ETF symbols use &#x60;{market}_{business_type}_{security_code}_USDT&#x60;. Examples include &#x60;US_STOCK_AAPL_USDT&#x60;, &#x60;HK_STOCK_00700_USDT&#x60;, and &#x60;US_ETF_SPY_USDT&#x60;.  Aster futures symbols use &#x60;ASTER_FUTURE_{Base}_{Counter}&#x60;.  Hyperliquid HIP-3 (builder-deployed perpetual) symbols can include a DEX prefix. For example, the &#x60;xyz:&#x60; prefix is part of &#x60;HYPERLIQUID_FUTURE_xyz:XYZ100_USDC&#x60;. Use the full &#x60;symbol&#x60; returned by this endpoint for order placement, queries, and subscriptions.
 
 ### Example
 
@@ -223,7 +223,7 @@ No authorization required
 
 Query Fund Transfer History
 
-Rate Limit: 200 requests per 10 seconds
+Rate limit: 1,200 requests per 60 seconds.
 
 ### Example
 
@@ -238,6 +238,7 @@ client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 const api = new GateApi.CrossExApi(client);
 const opts = {
   'coin': "USDT, BTC, ETH", // string | Query by specified currency name
+  'status': "status_example", // 'PENDING' | 'SUCCESS' | 'FAIL' | Filter by transfer status
   'orderId': "38083797492939266", // string | Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text)
   'from': 1750681141933, // number | Start timestamp for the query
   'to': 1750681141933, // number | End timestamp for the query, defaults to current time if not specified
@@ -255,6 +256,7 @@ api.listCrossexTransfers(opts)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **coin** | **string**| Query by specified currency name | [optional] [default to undefined]
+ **status** | **Status**| Filter by transfer status | [optional] [default to undefined]
  **orderId** | **string**| Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) | [optional] [default to undefined]
  **from** | **number**| Start timestamp for the query | [optional] [default to undefined]
  **to** | **number**| End timestamp for the query, defaults to current time if not specified | [optional] [default to undefined]
@@ -280,7 +282,7 @@ Promise<{ response: AxiosResponse; body: Array<CrossexTransferRecord>; }> [Cross
 
 Fund Transfer
 
-Rate limit: 10 requests per 10 seconds - In cross-exchange mode, when transferring USDT, either &#x60;from&#x60; or &#x60;to&#x60; must be &#x60;SPOT&#x60;, and the other side must be &#x60;CROSSEX&#x60;.   If &#x60;CROSSEX_${exchange_type}&#x60; (e.g. &#x60;CROSSEX_GATE&#x60;) is provided, it will be automatically treated as &#x60;CROSSEX&#x60;. - In isolated exchange mode, when transferring USDT, either &#x60;from&#x60; or &#x60;to&#x60; must be &#x60;CROSSEX_${exchange_type}&#x60;, and the other side must be &#x60;SPOT&#x60; or &#x60;CROSSEX_${exchange_type}&#x60;.   If &#x60;CROSSEX&#x60; is provided, it will be automatically treated as &#x60;CROSSEX_GATE&#x60;. - When transferring non-USDT assets to or from CrossEx, neither &#x60;from&#x60; nor &#x60;to&#x60; can be &#x60;CROSSEX&#x60;; &#x60;CROSSEX_${exchange_type}&#x60; must be explicitly specified. - When transferring non-USDT assets, transfers between &#x60;CROSSEX_{exchange_type}&#x60; accounts are supported, for example: from &#x3D; &#x60;CROSSEX_BINANCE&#x60;, to &#x3D; &#x60;CROSSEX_GATE&#x60; - When either side of the transfer is &#x60;CROSSEX_KRAKEN&#x60;, only USDT is supported for now. - When either side of the transfer is &#x60;CROSSEX_DERIBIT&#x60;, only USDC is currently supported. - When either side of the transfer is &#x60;CROSSEX_HYPERLIQUID&#x60;, the other side must be &#x60;SPOT&#x60;, and only USDC is supported. - When either side of the transfer is &#x60;CROSSEX_LIGHTER&#x60;, the other side must be &#x60;SPOT&#x60;, and only USDC is supported.
+Rate limit: 10 requests per 10 seconds.  - USDT in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;): one of &#x60;from&#x60; or &#x60;to&#x60; must be &#x60;SPOT&#x60;, and the other must be &#x60;CROSSEX&#x60;. The API treats a venue-specific account such as &#x60;CROSSEX_GATE&#x60; as &#x60;CROSSEX&#x60; in this mode. - USDT in exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;): specify &#x60;CROSSEX_${exchange_type}&#x60; on one side and &#x60;SPOT&#x60; or a &#x60;CROSSEX_${exchange_type}&#x60; account on the other. If you specify &#x60;CROSSEX&#x60;, the API treats it as &#x60;CROSSEX_GATE&#x60;. - Currencies other than USDT: specify a venue-specific account (&#x60;CROSSEX_${exchange_type}&#x60;) for any CrossEx side. Transfers can also be made between venue-specific accounts, for example from &#x60;CROSSEX_BINANCE&#x60; to &#x60;CROSSEX_GATE&#x60;. - If either account is &#x60;CROSSEX_KRAKEN&#x60;, only USDT is supported. - If either account is &#x60;CROSSEX_DERIBIT&#x60;, only USDC is supported. - For &#x60;CROSSEX_HYPERLIQUID&#x60; or &#x60;CROSSEX_LIGHTER&#x60;, only USDC transfers to or from &#x60;SPOT&#x60; are supported. - For &#x60;CROSSEX_ASTER&#x60;, only USDT transfers to or from &#x60;SPOT&#x60; are supported.
 
 ### Example
 
@@ -327,7 +329,7 @@ Promise<{ response: AxiosResponse; body: CrossexTransferResponse; }> [CrossexTra
 
 Create order
 
-Rate limit: 100 requests per 10 seconds; each user may have up to 1,000 open orders. Stocks and ETFs have an additional per-user limit of one request per second and support only cross-exchange account mode and GTC. Stock and ETF orders must use qty; quote_qty is not supported. Stock and ETF order prices use the listing market currency: USD for US markets, HKD for Hong Kong, KRW for South Korea, and JPY for Japan.
+Rate limit: 100 requests per 10 seconds. Each user can have at most 1,000 open orders.  Stock and ETF orders have an additional per-user limit of one request per second. Use cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;), &#x60;GTC&#x60;, and &#x60;qty&#x60;. These orders do not support &#x60;quote_qty&#x60;. Prices use the listing market\&#39;s quote currency (&#x60;USD&#x60; for US, &#x60;HKD&#x60; for Hong Kong, &#x60;KRW&#x60; for South Korea, and &#x60;JPY&#x60; for Japan).  For a stock or ETF buy order, CrossEx uses the order price and the current market exchange rate to calculate how much USDT to reserve for the purchase. The API returns &#x60;COMMON_FAIL_ORDER_ERROR&#x60; if the exchange rate is unavailable or if a market buy lacks the latest price it needs.  A stock or ETF order in exchange-specific account mode returns &#x60;SECURITY_ORDER_NOT_SUPPORT&#x60;. A stock or ETF order with a time-in-force other than &#x60;GTC&#x60; returns &#x60;SECURITY_ORDER_ONLY_SUPPORT_GTC&#x60;.  Hyperliquid, Lighter, and Aster futures do not support &#x60;FOK&#x60;.  Once a futures contract begins its position adjustment (rebase), order placement returns HTTP &#x60;422&#x60; with &#x60;label&#x60; set to &#x60;TRADE_REBASE_TASK_STARTED&#x60;.
 
 ### Example
 
@@ -464,7 +466,7 @@ Promise<{ response: AxiosResponse; body: CrossexOrder; }> [CrossexOrder](Crossex
 
 Modify Order
 
-Rate Limit: 100 requests per 10 seconds
+Rate limit: 100 requests per 10 seconds.  You can amend the quantity, the price, or both. Provide at least one new positive value. Omit &#x60;qty&#x60; or &#x60;price&#x60;, or send &#x60;\&quot;0\&quot;&#x60; for that field, to keep its current value.  Once the contract begins its position adjustment (rebase), this endpoint returns HTTP &#x60;422&#x60; with &#x60;label&#x60; set to &#x60;TRADE_REBASE_TASK_STARTED&#x60;.
 
 ### Example
 
@@ -666,7 +668,7 @@ client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.CrossExApi(client);
 const opts = {
-  'exchangeType': "BINANCE,OKX,GATE,BYBIT,KRAKEN,HYPERLIQUID,DERIBIT,LIGHTER" // string | Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (`BINANCE` / `OKX` / `GATE` / `BYBIT` / `KRAKEN` / `HYPERLIQUID` / `DERIBIT` / `LIGHTER`).
+  'exchangeType': "ASTER" // string | Trading venue identifier. Omit this parameter in cross-exchange account mode (`CROSS_EXCHANGE`). In exchange-specific account mode (`ISOLATED_EXCHANGE`), specify one of `BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, or `ASTER`.
 };
 api.getCrossexAccount(opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -678,7 +680,7 @@ api.getCrossexAccount(opts)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **exchangeType** | **string**| Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). | [optional] [default to undefined]
+ **exchangeType** | **string**| Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. | [optional] [default to undefined]
 
 ### Return type
 
@@ -793,7 +795,7 @@ Promise<{ response: AxiosResponse; body: { [key: string]: string; }; }> [string]
 
 Modify Contract Trading Pair Leverage Multiplier
 
-Rate Limit: 100 requests per 10 seconds
+Rate limit: 100 requests per 10 seconds.  Once the contract begins its position adjustment (rebase), a request to change leverage returns HTTP &#x60;422&#x60; with &#x60;label&#x60; set to &#x60;TRADE_REBASE_TASK_STARTED&#x60;.
 
 ### Example
 
@@ -934,7 +936,7 @@ Promise<{ response: AxiosResponse; body: CrossexLeverageResponse; }> [CrossexLev
 
 Close a position in full.
 
-Rate limit: 100 requests per day. Automatic position-closing rules. FUTURE and MARGIN positions are supported.  Before using this endpoint, ensure that the following prerequisite is met: - There are no open orders for the symbol in the current account. - Once the prerequisite is met, the system checks whether the position meets either of the following conditions: - Less than the minimum notional amount (minNotional) - Less than the minimum order size (minSize)  When either condition is met, the system automatically creates a closing order and immediately closes the entire position. This endpoint prevents positions that are too small to be submitted to an exchange from becoming stranded and ensures that small positions can be closed when they fall below the threshold.
+Rate limit: 100 requests per day. This endpoint fully closes small futures (&#x60;FUTURE&#x60;) or margin (&#x60;MARGIN&#x60;) positions.  The account must have no open orders for the &#x60;symbol&#x60;. If the position\&#39;s notional value is below &#x60;minNotional&#x60; or its size is below &#x60;minSize&#x60;, the system submits an order to close the entire position immediately. This handles positions that are too small to close through a regular order on the venue.  Once the contract begins its position adjustment (rebase), this endpoint returns HTTP &#x60;422&#x60; with &#x60;label&#x60; set to &#x60;TRADE_REBASE_TASK_STARTED&#x60;.
 
 ### Example
 
@@ -1073,7 +1075,7 @@ Promise<{ response: AxiosResponse; body: CrossexMarginModeResponse; }> [CrossexM
 
 Increase or decrease isolated margin
 
-Rate limit: 100 requests per 10 seconds. Only Hyperliquid isolated futures positions are supported. Positive values increase margin, while negative values decrease margin
+Rate limit: 100 requests per 10 seconds. This endpoint adjusts isolated margin on Hyperliquid futures positions only.  Once the contract begins its position adjustment (rebase), this endpoint returns HTTP &#x60;422&#x60; with &#x60;label&#x60; set to &#x60;TRADE_REBASE_TASK_STARTED&#x60;.
 
 ### Example
 
@@ -1210,7 +1212,7 @@ Promise<{ response: AxiosResponse; body: Array<InlineResponse200>; }> [InlineRes
 
 Query Contract Positions
 
-Rate Limit: 200 requests per 10 seconds
+Rate limit: 200 requests per 10 seconds.  While the contract\&#39;s position adjustment (rebase) is in progress, recalculation of mark price, position value, and unrealized PnL is paused. The response may still show the last calculated values.
 
 ### Example
 
@@ -1225,7 +1227,7 @@ client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 const api = new GateApi.CrossExApi(client);
 const opts = {
   'symbol': "BINANCE_FUTURE_ADA_USDT", // string | Trading Pair
-  'exchangeType': "BINANCE,OKX,GATE,BYBIT,KRAKEN,HYPERLIQUID,DERIBIT,LIGHTER" // string | Exchange
+  'exchangeType': "ASTER" // string | Exchange
 };
 api.listCrossexPositions(opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -1472,7 +1474,9 @@ const opts = {
   'symbol': "symbol_example", // string | Currency pair
   'from': 56, // number | Start Millisecond Timestamp
   'to': 56, // number | End Millisecond Timestamp
-  'attributes': "attributes_example" // string | Order attributes (`COMMON` normal / `LIQ` liquidation takeover / `REDUCE` liquidation reduction / `ADL` auto-deleverage / `SETTLEMENT` delisting settlement). Multiple values, comma-separated.
+  'attributes': "attributes_example", // string | Filter by order attribute. Separate multiple values with commas. Supported values are `COMMON` (regular order), `LIQ` (liquidation takeover order), `REDUCE` (position reduction during liquidation), `ADL` (auto-deleveraging order), `SETTLEMENT` (delisting settlement order), and `REBASE` (system-generated rebase order).
+  'orderId': BigInt('56'), // number | Filter by exact platform order ID. If `text` is also provided, records must match both filters.
+  'text': "text_example" // string | Filter by an exact match on the client order ID (`text`).
 };
 api.listCrossexHistoryOrders(opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -1489,7 +1493,9 @@ Name | Type | Description  | Notes
  **symbol** | **string**| Currency pair | [optional] [default to undefined]
  **from** | **number**| Start Millisecond Timestamp | [optional] [default to undefined]
  **to** | **number**| End Millisecond Timestamp | [optional] [default to undefined]
- **attributes** | **string**| Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. | [optional] [default to undefined]
+ **attributes** | **string**| Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). | [optional] [default to undefined]
+ **orderId** | **number &#124; bigint**| Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. | [optional] [default to undefined]
+ **text** | **string**| Filter by an exact match on the client order ID (&#x60;text&#x60;). | [optional] [default to undefined]
 
 ### Return type
 
@@ -1677,7 +1683,7 @@ Promise<{ response: AxiosResponse; body: Array<CrossexMarginInterestRecord>; }> 
 
 Query filled history
 
-Rate Limit: 200 requests per 10 seconds
+Rate limit: 200 requests per 10 seconds.  For stock and ETF fills, &#x60;price&#x60; is in the listing market\&#39;s quote currency. Calculate the trade value in USDT before fees as &#x60;qty × price × fx_rate&#x60;. The response reports the fee amount in &#x60;fee&#x60; and the fee currency in &#x60;fee_coin&#x60;.  Trade history also includes system-generated fills from futures position adjustments (rebase). Use &#x60;order_id&#x60; to retrieve fills for a specific order.
 
 ### Example
 
@@ -1695,7 +1701,8 @@ const opts = {
   'limit': 56, // number | Maximum number returned by list, max 1000
   'symbol': "symbol_example", // string | Currency pair
   'from': 56, // number | Start Millisecond Timestamp
-  'to': 56 // number | End Millisecond Timestamp
+  'to': 56, // number | End Millisecond Timestamp
+  'orderId': BigInt('56') // number | Return fills for the specified platform order ID.
 };
 api.listCrossexHistoryTrades(opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -1712,6 +1719,7 @@ Name | Type | Description  | Notes
  **symbol** | **string**| Currency pair | [optional] [default to undefined]
  **from** | **number**| Start Millisecond Timestamp | [optional] [default to undefined]
  **to** | **number**| End Millisecond Timestamp | [optional] [default to undefined]
+ **orderId** | **number &#124; bigint**| Return fills for the specified platform order ID. | [optional] [default to undefined]
 
 ### Return type
 

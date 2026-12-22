@@ -30,7 +30,7 @@ export class AutoInvestOrderItem {
      */
     'planId': number | bigint;
     /**
-     * direction
+     * Direction
      */
     'side': number | bigint;
     /**

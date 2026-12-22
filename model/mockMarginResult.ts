@@ -24,7 +24,7 @@ export class MockMarginResult {
      */
     'profitLossRanges'?: Array<ProfitLossRange>;
     /**
-     * 最大损失
+     * Maximum loss
      */
     'maxLoss'?: ProfitLossRange;
     /**

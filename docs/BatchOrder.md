@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **orderId** | **string** | Order ID | [optional] [default to undefined]
 **amendText** | **string** | The custom data that the user remarked when amending the order | [optional] [default to undefined]
-**text** | **string** | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  | [optional] [default to undefined]
+**text** | **string** | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.) | [optional] [default to undefined]
 **succeeded** | **boolean** | Request execution result | [optional] [default to undefined]
 **label** | **string** | Error label, if any, otherwise an empty string | [optional] [default to undefined]
 **message** | **string** | Detailed error message, if any, otherwise an empty string | [optional] [default to undefined]

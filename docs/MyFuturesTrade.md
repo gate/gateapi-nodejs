@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number &#124; bigint** | Fill ID | [optional] [default to undefined]
 **createTime** | **number** | Fill Time | [optional] [default to undefined]
+**createTimeUs** | **number &#124; bigint** | Trade creation time, Unix timestamp in microseconds. Returned only when the header is set to &#x60;microsecond&#x60;, the account uses Futures 3.0, and the query path supports microsecond timestamps | [optional] [default to undefined]
 **contract** | **string** | Futures contract | [optional] [default to undefined]
 **orderId** | **string** | Related order ID | [optional] [default to undefined]
 **size** | **string** | Trading size | [optional] [default to undefined]

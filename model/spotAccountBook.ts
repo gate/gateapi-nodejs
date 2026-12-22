@@ -35,7 +35,7 @@ export class SpotAccountBook {
      */
     'type'?: string;
     /**
-     * Account change code, see [Asset Record Code] (Asset Record Code)
+     * Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code).
      */
     'code'?: string;
     /**

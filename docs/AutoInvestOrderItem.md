@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **type** | **string** | Type | [default to undefined]
 **amount** | **string** | Size | [default to undefined]
 **planId** | **number &#124; bigint** | Plan ID | [default to undefined]
-**side** | **number &#124; bigint** | direction | [default to undefined]
+**side** | **number &#124; bigint** | Direction | [default to undefined]
 **asset** | **string** | Currency | [default to undefined]
 **recordId** | **number &#124; bigint** | Record ID | [default to undefined]
 **totalMoney** | **string** | TotalAmount | [default to undefined]

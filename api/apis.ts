@@ -17,6 +17,8 @@ export * from './couponApi';
 import { CouponApi } from './couponApi';
 export * from './crossExApi';
 import { CrossExApi } from './crossExApi';
+export * from './crossExPredictionApi';
+import { CrossExPredictionApi } from './crossExPredictionApi';
 export * from './deliveryApi';
 import { DeliveryApi } from './deliveryApi';
 export * from './earnApi';
@@ -72,6 +74,7 @@ export const APIS = [
     CFDApi,
     CouponApi,
     CrossExApi,
+    CrossExPredictionApi,
     DeliveryApi,
     EarnApi,
     EarnUniApi,

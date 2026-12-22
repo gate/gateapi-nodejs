@@ -58,7 +58,7 @@ export class TrailOrder {
      */
     'text'?: string;
     /**
-     * Reduce Position Only
+     * Reduce only
      */
     'reduceOnly'?: boolean;
     /**

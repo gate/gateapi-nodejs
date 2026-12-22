@@ -23,6 +23,10 @@ export class CrossexAccountAsset {
      */
     'exchangeType'?: string;
     /**
+     * Asset valuation price in USDT. Returns `\"1\"` for USDT. For other assets, returns the index price if available, or the latest price for the corresponding spot pair if no index price is available.
+     */
+    'price'?: string;
+    /**
      * Balance
      */
     'balance'?: string;
@@ -75,6 +79,11 @@ export class CrossexAccountAsset {
         {
             name: 'exchangeType',
             baseName: 'exchange_type',
+            type: 'string',
+        },
+        {
+            name: 'price',
+            baseName: 'price',
             type: 'string',
         },
         {

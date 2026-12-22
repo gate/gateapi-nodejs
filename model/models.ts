@@ -157,6 +157,8 @@ export * from './createChaseOrderResp';
 export * from './createEarnFixedTermLendResponse';
 export * from './createEarnFixedTermLendResponseData';
 export * from './createEarnFixedTermPreRedeemResponse';
+export * from './createFuturesOrder';
+export * from './createFuturesOrderAllOf';
 export * from './createMultiCollateralOrder';
 export * from './createOrder';
 export * from './createOrder2';
@@ -164,6 +166,8 @@ export * from './createOrder2Data';
 export * from './createOrderDetail';
 export * from './createOrderV4';
 export * from './createParam';
+export * from './createSpotOrder';
+export * from './createSpotOrderAllOf';
 export * from './createTrailOrder';
 export * from './createTrailOrderResponse';
 export * from './createTrailOrderResult';
@@ -190,6 +194,9 @@ export * from './crossexConvertOrderRequest';
 export * from './crossexConvertOrderResponse';
 export * from './crossexConvertQuoteRequest';
 export * from './crossexConvertQuoteResponse';
+export * from './crossexFundAccount';
+export * from './crossexFundAccountBook';
+export * from './crossexFundAsset';
 export * from './crossexHistoricalMarginPosition';
 export * from './crossexHistoricalPosition';
 export * from './crossexInterestRate';
@@ -207,6 +214,14 @@ export * from './crossexOrderActionResponse';
 export * from './crossexOrderRequest';
 export * from './crossexOrderUpdateRequest';
 export * from './crossexPosition';
+export * from './crossexPositionRiskLimit';
+export * from './crossexPositionRiskLimitTier';
+export * from './crossexPredictionOrder';
+export * from './crossexPredictionOrderRequest';
+export * from './crossexPredictionPosition';
+export * from './crossexPredictionPositionHistory';
+export * from './crossexPredictionSymbolInfo';
+export * from './crossexPredictionTransaction';
 export * from './crossexRiskLimit';
 export * from './crossexRiskLimitTier';
 export * from './crossexSecurityPosition';
@@ -506,6 +521,8 @@ export * from './otcQuoteRequest';
 export * from './otcQuoteResponse';
 export * from './otcQuoteResult';
 export * from './otcStableCoinOrderCreateResponse';
+export * from './otcStableCoinOrderDetail';
+export * from './otcStableCoinOrderDetailResponse';
 export * from './otcStableCoinOrderListItem';
 export * from './otcStableCoinOrderListResponse';
 export * from './otcStableCoinOrderListResult';
@@ -745,6 +762,7 @@ export * from './symbolsData';
 export * from './symbolsDataList';
 export * from './systemTime';
 export * from './ticker';
+export * from './tokenizedSecurityInfo';
 export * from './tokens';
 export * from './totalBalance';
 export * from './tradFiClosePositionRequest';
@@ -1011,6 +1029,8 @@ import { CreateChaseOrderResp } from './createChaseOrderResp';
 import { CreateEarnFixedTermLendResponse } from './createEarnFixedTermLendResponse';
 import { CreateEarnFixedTermLendResponseData } from './createEarnFixedTermLendResponseData';
 import { CreateEarnFixedTermPreRedeemResponse } from './createEarnFixedTermPreRedeemResponse';
+import { CreateFuturesOrder } from './createFuturesOrder';
+import { CreateFuturesOrderAllOf } from './createFuturesOrderAllOf';
 import { CreateMultiCollateralOrder } from './createMultiCollateralOrder';
 import { CreateOrder } from './createOrder';
 import { CreateOrder2 } from './createOrder2';
@@ -1018,6 +1038,8 @@ import { CreateOrder2Data } from './createOrder2Data';
 import { CreateOrderDetail } from './createOrderDetail';
 import { CreateOrderV4 } from './createOrderV4';
 import { CreateParam } from './createParam';
+import { CreateSpotOrder } from './createSpotOrder';
+import { CreateSpotOrderAllOf } from './createSpotOrderAllOf';
 import { CreateTrailOrder } from './createTrailOrder';
 import { CreateTrailOrderResponse } from './createTrailOrderResponse';
 import { CreateTrailOrderResult } from './createTrailOrderResult';
@@ -1044,6 +1066,9 @@ import { CrossexConvertOrderRequest } from './crossexConvertOrderRequest';
 import { CrossexConvertOrderResponse } from './crossexConvertOrderResponse';
 import { CrossexConvertQuoteRequest } from './crossexConvertQuoteRequest';
 import { CrossexConvertQuoteResponse } from './crossexConvertQuoteResponse';
+import { CrossexFundAccount } from './crossexFundAccount';
+import { CrossexFundAccountBook } from './crossexFundAccountBook';
+import { CrossexFundAsset } from './crossexFundAsset';
 import { CrossexHistoricalMarginPosition } from './crossexHistoricalMarginPosition';
 import { CrossexHistoricalPosition } from './crossexHistoricalPosition';
 import { CrossexInterestRate } from './crossexInterestRate';
@@ -1061,6 +1086,14 @@ import { CrossexOrderActionResponse } from './crossexOrderActionResponse';
 import { CrossexOrderRequest } from './crossexOrderRequest';
 import { CrossexOrderUpdateRequest } from './crossexOrderUpdateRequest';
 import { CrossexPosition } from './crossexPosition';
+import { CrossexPositionRiskLimit } from './crossexPositionRiskLimit';
+import { CrossexPositionRiskLimitTier } from './crossexPositionRiskLimitTier';
+import { CrossexPredictionOrder } from './crossexPredictionOrder';
+import { CrossexPredictionOrderRequest } from './crossexPredictionOrderRequest';
+import { CrossexPredictionPosition } from './crossexPredictionPosition';
+import { CrossexPredictionPositionHistory } from './crossexPredictionPositionHistory';
+import { CrossexPredictionSymbolInfo } from './crossexPredictionSymbolInfo';
+import { CrossexPredictionTransaction } from './crossexPredictionTransaction';
 import { CrossexRiskLimit } from './crossexRiskLimit';
 import { CrossexRiskLimitTier } from './crossexRiskLimitTier';
 import { CrossexSecurityPosition } from './crossexSecurityPosition';
@@ -1360,6 +1393,8 @@ import { OtcQuoteRequest } from './otcQuoteRequest';
 import { OtcQuoteResponse } from './otcQuoteResponse';
 import { OtcQuoteResult } from './otcQuoteResult';
 import { OtcStableCoinOrderCreateResponse } from './otcStableCoinOrderCreateResponse';
+import { OtcStableCoinOrderDetail } from './otcStableCoinOrderDetail';
+import { OtcStableCoinOrderDetailResponse } from './otcStableCoinOrderDetailResponse';
 import { OtcStableCoinOrderListItem } from './otcStableCoinOrderListItem';
 import { OtcStableCoinOrderListResponse } from './otcStableCoinOrderListResponse';
 import { OtcStableCoinOrderListResult } from './otcStableCoinOrderListResult';
@@ -1599,6 +1634,7 @@ import { SymbolsData } from './symbolsData';
 import { SymbolsDataList } from './symbolsDataList';
 import { SystemTime } from './systemTime';
 import { Ticker } from './ticker';
+import { TokenizedSecurityInfo } from './tokenizedSecurityInfo';
 import { Tokens } from './tokens';
 import { TotalBalance } from './totalBalance';
 import { TradFiClosePositionRequest } from './tradFiClosePositionRequest';
@@ -1752,6 +1788,17 @@ let enumsMap: { [index: string]: any } = {
     'ContractMartingaleCreateRequest.StrategyType': ContractMartingaleCreateRequest.StrategyType,
     ContractMartingaleDirection: ContractMartingaleDirection,
     'CouponDetailExtraItem.Type': CouponDetailExtraItem.Type,
+    'CreateFuturesOrder.FinishAs': CreateFuturesOrder.FinishAs,
+    'CreateFuturesOrder.Status': CreateFuturesOrder.Status,
+    'CreateFuturesOrder.Tif': CreateFuturesOrder.Tif,
+    'CreateFuturesOrder.AutoSize': CreateFuturesOrder.AutoSize,
+    'CreateFuturesOrder.StpAct': CreateFuturesOrder.StpAct,
+    'CreateSpotOrder.Status': CreateSpotOrder.Status,
+    'CreateSpotOrder.Type': CreateSpotOrder.Type,
+    'CreateSpotOrder.Side': CreateSpotOrder.Side,
+    'CreateSpotOrder.TimeInForce': CreateSpotOrder.TimeInForce,
+    'CreateSpotOrder.StpAct': CreateSpotOrder.StpAct,
+    'CreateSpotOrder.FinishAs': CreateSpotOrder.FinishAs,
     'CreateTrailOrder.PriceType': CreateTrailOrder.PriceType,
     'CreateUniLend.Type': CreateUniLend.Type,
     'CreateUniLoan.Type': CreateUniLoan.Type,
@@ -1764,6 +1811,10 @@ let enumsMap: { [index: string]: any } = {
     'CrossexOrderRequest.TimeInForce': CrossexOrderRequest.TimeInForce,
     'CrossexOrderRequest.ReduceOnly': CrossexOrderRequest.ReduceOnly,
     'CrossexOrderRequest.PositionSide': CrossexOrderRequest.PositionSide,
+    'CrossexPredictionOrderRequest.Outcome': CrossexPredictionOrderRequest.Outcome,
+    'CrossexPredictionOrderRequest.Side': CrossexPredictionOrderRequest.Side,
+    'CrossexPredictionOrderRequest.Type': CrossexPredictionOrderRequest.Type,
+    'CrossexPredictionOrderRequest.TimeInForce': CrossexPredictionOrderRequest.TimeInForce,
     'CurrencyPair.TradeStatus': CurrencyPair.TradeStatus,
     'DeliveryAccountBook.Type': DeliveryAccountBook.Type,
     'DeliveryContract.Cycle': DeliveryContract.Cycle,
@@ -1866,6 +1917,9 @@ let enumsMap: { [index: string]: any } = {
     'OrderLogData.Side': OrderLogData.Side,
     'OtcBankSupplementChecklistResponseData.UserType': OtcBankSupplementChecklistResponseData.UserType,
     'OtcOrderRequest.ReceiveType': OtcOrderRequest.ReceiveType,
+    'OtcStableCoinOrderDetail.Status': OtcStableCoinOrderDetail.Status,
+    'OtcStableCoinOrderDetail.OrderType': OtcStableCoinOrderDetail.OrderType,
+    'OtcStableCoinOrderDetail.OrderTypeText': OtcStableCoinOrderDetail.OrderTypeText,
     'OtcUploadPreUploadRequest.ContentType': OtcUploadPreUploadRequest.ContentType,
     'OtcUploadPreUploadRequest.Scene': OtcUploadPreUploadRequest.Scene,
     'P2pAdDetail.LimitBasis': P2pAdDetail.LimitBasis,
@@ -2122,6 +2176,8 @@ let typeMap: { [index: string]: any } = {
     CreateEarnFixedTermLendResponse: CreateEarnFixedTermLendResponse,
     CreateEarnFixedTermLendResponseData: CreateEarnFixedTermLendResponseData,
     CreateEarnFixedTermPreRedeemResponse: CreateEarnFixedTermPreRedeemResponse,
+    CreateFuturesOrder: CreateFuturesOrder,
+    CreateFuturesOrderAllOf: CreateFuturesOrderAllOf,
     CreateMultiCollateralOrder: CreateMultiCollateralOrder,
     CreateOrder: CreateOrder,
     CreateOrder2: CreateOrder2,
@@ -2129,6 +2185,8 @@ let typeMap: { [index: string]: any } = {
     CreateOrderDetail: CreateOrderDetail,
     CreateOrderV4: CreateOrderV4,
     CreateParam: CreateParam,
+    CreateSpotOrder: CreateSpotOrder,
+    CreateSpotOrderAllOf: CreateSpotOrderAllOf,
     CreateTrailOrder: CreateTrailOrder,
     CreateTrailOrderResponse: CreateTrailOrderResponse,
     CreateTrailOrderResult: CreateTrailOrderResult,
@@ -2155,6 +2213,9 @@ let typeMap: { [index: string]: any } = {
     CrossexConvertOrderResponse: CrossexConvertOrderResponse,
     CrossexConvertQuoteRequest: CrossexConvertQuoteRequest,
     CrossexConvertQuoteResponse: CrossexConvertQuoteResponse,
+    CrossexFundAccount: CrossexFundAccount,
+    CrossexFundAccountBook: CrossexFundAccountBook,
+    CrossexFundAsset: CrossexFundAsset,
     CrossexHistoricalMarginPosition: CrossexHistoricalMarginPosition,
     CrossexHistoricalPosition: CrossexHistoricalPosition,
     CrossexInterestRate: CrossexInterestRate,
@@ -2172,6 +2233,14 @@ let typeMap: { [index: string]: any } = {
     CrossexOrderRequest: CrossexOrderRequest,
     CrossexOrderUpdateRequest: CrossexOrderUpdateRequest,
     CrossexPosition: CrossexPosition,
+    CrossexPositionRiskLimit: CrossexPositionRiskLimit,
+    CrossexPositionRiskLimitTier: CrossexPositionRiskLimitTier,
+    CrossexPredictionOrder: CrossexPredictionOrder,
+    CrossexPredictionOrderRequest: CrossexPredictionOrderRequest,
+    CrossexPredictionPosition: CrossexPredictionPosition,
+    CrossexPredictionPositionHistory: CrossexPredictionPositionHistory,
+    CrossexPredictionSymbolInfo: CrossexPredictionSymbolInfo,
+    CrossexPredictionTransaction: CrossexPredictionTransaction,
     CrossexRiskLimit: CrossexRiskLimit,
     CrossexRiskLimitTier: CrossexRiskLimitTier,
     CrossexSecurityPosition: CrossexSecurityPosition,
@@ -2469,6 +2538,8 @@ let typeMap: { [index: string]: any } = {
     OtcQuoteResponse: OtcQuoteResponse,
     OtcQuoteResult: OtcQuoteResult,
     OtcStableCoinOrderCreateResponse: OtcStableCoinOrderCreateResponse,
+    OtcStableCoinOrderDetail: OtcStableCoinOrderDetail,
+    OtcStableCoinOrderDetailResponse: OtcStableCoinOrderDetailResponse,
     OtcStableCoinOrderListItem: OtcStableCoinOrderListItem,
     OtcStableCoinOrderListResponse: OtcStableCoinOrderListResponse,
     OtcStableCoinOrderListResult: OtcStableCoinOrderListResult,
@@ -2700,6 +2771,7 @@ let typeMap: { [index: string]: any } = {
     SymbolsDataList: SymbolsDataList,
     SystemTime: SystemTime,
     Ticker: Ticker,
+    TokenizedSecurityInfo: TokenizedSecurityInfo,
     Tokens: Tokens,
     TotalBalance: TotalBalance,
     TradFiClosePositionRequest: TradFiClosePositionRequest,

@@ -16,5 +16,6 @@ Name | Type | Description | Notes
 **chains** | [**Array<SpotCurrencyChain>**](SpotCurrencyChain.md) | All blockchains associated with this currency. | [optional] [default to undefined]
 **totalSupply** | **string** | Total supply | [optional] [default to undefined]
 **marketCap** | **string** | Market cap | [optional] [default to undefined]
+**tokenizedSecurityInfo** | [**TokenizedSecurityInfo**](TokenizedSecurityInfo.md) |  | [optional] [default to undefined]
 **category** | **Array<string>** | Currency categories - stocks: Stocks - metals: Metals - indices: Indices - forex: Forex - commodities: Commodities | [optional] [default to undefined]
 

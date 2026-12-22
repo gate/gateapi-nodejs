@@ -10,7 +10,7 @@
  */
 
 /**
- * Total balances calculated with specified currency unit
+ * Total account balance converted to the target currency
  */
 export class AccountBalance {
     /**

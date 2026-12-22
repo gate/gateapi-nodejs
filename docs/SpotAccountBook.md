@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **change** | **string** | Amount changed. Positive value means transferring in, while negative out | [optional] [default to undefined]
 **balance** | **string** | Balance after change | [optional] [default to undefined]
 **type** | **string** | Account change type; deprecated (see &#x60;code&#x60; for account change type encoding) | [optional] [default to undefined]
-**code** | **string** | Account change code, see [Asset Record Code] (Asset Record Code) | [optional] [default to undefined]
+**code** | **string** | Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code). | [optional] [default to undefined]
 **text** | **string** | Additional information | [optional] [default to undefined]
 

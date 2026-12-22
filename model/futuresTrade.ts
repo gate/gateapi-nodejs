@@ -23,6 +23,10 @@ export class FuturesTrade {
      */
     'createTimeMs'?: number;
     /**
+     * Trade time as a Unix timestamp in microseconds. Returned only when the `timeUnit` request header is `microsecond`; otherwise omitted
+     */
+    'createTimeUs'?: number | bigint;
+    /**
      * Futures contract
      */
     'contract'?: string;
@@ -56,6 +60,11 @@ export class FuturesTrade {
             name: 'createTimeMs',
             baseName: 'create_time_ms',
             type: 'double',
+        },
+        {
+            name: 'createTimeUs',
+            baseName: 'create_time_us',
+            type: 'int64',
         },
         {
             name: 'contract',

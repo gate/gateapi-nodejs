@@ -17,7 +17,7 @@ export class SubAccountMarginBalance {
      */
     'uid'?: string;
     /**
-     * Margin account balances
+     * Account balance information
      */
     'available'?: Array<MarginAccount>;
 

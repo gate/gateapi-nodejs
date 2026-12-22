@@ -28,4 +28,5 @@ Name | Type | Description | Notes
 **createTime** | **string** | Position Creation Time | [optional] [default to undefined]
 **updateTime** | **string** | Position Update Time | [optional] [default to undefined]
 **closedPnl** | **string** | Realized PnL | [optional] [default to undefined]
+**riskLimits** | [**Array<CrossexPositionRiskLimit>**](CrossexPositionRiskLimit.md) | Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position\&#39;s &#x60;symbol&#x60; and its &#x60;tiers&#x60;. | [optional] [default to undefined]
 

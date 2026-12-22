@@ -78,7 +78,7 @@ export class OrderHistoryListItem {
      */
     'avgFillPrice'?: string | null;
     /**
-     * fee
+     * Fee
      */
     'commission'?: string;
     /**

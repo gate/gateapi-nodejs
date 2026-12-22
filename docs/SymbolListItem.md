@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **shortMm** | **string** | Maintenance margin ratio for short positions | [optional] [default to undefined]
 **longBorrowingRate** | **string** | Annual margin financing interest rate. An empty string indicates that no valid rate is currently available. | [optional] [default to undefined]
 **shortBorrowingRate** | **string** | Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available. | [optional] [default to undefined]
+**isin** | **string** | International Securities Identification Number (ISIN) | [optional] [default to undefined]
 
 ## Enum: SymbolListItem.Exchange
 

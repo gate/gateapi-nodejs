@@ -50,7 +50,7 @@ export class OtcOrderRequest {
      */
     'bankId': string;
     /**
-     * Name used for the remittance. Allowed values depend on the user type: Corporate users: YOU (remit in your company\'s name), GATE (remit in Gate\'s name), RECIPIENT (remit in the recipient\'s name); Individual users: GATE (remit in Gate\'s name), PERSON (remit in the user\'s own name).
+     * Optional remittance designation. If provided, choose a value for your account type: Corporate accounts: `YOU` (remit in your company\'s name), `GATE` (remit in Gate\'s name), `RECIPIENT` (remit in the recipient\'s name), or `VA` (remit via a virtual account). Individual accounts: `GATE` (remit in Gate\'s name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).
      */
     'receiveType'?: OtcOrderRequest.ReceiveType;
 
@@ -120,5 +120,6 @@ export namespace OtcOrderRequest {
         GATE = <any>'GATE',
         RECIPIENT = <any>'RECIPIENT',
         PERSON = <any>'PERSON',
+        VA = <any>'VA',
     }
 }

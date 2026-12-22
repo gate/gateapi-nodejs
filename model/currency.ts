@@ -10,6 +10,7 @@
  */
 
 import { SpotCurrencyChain } from './spotCurrencyChain';
+import { TokenizedSecurityInfo } from './tokenizedSecurityInfo';
 
 export class Currency {
     /**
@@ -60,6 +61,7 @@ export class Currency {
      * Market cap
      */
     'marketCap'?: string;
+    'tokenizedSecurityInfo'?: TokenizedSecurityInfo;
     /**
      * Currency categories - stocks: Stocks - metals: Metals - indices: Indices - forex: Forex - commodities: Commodities
      */
@@ -127,6 +129,11 @@ export class Currency {
             name: 'marketCap',
             baseName: 'market_cap',
             type: 'string',
+        },
+        {
+            name: 'tokenizedSecurityInfo',
+            baseName: 'tokenized_security_info',
+            type: 'TokenizedSecurityInfo',
         },
         {
             name: 'category',

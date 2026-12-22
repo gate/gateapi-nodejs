@@ -192,7 +192,7 @@ const contract = "BTC_USDT_20200814"; // string | Futures contract
 const opts = {
   'limit': 100, // number | Maximum number of records returned in a single list
   'lastId': "12345", // string | Use the ID of the last record in the previous list as the starting point for the next list.This field is no longer supported. For new requests, please use the fromand tofields to specify the time rang
-  'from': BigInt('1546905600'), // number | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned. 
+  'from': BigInt('1546905600'), // number | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned.
   'to': BigInt('1546935600') // number | Specify end time in Unix seconds, default to current time.
 };
 api.listDeliveryTrades(settle, contract, opts)
@@ -209,7 +209,7 @@ Name | Type | Description  | Notes
  **contract** | **string**| Futures contract | [default to undefined]
  **limit** | **number**| Maximum number of records returned in a single list | [optional] [default to 100]
  **lastId** | **string**| Use the ID of the last record in the previous list as the starting point for the next list.This field is no longer supported. For new requests, please use the fromand tofields to specify the time rang | [optional] [default to undefined]
- **from** | **number &#124; bigint**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  | [optional] [default to undefined]
+ **from** | **number &#124; bigint**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. | [optional] [default to undefined]
  **to** | **number &#124; bigint**| Specify end time in Unix seconds, default to current time. | [optional] [default to undefined]
 
 ### Return type

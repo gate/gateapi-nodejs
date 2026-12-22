@@ -19,6 +19,7 @@ import { ContractStat } from '../model/contractStat';
 import { CountdownCancelAllFuturesTask } from '../model/countdownCancelAllFuturesTask';
 import { CreateChaseOrderReq } from '../model/createChaseOrderReq';
 import { CreateChaseOrderResp } from '../model/createChaseOrderResp';
+import { CreateFuturesOrder } from '../model/createFuturesOrder';
 import { CreateTrailOrder } from '../model/createTrailOrder';
 import { CreateTrailOrderResponse } from '../model/createTrailOrderResponse';
 import { FundingRateRecord } from '../model/fundingRateRecord';
@@ -499,11 +500,19 @@ export class FuturesApi {
      * @param opts.lastId Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range
      * @param opts.from Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.
      * @param opts.to Specify end time in Unix seconds, default to current time.
+     * @param opts.timeUnit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
      */
     public async listFuturesTrades(
         settle: 'btc' | 'usdt' | 'usd1',
         contract: string,
-        opts?: { limit?: number; offset?: number; lastId?: string; from?: number | bigint; to?: number | bigint },
+        opts?: {
+            limit?: number;
+            offset?: number;
+            lastId?: string;
+            from?: number | bigint;
+            to?: number | bigint;
+            timeUnit?: 'microsecond';
+        },
     ): Promise<{ response: AxiosResponse; body: Array<FuturesTrade> }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath =
@@ -590,6 +599,10 @@ export class FuturesApi {
                 toSerialized = toSerialized.join(',');
             }
             localVarQueryParameters['to'] = toSerialized;
+        }
+
+        if (opts.timeUnit !== undefined) {
+            localVarHeaderParams['timeUnit'] = ObjectSerializer.serialize(opts.timeUnit, 'TimeUnit');
         }
 
         const config: AxiosRequestConfig = {
@@ -2773,13 +2786,13 @@ export class FuturesApi {
      * - When placing an order, the number of contracts is specified `size`, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface `quanto_multiplier` - To place an order with a fractional contract size, query the contract with `X-Gate-Size-Decimal: 1`, check that `enable_decimal` is `true`, and read `order_size_min` and `order_size_max`. Send the same header when placing the order and pass fractional `size` or fractional displayed iceberg size `iceberg` as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting `reduce_only` to `true` can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set `size` to 0 and `close` to `true` - In hedge mode:   - Reduce a position: with `reduce_only=true`, a positive `size` reduces the short position and a negative `size` reduces the long position.   - Increase a position: with `reduce_only=false`, a positive `size` increases the long position and a negative `size` increases the short position.   - Close a position: set `size=0`, select the closing side with `auto_size`, and set `reduce_only=true`.   - `reduce_only` ensures position reduction only and prevents increasing the position. - Set `stp_act` to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter `stp_act`
      * @summary Place futures order
      * @param settle Perpetual futures settlement currency
-     * @param futuresOrder
+     * @param createFuturesOrder
      * @param opts Optional parameters
      * @param opts.xGateExptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected
      */
     public async createFuturesOrder(
         settle: 'btc' | 'usdt' | 'usd1',
-        futuresOrder: FuturesOrder,
+        createFuturesOrder: CreateFuturesOrder,
         opts?: { xGateExptime?: string },
     ): Promise<{ response: AxiosResponse; body: FuturesOrder }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
@@ -2801,9 +2814,11 @@ export class FuturesApi {
             throw new Error('Required parameter settle was null or undefined when calling createFuturesOrder.');
         }
 
-        // verify required parameter 'futuresOrder' is not null or undefined
-        if (futuresOrder === null || futuresOrder === undefined) {
-            throw new Error('Required parameter futuresOrder was null or undefined when calling createFuturesOrder.');
+        // verify required parameter 'createFuturesOrder' is not null or undefined
+        if (createFuturesOrder === null || createFuturesOrder === undefined) {
+            throw new Error(
+                'Required parameter createFuturesOrder was null or undefined when calling createFuturesOrder.',
+            );
         }
 
         opts = opts || {};
@@ -2816,7 +2831,7 @@ export class FuturesApi {
             params: localVarQueryParameters,
             headers: localVarHeaderParams,
             url: localVarPath,
-            data: ObjectSerializer.serialize(futuresOrder, 'FuturesOrder'),
+            data: ObjectSerializer.serialize(createFuturesOrder, 'CreateFuturesOrder'),
         };
 
         const authSettings = ['apiv4'];
@@ -2937,7 +2952,7 @@ export class FuturesApi {
     }
 
     /**
-     *
+     * The optional `time_unit` query parameter sets the timestamp unit for `from` and `to`. Use `s` for seconds, `ms` for milliseconds, or `us` for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit `time_unit` and send `from` and `to` as Unix seconds.
      * @summary Query futures order list by time range
      * @param settle Perpetual futures settlement currency
      * @param opts Optional parameters
@@ -3036,7 +3051,7 @@ export class FuturesApi {
     }
 
     /**
-     * - Up to 10 orders per request - If any of the order\'s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the `succeeded` field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the `label` field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+     * - This endpoint does not support `rpi_taker_access`. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order\'s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the `succeeded` field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the `label` field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
      * @summary Place batch futures orders
      * @param settle Perpetual futures settlement currency
      * @param futuresOrder
@@ -3280,10 +3295,18 @@ export class FuturesApi {
      * @param opts.limit Maximum number of records returned in a single list
      * @param opts.offset List offset, starting from 0
      * @param opts.lastId Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using \&#39;GET /futures/{settle}/my_trades_timerange\&#39;.
+     * @param opts.timeUnit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
      */
     public async getMyTrades(
         settle: 'btc' | 'usdt' | 'usd1',
-        opts?: { contract?: string; order?: number | bigint; limit?: number; offset?: number; lastId?: string },
+        opts?: {
+            contract?: string;
+            order?: number | bigint;
+            limit?: number;
+            offset?: number;
+            lastId?: string;
+            timeUnit?: 'microsecond';
+        },
     ): Promise<{ response: AxiosResponse; body: Array<MyFuturesTrade> }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath =
@@ -3360,6 +3383,10 @@ export class FuturesApi {
             localVarQueryParameters['last_id'] = lastIdSerialized;
         }
 
+        if (opts.timeUnit !== undefined) {
+            localVarHeaderParams['timeUnit'] = ObjectSerializer.serialize(opts.timeUnit, 'TimeUnit');
+        }
+
         const config: AxiosRequestConfig = {
             method: 'GET',
             params: localVarQueryParameters,
@@ -3382,6 +3409,7 @@ export class FuturesApi {
      * @param opts.limit Maximum number of records returned in a single list
      * @param opts.offset List offset, starting from 0
      * @param opts.role Query role, maker or taker
+     * @param opts.timeUnit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
      */
     public async getMyTradesWithTimeRange(
         settle: 'btc' | 'usdt' | 'usd1',
@@ -3392,6 +3420,7 @@ export class FuturesApi {
             limit?: number;
             offset?: number;
             role?: string;
+            timeUnit?: 'microsecond';
         },
     ): Promise<{ response: AxiosResponse; body: Array<MyFuturesTradeTimeRange> }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
@@ -3476,6 +3505,10 @@ export class FuturesApi {
                 roleSerialized = roleSerialized.join(',');
             }
             localVarQueryParameters['role'] = roleSerialized;
+        }
+
+        if (opts.timeUnit !== undefined) {
+            localVarHeaderParams['timeUnit'] = ObjectSerializer.serialize(opts.timeUnit, 'TimeUnit');
         }
 
         const config: AxiosRequestConfig = {

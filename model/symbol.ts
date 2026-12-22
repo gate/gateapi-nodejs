@@ -15,7 +15,7 @@ export class Symbol {
      */
     'symbol': string;
     /**
-     * Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)
+     * Trading venue (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, or `ASTER`). For stocks and ETFs, returns the listing market (`US`, `HK`, `KR`, or `JP`).
      */
     'exchangeType': string;
     /**
@@ -23,7 +23,7 @@ export class Symbol {
      */
     'businessType': string;
     /**
-     * Status (`live` running / `suspend` paused).
+     * Trading status (`live`: active, `suspend`: suspended, `rebase`: contract position adjustment has started)
      */
     'state': string;
     /**
@@ -43,7 +43,7 @@ export class Symbol {
      */
     'tickSize': string;
     /**
-     * maximumopen orderamount
+     * Maximum number of open orders
      */
     'maxNumOrders': string;
     /**

@@ -389,8 +389,9 @@ const opts = {
   'limit': 100, // number | Maximum number of records returned in a single list
   'offset': 0, // number | List offset, starting from 0
   'lastId': "12345", // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use `from` and `to` instead to limit time range
-  'from': BigInt('1546905600'), // number | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned. 
-  'to': BigInt('1546935600') // number | Specify end time in Unix seconds, default to current time.
+  'from': BigInt('1546905600'), // number | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned.
+  'to': BigInt('1546935600'), // number | Specify end time in Unix seconds, default to current time.
+  'timeUnit': "microsecond" // 'microsecond' | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds.
 };
 api.listFuturesTrades(settle, contract, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -407,8 +408,9 @@ Name | Type | Description  | Notes
  **limit** | **number**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **number**| List offset, starting from 0 | [optional] [default to 0]
  **lastId** | **string**| Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range | [optional] [default to undefined]
- **from** | **number &#124; bigint**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  | [optional] [default to undefined]
+ **from** | **number &#124; bigint**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. | [optional] [default to undefined]
  **to** | **number &#124; bigint**| Specify end time in Unix seconds, default to current time. | [optional] [default to undefined]
+ **timeUnit** | **TimeUnit**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional] [default to undefined]
 
 ### Return type
 
@@ -1870,7 +1872,7 @@ Promise<{ response: AxiosResponse; body: Array<FuturesOrder>; }> [FuturesOrder](
 
 ## createFuturesOrder
 
-> Promise<{ response: http.IncomingMessage; body: FuturesOrder; }> createFuturesOrder(settle, futuresOrder, opts)
+> Promise<{ response: http.IncomingMessage; body: FuturesOrder; }> createFuturesOrder(settle, createFuturesOrder, opts)
 
 Place futures order
 
@@ -1888,11 +1890,11 @@ client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.FuturesApi(client);
 const settle = "usdt"; // 'btc' | 'usdt' | 'usd1' | Perpetual futures settlement currency
-const futuresOrder = new FuturesOrder(); // FuturesOrder | 
+const createFuturesOrder = new CreateFuturesOrder(); // CreateFuturesOrder | 
 const opts = {
   'xGateExptime': "1689560679123" // string | Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected
 };
-api.createFuturesOrder(settle, futuresOrder, opts)
+api.createFuturesOrder(settle, createFuturesOrder, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -1903,7 +1905,7 @@ api.createFuturesOrder(settle, futuresOrder, opts)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **settle** | **Settle**| Perpetual futures settlement currency | [default to undefined]
- **futuresOrder** | [**FuturesOrder**](FuturesOrder.md)|  | 
+ **createFuturesOrder** | [**CreateFuturesOrder**](CreateFuturesOrder.md)|  | 
  **xGateExptime** | **string**| Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected | [optional] [default to undefined]
 
 ### Return type
@@ -1984,6 +1986,8 @@ Promise<{ response: AxiosResponse; body: Array<FuturesOrder>; }> [FuturesOrder](
 
 Query futures order list by time range
 
+The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
+
 ### Example
 
 ```typescript
@@ -2039,7 +2043,7 @@ Promise<{ response: AxiosResponse; body: Array<FuturesOrderTimerange>; }> [Futur
 
 Place batch futures orders
 
-- Up to 10 orders per request - If any of the order\&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+- This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order\&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
 
 ### Example
 
@@ -2260,7 +2264,8 @@ const opts = {
   'order': BigInt('12345'), // number | Futures order ID, return related data only if specified
   'limit': 100, // number | Maximum number of records returned in a single list
   'offset': 0, // number | List offset, starting from 0
-  'lastId': "12345" // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using \'GET /futures/{settle}/my_trades_timerange\'.
+  'lastId': "12345", // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using \'GET /futures/{settle}/my_trades_timerange\'.
+  'timeUnit': "microsecond" // 'microsecond' | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds.
 };
 api.getMyTrades(settle, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -2278,6 +2283,7 @@ Name | Type | Description  | Notes
  **limit** | **number**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **number**| List offset, starting from 0 | [optional] [default to 0]
  **lastId** | **string**| Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using \&#39;GET /futures/{settle}/my_trades_timerange\&#39;. | [optional] [default to undefined]
+ **timeUnit** | **TimeUnit**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional] [default to undefined]
 
 ### Return type
 
@@ -2316,7 +2322,8 @@ const opts = {
   'to': BigInt('1547706332'), // number | Termination Timestamp  Specify the end time. If not specified, it defaults to the current time, and the time format is a Unix timestamp
   'limit': 100, // number | Maximum number of records returned in a single list
   'offset': 0, // number | List offset, starting from 0
-  'role': "maker" // string | Query role, maker or taker
+  'role': "maker", // string | Query role, maker or taker
+  'timeUnit': "microsecond" // 'microsecond' | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds.
 };
 api.getMyTradesWithTimeRange(settle, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -2335,6 +2342,7 @@ Name | Type | Description  | Notes
  **limit** | **number**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **number**| List offset, starting from 0 | [optional] [default to 0]
  **role** | **string**| Query role, maker or taker | [optional] [default to undefined]
+ **timeUnit** | **TimeUnit**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional] [default to undefined]
 
 ### Return type
 

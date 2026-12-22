@@ -22,6 +22,7 @@ import { OtcOrderRequest } from '../model/otcOrderRequest';
 import { OtcQuoteRequest } from '../model/otcQuoteRequest';
 import { OtcQuoteResponse } from '../model/otcQuoteResponse';
 import { OtcStableCoinOrderCreateResponse } from '../model/otcStableCoinOrderCreateResponse';
+import { OtcStableCoinOrderDetailResponse } from '../model/otcStableCoinOrderDetailResponse';
 import { OtcStableCoinOrderListResponse } from '../model/otcStableCoinOrderListResponse';
 import { OtcStableCoinOrderRequest } from '../model/otcStableCoinOrderRequest';
 import { OtcUploadPreUploadRequest } from '../model/otcUploadPreUploadRequest';
@@ -953,6 +954,53 @@ export class OTCApi {
         return this.client.request<OtcStableCoinOrderListResponse>(
             config,
             'OtcStableCoinOrderListResponse',
+            authSettings,
+        );
+    }
+
+    /**
+     * Use the `data.lists[].id` returned by the stablecoin order list as `order_id` to retrieve one online stablecoin order. Only online orders are supported. `pay_amount`, `get_amount`, `actual_get_amount` and `rate` are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. `status` is the order display status. `PROCESSING` means in progress, `DONE` means completed, and `FAILED` means failed. `transfer_status` retains the raw transfer status.
+     * @summary Stablecoin order details
+     * @param orderId Online stablecoin order ID from the order list field data.lists[].id
+     */
+    public async getStableCoinOrderDetail(
+        orderId: number | bigint,
+    ): Promise<{ response: AxiosResponse; body: OtcStableCoinOrderDetailResponse }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/otc/stable_coin/order/detail';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        // verify required parameter 'orderId' is not null or undefined
+        if (orderId === null || orderId === undefined) {
+            throw new Error('Required parameter orderId was null or undefined when calling getStableCoinOrderDetail.');
+        }
+
+        let orderIdSerialized = ObjectSerializer.serializeQueryParameter(ObjectSerializer.serialize(orderId, 'int64'));
+        // Multi-valued form query keeps repeated names; CSV is used only when declared.
+        if (Array.isArray(orderIdSerialized)) {
+            orderIdSerialized = orderIdSerialized.join(',');
+        }
+        localVarQueryParameters['order_id'] = orderIdSerialized;
+
+        const config: AxiosRequestConfig = {
+            method: 'GET',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<OtcStableCoinOrderDetailResponse>(
+            config,
+            'OtcStableCoinOrderDetailResponse',
             authSettings,
         );
     }

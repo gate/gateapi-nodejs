@@ -17,7 +17,7 @@ export class SubAccountCrossMarginBalance {
      */
     'uid'?: string;
     /**
-     * 账户余额信息
+     * Account balance information
      */
     'available'?: SubCrossMarginAccount;
 

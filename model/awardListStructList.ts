@@ -31,7 +31,7 @@ export class AwardListStructList {
      */
     'interest': string;
     /**
-     * fee
+     * Fee
      */
     'fee': string;
     /**

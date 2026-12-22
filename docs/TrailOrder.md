@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **priceType** | **TrailOrder.PriceType** | Activation price type: 0-unknown, 1-latest price, 2-index price, 3-mark price | [optional] [default to undefined]
 **priceOffset** | **string** | Callback ratio or price distance, e.g., &#x60;0.1&#x60; or &#x60;0.1%&#x60; | [optional] [default to undefined]
 **text** | **string** | Custom field | [optional] [default to undefined]
-**reduceOnly** | **boolean** | Reduce Position Only | [optional] [default to undefined]
+**reduceOnly** | **boolean** | Reduce only | [optional] [default to undefined]
 **positionRelated** | **boolean** | Whether bound to position | [optional] [default to undefined]
 **createdAt** | **string** | Created time | [optional] [readonly] [default to undefined]
 **activatedAt** | **string** | Activation time | [optional] [readonly] [default to undefined]

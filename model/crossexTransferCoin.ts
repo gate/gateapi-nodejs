@@ -15,13 +15,13 @@ export class CrossexTransferCoin {
      */
     'coin': string;
     /**
-     * Minimum transfer amount (estimated fee included)
+     * Minimum transfer amount, including the estimated fee, as a decimal string
      */
-    'minTransAmount': number;
+    'minTransAmount': string;
     /**
-     * Estimated Fee
+     * Estimated fee as a decimal string
      */
-    'estFee': number;
+    'estFee': string;
     /**
      * Precision
      */
@@ -42,12 +42,12 @@ export class CrossexTransferCoin {
         {
             name: 'minTransAmount',
             baseName: 'min_trans_amount',
-            type: 'double',
+            type: 'string',
         },
         {
             name: 'estFee',
             baseName: 'est_fee',
-            type: 'double',
+            type: 'string',
         },
         {
             name: 'precision',

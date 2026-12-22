@@ -9,6 +9,8 @@
  * Do not edit the class manually.
  */
 
+import { CrossexPositionRiskLimit } from './crossexPositionRiskLimit';
+
 export class CrossexPosition {
     /**
      * User ID
@@ -106,6 +108,10 @@ export class CrossexPosition {
      * Realized PnL
      */
     'closedPnl'?: string;
+    /**
+     * Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position\'s `symbol` and its `tiers`.
+     */
+    'riskLimits'?: Array<CrossexPositionRiskLimit>;
 
     static discriminator: string | undefined = undefined;
 
@@ -229,6 +235,11 @@ export class CrossexPosition {
             name: 'closedPnl',
             baseName: 'closed_pnl',
             type: 'string',
+        },
+        {
+            name: 'riskLimits',
+            baseName: 'risk_limits',
+            type: 'Array<CrossexPositionRiskLimit>',
         },
     ];
 

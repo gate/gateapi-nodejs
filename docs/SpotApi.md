@@ -50,7 +50,7 @@ Method | HTTP request | Description
 
 Query all currency information
 
-When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+&#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Example
 
@@ -88,6 +88,8 @@ No authorization required
 > Promise<{ response: http.IncomingMessage; body: Currency; }> getCurrency(currency)
 
 Query single currency information
+
+&#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Example
 
@@ -661,7 +663,7 @@ Promise<{ response: AxiosResponse; body: Array<SpotAccountBook>; }> [SpotAccount
 
 Batch place orders
 
-Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
 
 ### Example
 
@@ -820,7 +822,7 @@ client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.SpotApi(client);
 const currencyPair = "BTC_USDT"; // string | Query by specified currency pair. Required for open orders, optional for filled orders
-const status = "open"; // string | List orders based on status  `open` - order is waiting to be filled `finished` - order has been filled or cancelled 
+const status = "open"; // string | List orders based on status  `open` - order is waiting to be filled `finished` - order has been filled or cancelled
 const opts = {
   'page': 1, // number | Page number
   'limit': 100, // number | Maximum number of records to be returned. If `status` is `open`, maximum of `limit` is 100
@@ -840,7 +842,7 @@ api.listOrders(currencyPair, status, opts)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **currencyPair** | **string**| Query by specified currency pair. Required for open orders, optional for filled orders | [default to undefined]
- **status** | **string**| List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled  | [default to undefined]
+ **status** | **string**| List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled | [default to undefined]
  **page** | **number**| Page number | [optional] [default to 1]
  **limit** | **number**| Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 | [optional] [default to 100]
  **account** | **string**| Specify query account | [optional] [default to undefined]
@@ -863,7 +865,7 @@ Promise<{ response: AxiosResponse; body: Array<Order>; }> [Order](Order.md)
 
 ## createOrder
 
-> Promise<{ response: http.IncomingMessage; body: Order; }> createOrder(order, opts)
+> Promise<{ response: http.IncomingMessage; body: Order; }> createOrder(createSpotOrder, opts)
 
 Create order
 
@@ -880,11 +882,11 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.SpotApi(client);
-const order = new Order(); // Order | 
+const createSpotOrder = new CreateSpotOrder(); // CreateSpotOrder | 
 const opts = {
   'xGateExptime': "1689560679123" // string | Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected
 };
-api.createOrder(order, opts)
+api.createOrder(createSpotOrder, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -894,7 +896,7 @@ api.createOrder(order, opts)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order** | [**Order**](Order.md)|  | 
+ **createSpotOrder** | [**CreateSpotOrder**](CreateSpotOrder.md)|  | 
  **xGateExptime** | **string**| Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected | [optional] [default to undefined]
 
 ### Return type

@@ -29,6 +29,10 @@ export class FutureCancelOrderResult {
      * Error description when cancellation fails, empty if successful
      */
     'message'?: string;
+    /**
+     * Futures contract identifier. Returned on successful cancellation. If cancellation fails, the field is empty or omitted.
+     */
+    'contract'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -51,6 +55,11 @@ export class FutureCancelOrderResult {
         {
             name: 'message',
             baseName: 'message',
+            type: 'string',
+        },
+        {
+            name: 'contract',
+            baseName: 'contract',
             type: 'string',
         },
     ];

@@ -31,11 +31,11 @@ export class CrossexTrade {
      */
     'symbol'?: string;
     /**
-     * Exchange
+     * Trading venue. For a stock or ETF fill, returns the listing market (`US`, `HK`, `KR`, or `JP`).
      */
     'exchangeType'?: string;
     /**
-     * Business Type
+     * Business type. The value is `STOCK` for a stock or `ETF` for an ETF.
      */
     'businessType'?: string;
     /**
@@ -51,7 +51,11 @@ export class CrossexTrade {
      */
     'price'?: string;
     /**
-     * fee
+     * Settlement exchange rate used for this stock or ETF fill, as a decimal string. The value is the amount of USDT per unit of the listing market\'s quote currency. This field may be absent from older fills.
+     */
+    'fxRate'?: string;
+    /**
+     * Fee
      */
     'fee'?: string;
     /**
@@ -134,6 +138,11 @@ export class CrossexTrade {
         {
             name: 'price',
             baseName: 'price',
+            type: 'string',
+        },
+        {
+            name: 'fxRate',
+            baseName: 'fx_rate',
             type: 'string',
         },
         {

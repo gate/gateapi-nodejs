@@ -43,7 +43,7 @@ export class OrderListStructList {
      */
     'exchangeAmount': string;
     /**
-     * fee
+     * Fee
      */
     'fee': string;
 

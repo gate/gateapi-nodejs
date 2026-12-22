@@ -17,7 +17,7 @@ export class ListActivityTypesResponse {
      */
     'code': number;
     /**
-     * 响应消息，成功时为 \"success\"
+     * Response message. Returns \"success\" on success.
      */
     'message': string;
     'data': ListActivityTypesResponseData;
