@@ -10,9 +10,12 @@
  */
 
 /**
- * Inner create-bank-card `multipart/form-data`. Account-opening proof file (choose one):  - **Pre-upload**: `documentation_file_key` + `file_type` (call `POST /otc/upload/pre_upload` first, `scene=bank`); - **Multipart direct upload**: `documentation_file` file field.
+ * Form request for adding a bank account. In the compliance flow, send bank_materials as a serialized JSON object in a single form field. When submitting proof of account opening in the legacy flow, upload documentation_file directly or submit both documentation_file_key and file_type from the pre-upload flow. API bank creation is exempt from address-proof and liveness checks.
  */
 export class OtcBankCreateMultipartRequest {
+    /**
+     * Bank account holder name in plain UTF-8.
+     */
     'bankAccountName': string;
     'bankName': string;
     'bankCountry': string;
@@ -34,6 +37,34 @@ export class OtcBankCreateMultipartRequest {
      * Required when using documentation_file_key; plaintext MIME or its base64
      */
     'fileType'?: string;
+    /**
+     * Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.
+     */
+    'requestId'?: string;
+    /**
+     * 2=categorized material schema.
+     */
+    'materialSchemaVersion'?: OtcBankCreateMultipartRequest.MaterialSchemaVersion;
+    /**
+     * JSON object text containing categorized key/file_type references. An empty object does not clear all categories.
+     */
+    'bankMaterials'?: string;
+    /**
+     * Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+     */
+    'bindingReason'?: string;
+    /**
+     * Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+     */
+    'withdrawalRelationship'?: string;
+    /**
+     * Send agreement.version only when requires_confirmation=true.
+     */
+    'agreementVersion'?: string;
+    /**
+     * Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+     */
+    'agreementAccepted'?: boolean;
 
     static discriminator: string | undefined = undefined;
 
@@ -98,9 +129,50 @@ export class OtcBankCreateMultipartRequest {
             baseName: 'file_type',
             type: 'string',
         },
+        {
+            name: 'requestId',
+            baseName: 'request_id',
+            type: 'string',
+        },
+        {
+            name: 'materialSchemaVersion',
+            baseName: 'material_schema_version',
+            type: 'OtcBankCreateMultipartRequest.MaterialSchemaVersion',
+        },
+        {
+            name: 'bankMaterials',
+            baseName: 'bank_materials',
+            type: 'string',
+        },
+        {
+            name: 'bindingReason',
+            baseName: 'binding_reason',
+            type: 'string',
+        },
+        {
+            name: 'withdrawalRelationship',
+            baseName: 'withdrawal_relationship',
+            type: 'string',
+        },
+        {
+            name: 'agreementVersion',
+            baseName: 'agreement_version',
+            type: 'string',
+        },
+        {
+            name: 'agreementAccepted',
+            baseName: 'agreement_accepted',
+            type: 'boolean',
+        },
     ];
 
     static getAttributeTypeMap() {
         return OtcBankCreateMultipartRequest.attributeTypeMap;
+    }
+}
+
+export namespace OtcBankCreateMultipartRequest {
+    export enum MaterialSchemaVersion {
+        NUMBER_2 = <any>2,
     }
 }

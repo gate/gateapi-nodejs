@@ -12,10 +12,17 @@
 /* tslint:disable:no-unused-locals */
 import { OtcActionResponse } from '../model/otcActionResponse';
 import { OtcBankCreateResponse } from '../model/otcBankCreateResponse';
+import { OtcBankDetailResponse } from '../model/otcBankDetailResponse';
 import { OtcBankIdRequest } from '../model/otcBankIdRequest';
 import { OtcBankListResponse } from '../model/otcBankListResponse';
+import { OtcBankMutationResponse } from '../model/otcBankMutationResponse';
+import { OtcBankRequirementsResponse } from '../model/otcBankRequirementsResponse';
+import { OtcBankResubmitRequest } from '../model/otcBankResubmitRequest';
 import { OtcBankSupplementChecklistResponse } from '../model/otcBankSupplementChecklistResponse';
+import { OtcBankSupplementRequest } from '../model/otcBankSupplementRequest';
+import { OtcBankSupplementSummaryResponse } from '../model/otcBankSupplementSummaryResponse';
 import { OtcMarkOrderPaidRequest } from '../model/otcMarkOrderPaidRequest';
+import { OtcOrderCreateResponse } from '../model/otcOrderCreateResponse';
 import { OtcOrderDetailResponse } from '../model/otcOrderDetailResponse';
 import { OtcOrderListResponse } from '../model/otcOrderListResponse';
 import { OtcOrderRequest } from '../model/otcOrderRequest';
@@ -47,7 +54,7 @@ export class OTCApi {
     }
 
     /**
-     * Create fiat and stablecoin quotes, supporting both PAY and GET directions
+     * Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token=1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
      * @summary Fiat and stablecoin quote
      * @param otcQuoteRequest
      */
@@ -84,13 +91,13 @@ export class OTCApi {
     }
 
     /**
-     * Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+     * Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional `merchant_order_id` is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns `10010400`. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original `quote_token` and amount strings. If the order already exists, the retry returns the original creation `data`. Query the order details for its current status. Code `71100049` means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns `71100051`. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
      * @summary Create fiat order
      * @param otcOrderRequest
      */
     public async createOtcOrder(
         otcOrderRequest: OtcOrderRequest,
-    ): Promise<{ response: AxiosResponse; body: OtcActionResponse }> {
+    ): Promise<{ response: AxiosResponse; body: OtcOrderCreateResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath = this.client.basePath + '/otc/order/create';
         let localVarQueryParameters: any = {};
@@ -117,11 +124,11 @@ export class OTCApi {
         };
 
         const authSettings = ['apiv4'];
-        return this.client.request<OtcActionResponse>(config, 'OtcActionResponse', authSettings);
+        return this.client.request<OtcOrderCreateResponse>(config, 'OtcOrderCreateResponse', authSettings);
     }
 
     /**
-     * Create a stablecoin order. All request body fields except `promotion_code` are required.
+     * Create a stablecoin order. All request body fields except `promotion_code` and `merchant_order_id` are required. The optional `merchant_order_id` is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns `10010400`. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original `quote_token` and amount strings. If the order already exists, the retry returns the original creation `data`. Query the order details for its current status. Code `71100049` means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns `71100051`.
      * @summary Create stablecoin order
      * @param otcStableCoinOrderRequest
      */
@@ -164,10 +171,18 @@ export class OTCApi {
     }
 
     /**
-     * List the user\'s bank cards for selecting a card when placing an order. **Default card**: use the `is_default` field in each list item (`1` indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+     * List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, `data.lists` is an empty array. Use `is_same_name_account` to filter by whether the account holder name matches. **Default card**: The `is_default` field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
      * @summary Get user bank card list
+     * @param opts Optional parameters
+     * @param opts.iban Full IBAN, up to 128 bytes. Matching ignores whitespace and case.
+     * @param opts.bankName Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace.
+     * @param opts.isSameNameAccount 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all.
      */
-    public async getBankListInnerPath(): Promise<{ response: AxiosResponse; body: OtcBankListResponse }> {
+    public async getBankListInnerPath(opts?: {
+        iban?: string;
+        bankName?: string;
+        isSameNameAccount?: 0 | 1;
+    }): Promise<{ response: AxiosResponse; body: OtcBankListResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath = this.client.basePath + '/otc/bank/list';
         let localVarQueryParameters: any = {};
@@ -178,6 +193,40 @@ export class OTCApi {
             localVarHeaderParams.Accept = 'application/json';
         } else {
             localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        opts = opts || {};
+        if (opts.iban !== undefined) {
+            let ibanSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.iban, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(ibanSerialized)) {
+                ibanSerialized = ibanSerialized.join(',');
+            }
+            localVarQueryParameters['iban'] = ibanSerialized;
+        }
+
+        if (opts.bankName !== undefined) {
+            let bankNameSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.bankName, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(bankNameSerialized)) {
+                bankNameSerialized = bankNameSerialized.join(',');
+            }
+            localVarQueryParameters['bank_name'] = bankNameSerialized;
+        }
+
+        if (opts.isSameNameAccount !== undefined) {
+            let isSameNameAccountSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.isSameNameAccount, 'IsSameNameAccount'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(isSameNameAccountSerialized)) {
+                isSameNameAccountSerialized = isSameNameAccountSerialized.join(',');
+            }
+            localVarQueryParameters['is_same_name_account'] = isSameNameAccountSerialized;
         }
 
         const config: AxiosRequestConfig = {
@@ -192,9 +241,9 @@ export class OTCApi {
     }
 
     /**
-     * Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (`status` pending) and require supplementary materials later. Corresponds to Inner: `POST /bank/create`. Fields and protocol follow the live form/gateway; `bank_account_name` may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call `POST /otc/upload/pre_upload` (`scene=bank`) to obtain a temporary-bucket Policy and upload directly to S3, then pass `documentation_file_key` + `file_type` in this endpoint; 2. **Multipart direct upload**: pass the `documentation_file` file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the `file_key` path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return `Invalid parameters file_key`; incomplete direct upload returns `Invalid parameters file not uploaded`.
+     * Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
      * @summary Create bank card
-     * @param bankAccountName
+     * @param bankAccountName Bank account holder name in plain UTF-8.
      * @param bankName
      * @param bankCountry
      * @param bankAddress
@@ -207,6 +256,13 @@ export class OTCApi {
      * @param opts.documentationFile Multipart direct upload; mutually exclusive with documentation_file_key
      * @param opts.documentationFileKey Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted)
      * @param opts.fileType Required when using documentation_file_key; plaintext MIME or its base64
+     * @param opts.requestId Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.
+     * @param opts.materialSchemaVersion 2&#x3D;categorized material schema.
+     * @param opts.bankMaterials JSON object text containing categorized key/file_type references. An empty object does not clear all categories.
+     * @param opts.bindingReason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+     * @param opts.withdrawalRelationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+     * @param opts.agreementVersion Send agreement.version only when requires_confirmation&#x3D;true.
+     * @param opts.agreementAccepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
      */
     public async createOtcBank(
         bankAccountName: string,
@@ -222,6 +278,13 @@ export class OTCApi {
             documentationFile?: string;
             documentationFileKey?: string;
             fileType?: string;
+            requestId?: string;
+            materialSchemaVersion?: number;
+            bankMaterials?: string;
+            bindingReason?: string;
+            withdrawalRelationship?: string;
+            agreementVersion?: string;
+            agreementAccepted?: boolean;
         },
     ): Promise<{ response: AxiosResponse; body: OtcBankCreateResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
@@ -300,6 +363,36 @@ export class OTCApi {
         if (opts.fileType !== undefined) {
             localVarFormParameters['file_type'] = ObjectSerializer.serialize(opts.fileType, 'string');
         }
+        if (opts.requestId !== undefined) {
+            localVarFormParameters['request_id'] = ObjectSerializer.serialize(opts.requestId, 'string');
+        }
+        if (opts.materialSchemaVersion !== undefined) {
+            localVarFormParameters['material_schema_version'] = ObjectSerializer.serialize(
+                opts.materialSchemaVersion,
+                'MaterialSchemaVersion',
+            );
+        }
+        if (opts.bankMaterials !== undefined) {
+            localVarFormParameters['bank_materials'] = ObjectSerializer.serialize(opts.bankMaterials, 'string');
+        }
+        if (opts.bindingReason !== undefined) {
+            localVarFormParameters['binding_reason'] = ObjectSerializer.serialize(opts.bindingReason, 'string');
+        }
+        if (opts.withdrawalRelationship !== undefined) {
+            localVarFormParameters['withdrawal_relationship'] = ObjectSerializer.serialize(
+                opts.withdrawalRelationship,
+                'string',
+            );
+        }
+        if (opts.agreementVersion !== undefined) {
+            localVarFormParameters['agreement_version'] = ObjectSerializer.serialize(opts.agreementVersion, 'string');
+        }
+        if (opts.agreementAccepted !== undefined) {
+            localVarFormParameters['agreement_accepted'] = ObjectSerializer.serialize(
+                opts.agreementAccepted,
+                'boolean',
+            );
+        }
 
         const config: AxiosRequestConfig = {
             method: 'POST',
@@ -315,7 +408,7 @@ export class OTCApi {
     }
 
     /**
-     * Delete the specified bank card. Corresponds to Inner: `POST /bank/delete`.
+     * Delete a bank account when permitted, including the default account.
      * @summary Delete bank card
      * @param otcBankIdRequest
      */
@@ -352,7 +445,7 @@ export class OTCApi {
     }
 
     /**
-     * Set the specified bank card as default. Corresponds to Inner: `POST /bank/set_default`.
+     * Set a bank account as the default if allowed_actions includes set_default.
      * @summary Set default bank card
      * @param otcBankIdRequest
      */
@@ -391,12 +484,15 @@ export class OTCApi {
     }
 
     /**
-     * **①** `bank_id` must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user\'s **approved advanced verification type** (personal/enterprise); each item\'s `description` states the submission requirements. Corresponding Inner endpoint: `GET /bank/bank_supplement_checklist`.
+     * Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
      * @summary Query the checklist of materials to supplement for a bank card
-     * @param bankId Bank card ID (otc_rds / the id returned by the list endpoint).
+     * @param bankId ID of the original bank account, from the id field in the bank account list.
+     * @param opts Optional parameters
+     * @param opts.supplementType
      */
     public async getOtcBankSupplementChecklist(
         bankId: string,
+        opts?: { supplementType?: 'material_supplement' | 'compliance_supplement' },
     ): Promise<{ response: AxiosResponse; body: OtcBankSupplementChecklistResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath = this.client.basePath + '/otc/bank/bank_supplement_checklist';
@@ -417,12 +513,24 @@ export class OTCApi {
             );
         }
 
+        opts = opts || {};
         let bankIdSerialized = ObjectSerializer.serializeQueryParameter(ObjectSerializer.serialize(bankId, 'string'));
         // Multi-valued form query keeps repeated names; CSV is used only when declared.
         if (Array.isArray(bankIdSerialized)) {
             bankIdSerialized = bankIdSerialized.join(',');
         }
         localVarQueryParameters['bank_id'] = bankIdSerialized;
+
+        if (opts.supplementType !== undefined) {
+            let supplementTypeSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.supplementType, 'SupplementType'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(supplementTypeSerialized)) {
+                supplementTypeSerialized = supplementTypeSerialized.join(',');
+            }
+            localVarQueryParameters['supplement_type'] = supplementTypeSerialized;
+        }
 
         const config: AxiosRequestConfig = {
             method: 'GET',
@@ -440,7 +548,7 @@ export class OTCApi {
     }
 
     /**
-     * **Personal professional verification (type=1)** users submit non-same-person/supplementary materials. Must match `user_type=personal` from `GET /otc/bank/bank_supplement_checklist?bank_id=`; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call `POST /otc/upload/pre_upload` (`scene=bank`) to upload to the temporary bucket, then fill file items by category in the `relationship_proof` JSON; pass **`key` as plaintext** object path (`base64_decode(pre_upload.file_key)`, e.g. `otc_temp/{uid}/bank/xxx.png`), and `file_type` as plaintext MIME; the server base64-encodes before persistence—do not pass base64 `file_key` directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist `code` (`id_document_front`, `id_document_back`, `address_proof`).
+     * Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
      * @summary Submit Bank Card Supplement Materials (Personal)
      * @param bankId
      * @param opts Optional parameters
@@ -448,10 +556,31 @@ export class OTCApi {
      * @param opts.idDocumentBack ID document back-side file content (multipart file field, binary/Base64)
      * @param opts.addressProof Proof-of-address file content (multipart file field, binary/Base64)
      * @param opts.relationshipProof Optional. JSON string of relationship_proof.
+     * @param opts.supplementType material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+     * @param opts.requestId Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.
+     * @param opts.materialSchemaVersion 2&#x3D;categorized material schema.
+     * @param opts.bindingReason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+     * @param opts.withdrawalRelationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+     * @param opts.agreementVersion Send agreement.version only when requires_confirmation&#x3D;true.
+     * @param opts.agreementAccepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+     * @param opts.bankMaterials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.
      */
     public async submitOtcBankPersonalSupplement(
         bankId: string,
-        opts?: { idDocumentFront?: string; idDocumentBack?: string; addressProof?: string; relationshipProof?: string },
+        opts?: {
+            idDocumentFront?: string;
+            idDocumentBack?: string;
+            addressProof?: string;
+            relationshipProof?: string;
+            supplementType?: string;
+            requestId?: string;
+            materialSchemaVersion?: number;
+            bindingReason?: string;
+            withdrawalRelationship?: string;
+            agreementVersion?: string;
+            agreementAccepted?: boolean;
+            bankMaterials?: string;
+        },
     ): Promise<{ response: AxiosResponse; body: OtcActionResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath = this.client.basePath + '/otc/bank/personal/bank_supplement';
@@ -489,6 +618,42 @@ export class OTCApi {
         if (opts.relationshipProof !== undefined) {
             localVarFormParameters['relationship_proof'] = ObjectSerializer.serialize(opts.relationshipProof, 'string');
         }
+        if (opts.supplementType !== undefined) {
+            localVarFormParameters['supplement_type'] = ObjectSerializer.serialize(
+                opts.supplementType,
+                'SupplementType',
+            );
+        }
+        if (opts.requestId !== undefined) {
+            localVarFormParameters['request_id'] = ObjectSerializer.serialize(opts.requestId, 'string');
+        }
+        if (opts.materialSchemaVersion !== undefined) {
+            localVarFormParameters['material_schema_version'] = ObjectSerializer.serialize(
+                opts.materialSchemaVersion,
+                'MaterialSchemaVersion',
+            );
+        }
+        if (opts.bindingReason !== undefined) {
+            localVarFormParameters['binding_reason'] = ObjectSerializer.serialize(opts.bindingReason, 'string');
+        }
+        if (opts.withdrawalRelationship !== undefined) {
+            localVarFormParameters['withdrawal_relationship'] = ObjectSerializer.serialize(
+                opts.withdrawalRelationship,
+                'string',
+            );
+        }
+        if (opts.agreementVersion !== undefined) {
+            localVarFormParameters['agreement_version'] = ObjectSerializer.serialize(opts.agreementVersion, 'string');
+        }
+        if (opts.agreementAccepted !== undefined) {
+            localVarFormParameters['agreement_accepted'] = ObjectSerializer.serialize(
+                opts.agreementAccepted,
+                'boolean',
+            );
+        }
+        if (opts.bankMaterials !== undefined) {
+            localVarFormParameters['bank_materials'] = ObjectSerializer.serialize(opts.bankMaterials, 'string');
+        }
 
         const config: AxiosRequestConfig = {
             method: 'POST',
@@ -504,7 +669,7 @@ export class OTCApi {
     }
 
     /**
-     * **Enterprise professional verification (type=2)** users submit supplementary materials. Must match `user_type=enterprise` from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call `POST /otc/upload/pre_upload` (`scene=bank`), fill file items by category in `relationship_proof`; pass **`key` as plaintext** object path (`base64_decode(pre_upload.file_key)`), and `file_type` as plaintext MIME; 2. **Multipart direct upload**: file field names `certificate`, `share_holders`, `passport`, `share_holding_structure`; optional `funds_statement`, `additional`.
+     * Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
      * @summary Submit Bank Card Supplement Materials (Enterprise)
      * @param bankId
      * @param opts Optional parameters
@@ -516,6 +681,14 @@ export class OTCApi {
      * @param opts.fundsStatement Proof-of-funds file content (multipart file field, binary/Base64, optional)
      * @param opts.additional Other supplementary material file content (multipart file field, binary/Base64, optional)
      * @param opts.relationshipProof Optional. JSON string of relationship_proof.
+     * @param opts.supplementType material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+     * @param opts.requestId Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.
+     * @param opts.materialSchemaVersion 2&#x3D;categorized material schema.
+     * @param opts.bindingReason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+     * @param opts.withdrawalRelationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+     * @param opts.agreementVersion Send agreement.version only when requires_confirmation&#x3D;true.
+     * @param opts.agreementAccepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+     * @param opts.bankMaterials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.
      */
     public async submitOtcBankEnterpriseSupplement(
         bankId: string,
@@ -528,6 +701,14 @@ export class OTCApi {
             fundsStatement?: string;
             additional?: string;
             relationshipProof?: string;
+            supplementType?: string;
+            requestId?: string;
+            materialSchemaVersion?: number;
+            bindingReason?: string;
+            withdrawalRelationship?: string;
+            agreementVersion?: string;
+            agreementAccepted?: boolean;
+            bankMaterials?: string;
         },
     ): Promise<{ response: AxiosResponse; body: OtcActionResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
@@ -581,6 +762,42 @@ export class OTCApi {
         if (opts.relationshipProof !== undefined) {
             localVarFormParameters['relationship_proof'] = ObjectSerializer.serialize(opts.relationshipProof, 'string');
         }
+        if (opts.supplementType !== undefined) {
+            localVarFormParameters['supplement_type'] = ObjectSerializer.serialize(
+                opts.supplementType,
+                'SupplementType',
+            );
+        }
+        if (opts.requestId !== undefined) {
+            localVarFormParameters['request_id'] = ObjectSerializer.serialize(opts.requestId, 'string');
+        }
+        if (opts.materialSchemaVersion !== undefined) {
+            localVarFormParameters['material_schema_version'] = ObjectSerializer.serialize(
+                opts.materialSchemaVersion,
+                'MaterialSchemaVersion',
+            );
+        }
+        if (opts.bindingReason !== undefined) {
+            localVarFormParameters['binding_reason'] = ObjectSerializer.serialize(opts.bindingReason, 'string');
+        }
+        if (opts.withdrawalRelationship !== undefined) {
+            localVarFormParameters['withdrawal_relationship'] = ObjectSerializer.serialize(
+                opts.withdrawalRelationship,
+                'string',
+            );
+        }
+        if (opts.agreementVersion !== undefined) {
+            localVarFormParameters['agreement_version'] = ObjectSerializer.serialize(opts.agreementVersion, 'string');
+        }
+        if (opts.agreementAccepted !== undefined) {
+            localVarFormParameters['agreement_accepted'] = ObjectSerializer.serialize(
+                opts.agreementAccepted,
+                'boolean',
+            );
+        }
+        if (opts.bankMaterials !== undefined) {
+            localVarFormParameters['bank_materials'] = ObjectSerializer.serialize(opts.bankMaterials, 'string');
+        }
 
         const config: AxiosRequestConfig = {
             method: 'POST',
@@ -596,7 +813,218 @@ export class OTCApi {
     }
 
     /**
-     * After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and `file_key`; then upload directly to S3 using the returned `url` and `fields` (success HTTP 204); finally, in business submit endpoints (e.g. `POST /otc/order/paid`, `POST /otc/bank/create`), pass the **same base64 `file_key` unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: `POST /upload/pre_upload`.  **`content_type` must be sent as base64** (plaintext containing `/` may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | --- | --- | --- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw== | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **`scene` mapping to downstream endpoints**:  | scene | Typical use | | --- | --- | | general | Fiat buy payment receipt (`payment_receipt_file_key` in `POST /otc/order/paid`) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response `expires_in` is **5400 seconds (90 minutes)**; `fields.Policy` `expiration` matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces `content-length-range` **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all `scene` values share this limit.  **Direct S3 upload**: `url` is the upload address; send each key-value pair in `fields` unchanged as form-data; the `file` field must be last. Object path is generated as `otc_temp/{uid}/{scene}/{unique filename}`; uid is taken from the login session.  This endpoint returns `content type is required.` when `content_type` is missing. Ownership and object-existence checks for `file_key` are performed by the subsequent business submission endpoint.
+     * When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+     * @summary Query bank compliance requirements and quota
+     * @param opts Optional parameters
+     * @param opts.bankId Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account.
+     * @param opts.bankAccountName Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id.
+     */
+    public async getOtcBankRequirements(opts?: {
+        bankId?: string;
+        bankAccountName?: string;
+    }): Promise<{ response: AxiosResponse; body: OtcBankRequirementsResponse }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/otc/bank/requirements';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        opts = opts || {};
+        if (opts.bankId !== undefined) {
+            let bankIdSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.bankId, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(bankIdSerialized)) {
+                bankIdSerialized = bankIdSerialized.join(',');
+            }
+            localVarQueryParameters['bank_id'] = bankIdSerialized;
+        }
+
+        if (opts.bankAccountName !== undefined) {
+            let bankAccountNameSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.bankAccountName, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(bankAccountNameSerialized)) {
+                bankAccountNameSerialized = bankAccountNameSerialized.join(',');
+            }
+            localVarQueryParameters['bank_account_name'] = bankAccountNameSerialized;
+        }
+
+        const config: AxiosRequestConfig = {
+            method: 'GET',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<OtcBankRequirementsResponse>(config, 'OtcBankRequirementsResponse', authSettings);
+    }
+
+    /**
+     * Get bank details and documents by category. Account fields are returned directly in data.
+     * @summary Query bank details and categorized materials
+     * @param bankId ID of the bank account to retrieve, from the id field in the bank account list.
+     */
+    public async getOtcBankDetail(bankId: string): Promise<{ response: AxiosResponse; body: OtcBankDetailResponse }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/otc/bank/detail';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        // verify required parameter 'bankId' is not null or undefined
+        if (bankId === null || bankId === undefined) {
+            throw new Error('Required parameter bankId was null or undefined when calling getOtcBankDetail.');
+        }
+
+        let bankIdSerialized = ObjectSerializer.serializeQueryParameter(ObjectSerializer.serialize(bankId, 'string'));
+        // Multi-valued form query keeps repeated names; CSV is used only when declared.
+        if (Array.isArray(bankIdSerialized)) {
+            bankIdSerialized = bankIdSerialized.join(',');
+        }
+        localVarQueryParameters['bank_id'] = bankIdSerialized;
+
+        const config: AxiosRequestConfig = {
+            method: 'GET',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<OtcBankDetailResponse>(config, 'OtcBankDetailResponse', authSettings);
+    }
+
+    /**
+     * Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code=0. A value of false means no records currently require additional information.
+     * @summary Query pending bank supplementation
+     */
+    public async getOtcBankSupplementSummary(): Promise<{
+        response: AxiosResponse;
+        body: OtcBankSupplementSummaryResponse;
+    }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/otc/bank/supplement_summary';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        const config: AxiosRequestConfig = {
+            method: 'GET',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<OtcBankSupplementSummaryResponse>(
+            config,
+            'OtcBankSupplementSummaryResponse',
+            authSettings,
+        );
+    }
+
+    /**
+     * Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+     * @summary Submit bank compliance supplementation
+     * @param otcBankSupplementRequest
+     */
+    public async submitOtcBankComplianceSupplement(
+        otcBankSupplementRequest: OtcBankSupplementRequest,
+    ): Promise<{ response: AxiosResponse; body: OtcBankMutationResponse }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/otc/bank/supplement';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        // verify required parameter 'otcBankSupplementRequest' is not null or undefined
+        if (otcBankSupplementRequest === null || otcBankSupplementRequest === undefined) {
+            throw new Error(
+                'Required parameter otcBankSupplementRequest was null or undefined when calling submitOtcBankComplianceSupplement.',
+            );
+        }
+
+        const config: AxiosRequestConfig = {
+            method: 'POST',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+            data: ObjectSerializer.serialize(otcBankSupplementRequest, 'OtcBankSupplementRequest'),
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<OtcBankMutationResponse>(config, 'OtcBankMutationResponse', authSettings);
+    }
+
+    /**
+     * Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+     * @summary Resubmit a rejected bank application
+     * @param otcBankResubmitRequest
+     */
+    public async resubmitOtcBank(
+        otcBankResubmitRequest: OtcBankResubmitRequest,
+    ): Promise<{ response: AxiosResponse; body: OtcBankMutationResponse }> {
+        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
+        const localVarPath = this.client.basePath + '/otc/bank/resubmit';
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+
+        // verify required parameter 'otcBankResubmitRequest' is not null or undefined
+        if (otcBankResubmitRequest === null || otcBankResubmitRequest === undefined) {
+            throw new Error(
+                'Required parameter otcBankResubmitRequest was null or undefined when calling resubmitOtcBank.',
+            );
+        }
+
+        const config: AxiosRequestConfig = {
+            method: 'POST',
+            params: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            url: localVarPath,
+            data: ObjectSerializer.serialize(otcBankResubmitRequest, 'OtcBankResubmitRequest'),
+        };
+
+        const authSettings = ['apiv4'];
+        return this.client.request<OtcBankMutationResponse>(config, 'OtcBankMutationResponse', authSettings);
+    }
+
+    /**
+     * Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
      * @summary Pre-upload file (temporary bucket)
      * @param otcUploadPreUploadRequest
      */
@@ -959,13 +1387,16 @@ export class OTCApi {
     }
 
     /**
-     * Use the `data.lists[].id` returned by the stablecoin order list as `order_id` to retrieve one online stablecoin order. Only online orders are supported. `pay_amount`, `get_amount`, `actual_get_amount` and `rate` are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. `status` is the order display status. `PROCESSING` means in progress, `DONE` means completed, and `FAILED` means failed. `transfer_status` retains the raw transfer status.
+     * Retrieve one online stablecoin order for the current user. Provide exactly one of `order_id` and `merchant_order_id`. For an online order with a merchant order ID, both lookup methods return the stored `merchant_order_id`. The field is omitted if no ID was assigned. For example, if the creation response was lost, use `GET /otc/stable_coin/order/detail?merchant_order_id=SC-82`. The Flash Swap ID, `client_order_id`, cannot be used for this query. The strings `pay_amount`, `get_amount`, `actual_get_amount` and `rate` are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, `actual_get_amount` may be null. No conversion is needed in that case. A response with `code=0` indicates a successful query. The order status is `PROCESSING` (in progress), `DONE` (completed) or `FAILED` (failed). The `transfer_status` field retains the raw transfer status.
      * @summary Stablecoin order details
-     * @param orderId Online stablecoin order ID from the order list field data.lists[].id
+     * @param opts Optional parameters
+     * @param opts.orderId Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id.
+     * @param opts.merchantOrderId Merchant order ID supplied at creation. Specify this or order_id.
      */
-    public async getStableCoinOrderDetail(
-        orderId: number | bigint,
-    ): Promise<{ response: AxiosResponse; body: OtcStableCoinOrderDetailResponse }> {
+    public async getStableCoinOrderDetail(opts?: {
+        orderId?: number | bigint;
+        merchantOrderId?: string;
+    }): Promise<{ response: AxiosResponse; body: OtcStableCoinOrderDetailResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath = this.client.basePath + '/otc/stable_coin/order/detail';
         let localVarQueryParameters: any = {};
@@ -978,17 +1409,28 @@ export class OTCApi {
             localVarHeaderParams.Accept = produces.join(',');
         }
 
-        // verify required parameter 'orderId' is not null or undefined
-        if (orderId === null || orderId === undefined) {
-            throw new Error('Required parameter orderId was null or undefined when calling getStableCoinOrderDetail.');
+        opts = opts || {};
+        if (opts.orderId !== undefined) {
+            let orderIdSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.orderId, 'int64'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(orderIdSerialized)) {
+                orderIdSerialized = orderIdSerialized.join(',');
+            }
+            localVarQueryParameters['order_id'] = orderIdSerialized;
         }
 
-        let orderIdSerialized = ObjectSerializer.serializeQueryParameter(ObjectSerializer.serialize(orderId, 'int64'));
-        // Multi-valued form query keeps repeated names; CSV is used only when declared.
-        if (Array.isArray(orderIdSerialized)) {
-            orderIdSerialized = orderIdSerialized.join(',');
+        if (opts.merchantOrderId !== undefined) {
+            let merchantOrderIdSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.merchantOrderId, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(merchantOrderIdSerialized)) {
+                merchantOrderIdSerialized = merchantOrderIdSerialized.join(',');
+            }
+            localVarQueryParameters['merchant_order_id'] = merchantOrderIdSerialized;
         }
-        localVarQueryParameters['order_id'] = orderIdSerialized;
 
         const config: AxiosRequestConfig = {
             method: 'GET',
@@ -1006,13 +1448,18 @@ export class OTCApi {
     }
 
     /**
-     * Query fiat order details
+     * Retrieve a fiat order for the current user. Provide exactly one of `order_id` and `merchant_order_id`. For an online order with a merchant order ID, both lookup methods return the stored `merchant_order_id`. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example `GET /otc/order/detail?merchant_order_id=FIAT-265`. Omit `order_type` or set it to `1` for this lookup.
      * @summary Fiat order details
-     * @param orderId Order ID
+     * @param opts Optional parameters
+     * @param opts.orderId Platform order ID. Specify this or merchant_order_id.
+     * @param opts.merchantOrderId Merchant order ID supplied at creation. Specify this or order_id.
+     * @param opts.orderType Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1.
      */
-    public async getOtcOrderDetail(
-        orderId: string,
-    ): Promise<{ response: AxiosResponse; body: OtcOrderDetailResponse }> {
+    public async getOtcOrderDetail(opts?: {
+        orderId?: string;
+        merchantOrderId?: string;
+        orderType?: 1 | 2;
+    }): Promise<{ response: AxiosResponse; body: OtcOrderDetailResponse }> {
         // All int64 paths share exact validation; ordinary safe-number calls remain valid.
         const localVarPath = this.client.basePath + '/otc/order/detail';
         let localVarQueryParameters: any = {};
@@ -1025,17 +1472,39 @@ export class OTCApi {
             localVarHeaderParams.Accept = produces.join(',');
         }
 
-        // verify required parameter 'orderId' is not null or undefined
-        if (orderId === null || orderId === undefined) {
-            throw new Error('Required parameter orderId was null or undefined when calling getOtcOrderDetail.');
+        opts = opts || {};
+        if (opts.orderId !== undefined) {
+            let orderIdSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.orderId, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(orderIdSerialized)) {
+                orderIdSerialized = orderIdSerialized.join(',');
+            }
+            localVarQueryParameters['order_id'] = orderIdSerialized;
         }
 
-        let orderIdSerialized = ObjectSerializer.serializeQueryParameter(ObjectSerializer.serialize(orderId, 'string'));
-        // Multi-valued form query keeps repeated names; CSV is used only when declared.
-        if (Array.isArray(orderIdSerialized)) {
-            orderIdSerialized = orderIdSerialized.join(',');
+        if (opts.merchantOrderId !== undefined) {
+            let merchantOrderIdSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.merchantOrderId, 'string'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(merchantOrderIdSerialized)) {
+                merchantOrderIdSerialized = merchantOrderIdSerialized.join(',');
+            }
+            localVarQueryParameters['merchant_order_id'] = merchantOrderIdSerialized;
         }
-        localVarQueryParameters['order_id'] = orderIdSerialized;
+
+        if (opts.orderType !== undefined) {
+            let orderTypeSerialized = ObjectSerializer.serializeQueryParameter(
+                ObjectSerializer.serialize(opts.orderType, 'OrderType'),
+            );
+            // Multi-valued form query keeps repeated names; CSV is used only when declared.
+            if (Array.isArray(orderTypeSerialized)) {
+                orderTypeSerialized = orderTypeSerialized.join(',');
+            }
+            localVarQueryParameters['order_type'] = orderTypeSerialized;
+        }
 
         const config: AxiosRequestConfig = {
             method: 'GET',

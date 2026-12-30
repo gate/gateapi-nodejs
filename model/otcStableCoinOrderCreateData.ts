@@ -9,32 +9,35 @@
  * Do not edit the class manually.
  */
 
-export class OtcBankCreateResponseData {
+/**
+ * Stablecoin order creation result
+ */
+export class OtcStableCoinOrderCreateData {
     /**
-     * Bank card primary key in otc_rds.
+     * Platform order ID
      */
-    'bankId': number;
+    'orderId': number | bigint;
     /**
-     * Review status (e.g., pending review).
+     * Merchant order ID supplied at creation. Omitted if none was supplied.
      */
-    'status': number;
+    'merchantOrderId'?: string;
 
     static discriminator: string | undefined = undefined;
 
     static attributeTypeMap: Array<{ name: string; baseName: string; type: string }> = [
         {
-            name: 'bankId',
-            baseName: 'bank_id',
-            type: 'number',
+            name: 'orderId',
+            baseName: 'order_id',
+            type: 'int64',
         },
         {
-            name: 'status',
-            baseName: 'status',
-            type: 'number',
+            name: 'merchantOrderId',
+            baseName: 'merchant_order_id',
+            type: 'string',
         },
     ];
 
     static getAttributeTypeMap() {
-        return OtcBankCreateResponseData.attributeTypeMap;
+        return OtcStableCoinOrderCreateData.attributeTypeMap;
     }
 }

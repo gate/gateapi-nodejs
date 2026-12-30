@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **updateTime** | **string &#124; null** | Last update time in YYYY-MM-DD HH:mm:ss format. May be null. | [optional] [default to undefined]
 **orderType** | **OtcStableCoinOrderDetail.OrderType** | Order type. Always the string 1 for online orders. | [default to undefined]
 **orderTypeText** | **OtcStableCoinOrderDetail.OrderTypeText** | Order type label. Always Online for online orders. | [default to undefined]
+**merchantOrderId** | **string** | Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted. | [optional] [default to undefined]
 
 ## Enum: OtcStableCoinOrderDetail.Status
 

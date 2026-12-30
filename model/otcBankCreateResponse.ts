@@ -9,15 +9,15 @@
  * Do not edit the class manually.
  */
 
-import { OtcBankCreateResponseData } from './otcBankCreateResponseData';
+import { OtcBankCreateResult } from './otcBankCreateResult';
 
 /**
- * Bank card created successfully (Inner returns bank_id and status).
+ * On success, bank_id is an integer. New same-name accounts start with compliance pending, channel approved and status 2. For validation error 71100100, see data.errors.
  */
 export class OtcBankCreateResponse {
     'code': number;
     'message': string;
-    'data': OtcBankCreateResponseData;
+    'data': OtcBankCreateResult;
     'timestamp'?: number;
 
     static discriminator: string | undefined = undefined;
@@ -36,7 +36,7 @@ export class OtcBankCreateResponse {
         {
             name: 'data',
             baseName: 'data',
-            type: 'OtcBankCreateResponseData',
+            type: 'OtcBankCreateResult',
         },
         {
             name: 'timestamp',

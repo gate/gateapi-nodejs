@@ -15,10 +15,6 @@ import { AccountsResponse } from '../model/accountsResponse';
 import { AlphaCurrency } from '../model/alphaCurrency';
 import { AlphaTicker } from '../model/alphaTicker';
 import { OrderResponse } from '../model/orderResponse';
-import { PlaceOrderRequest } from '../model/placeOrderRequest';
-import { PlaceOrderResponse } from '../model/placeOrderResponse';
-import { QuoteRequest } from '../model/quoteRequest';
-import { QuoteResponse } from '../model/quoteResponse';
 import { Tokens } from '../model/tokens';
 import { ObjectSerializer } from '../model/models';
 import { ApiClient } from './apiClient';
@@ -148,43 +144,6 @@ export class AlphaApi {
     }
 
     /**
-     * The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-     * @summary Alpha Quote API
-     * @param quoteRequest
-     */
-    public async quoteAlphaOrder(
-        quoteRequest: QuoteRequest,
-    ): Promise<{ response: AxiosResponse; body: QuoteResponse }> {
-        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
-        const localVarPath = this.client.basePath + '/alpha/quote';
-        let localVarQueryParameters: any = {};
-        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
-        const produces = ['application/json'];
-        // give precedence to 'application/json'
-        if (produces.indexOf('application/json') >= 0) {
-            localVarHeaderParams.Accept = 'application/json';
-        } else {
-            localVarHeaderParams.Accept = produces.join(',');
-        }
-
-        // verify required parameter 'quoteRequest' is not null or undefined
-        if (quoteRequest === null || quoteRequest === undefined) {
-            throw new Error('Required parameter quoteRequest was null or undefined when calling quoteAlphaOrder.');
-        }
-
-        const config: AxiosRequestConfig = {
-            method: 'POST',
-            params: localVarQueryParameters,
-            headers: localVarHeaderParams,
-            url: localVarPath,
-            data: ObjectSerializer.serialize(quoteRequest, 'QuoteRequest'),
-        };
-
-        const authSettings = ['apiv4'];
-        return this.client.request<QuoteResponse>(config, 'QuoteResponse', authSettings);
-    }
-
-    /**
      *
      * @summary Alpha Order List API
      * @param opts Optional parameters
@@ -302,43 +261,6 @@ export class AlphaApi {
 
         const authSettings = ['apiv4'];
         return this.client.request<Array<OrderResponse>>(config, 'Array<OrderResponse>', authSettings);
-    }
-
-    /**
-     * Order placement interface, rate-limited at 5 requests per second per user.
-     * @summary Alpha Order API
-     * @param placeOrderRequest
-     */
-    public async placeAlphaOrder(
-        placeOrderRequest: PlaceOrderRequest,
-    ): Promise<{ response: AxiosResponse; body: PlaceOrderResponse }> {
-        // All int64 paths share exact validation; ordinary safe-number calls remain valid.
-        const localVarPath = this.client.basePath + '/alpha/orders';
-        let localVarQueryParameters: any = {};
-        let localVarHeaderParams: any = (<any>Object).assign({}, this.client.defaultHeaders);
-        const produces = ['application/json'];
-        // give precedence to 'application/json'
-        if (produces.indexOf('application/json') >= 0) {
-            localVarHeaderParams.Accept = 'application/json';
-        } else {
-            localVarHeaderParams.Accept = produces.join(',');
-        }
-
-        // verify required parameter 'placeOrderRequest' is not null or undefined
-        if (placeOrderRequest === null || placeOrderRequest === undefined) {
-            throw new Error('Required parameter placeOrderRequest was null or undefined when calling placeAlphaOrder.');
-        }
-
-        const config: AxiosRequestConfig = {
-            method: 'POST',
-            params: localVarQueryParameters,
-            headers: localVarHeaderParams,
-            url: localVarPath,
-            data: ObjectSerializer.serialize(placeOrderRequest, 'PlaceOrderRequest'),
-        };
-
-        const authSettings = ['apiv4'];
-        return this.client.request<PlaceOrderResponse>(config, 'PlaceOrderResponse', authSettings);
     }
 
     /**

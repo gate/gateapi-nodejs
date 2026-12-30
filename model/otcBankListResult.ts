@@ -10,12 +10,18 @@
  */
 
 import { OtcBankListItem } from './otcBankListItem';
+import { OtcBankQuota } from './otcBankQuota';
 
 export class OtcBankListResult {
     /**
      * Bank card list
      */
     'lists': Array<OtcBankListItem>;
+    'quota'?: OtcBankQuota;
+    /**
+     * Number of matching current banks.
+     */
+    'totalCount'?: number;
 
     static discriminator: string | undefined = undefined;
 
@@ -24,6 +30,16 @@ export class OtcBankListResult {
             name: 'lists',
             baseName: 'lists',
             type: 'Array<OtcBankListItem>',
+        },
+        {
+            name: 'quota',
+            baseName: 'quota',
+            type: 'OtcBankQuota',
+        },
+        {
+            name: 'totalCount',
+            baseName: 'total_count',
+            type: 'number',
         },
     ];
 

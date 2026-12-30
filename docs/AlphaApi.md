@@ -6,9 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**listAlphaAccounts**](AlphaApi.md#listAlphaAccounts) | **GET** /alpha/accounts | Alpha Account API
 [**listAlphaAccountBook**](AlphaApi.md#listAlphaAccountBook) | **GET** /alpha/account_book | Alpha Account Transaction History API
-[**quoteAlphaOrder**](AlphaApi.md#quoteAlphaOrder) | **POST** /alpha/quote | Alpha Quote API
 [**listAlphaOrder**](AlphaApi.md#listAlphaOrder) | **GET** /alpha/orders | Alpha Order List API
-[**placeAlphaOrder**](AlphaApi.md#placeAlphaOrder) | **POST** /alpha/orders | Alpha Order API
 [**getAlphaOrder**](AlphaApi.md#getAlphaOrder) | **GET** /alpha/order | Alpha Single Order Query API
 [**listAlphaCurrencies**](AlphaApi.md#listAlphaCurrencies) | **GET** /alpha/currencies | Query currency information
 [**listAlphaTickers**](AlphaApi.md#listAlphaTickers) | **GET** /alpha/tickers | Query currency ticker
@@ -109,51 +107,6 @@ Promise<{ response: AxiosResponse; body: Array<AccountBookResponse>; }> [Account
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
-## quoteAlphaOrder
-
-> Promise<{ response: http.IncomingMessage; body: QuoteResponse; }> quoteAlphaOrder(quoteRequest)
-
-Alpha Quote API
-
-The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-
-### Example
-
-```typescript
-const GateApi = require('gate-api');
-const client = new GateApi.ApiClient();
-// uncomment the next line to change base path
-// client.basePath = "https://some-other-host"
-// Configure Gate APIv4 key authentication:
-client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
-
-const api = new GateApi.AlphaApi(client);
-const quoteRequest = new QuoteRequest(); // QuoteRequest | 
-api.quoteAlphaOrder(quoteRequest)
-   .then(value => console.log('API called successfully. Returned data: ', value.body),
-         error => console.error(error));
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **quoteRequest** | [**QuoteRequest**](QuoteRequest.md)|  | 
-
-### Return type
-
-Promise<{ response: AxiosResponse; body: QuoteResponse; }> [QuoteResponse](QuoteResponse.md)
-
-### Authorization
-
-[apiv4](../README.md#apiv4)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
 ## listAlphaOrder
 
 > Promise<{ response: http.IncomingMessage; body: Array<OrderResponse>; }> listAlphaOrder(opts)
@@ -209,51 +162,6 @@ Promise<{ response: AxiosResponse; body: Array<OrderResponse>; }> [OrderResponse
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
-
-## placeAlphaOrder
-
-> Promise<{ response: http.IncomingMessage; body: PlaceOrderResponse; }> placeAlphaOrder(placeOrderRequest)
-
-Alpha Order API
-
-Order placement interface, rate-limited at 5 requests per second per user.
-
-### Example
-
-```typescript
-const GateApi = require('gate-api');
-const client = new GateApi.ApiClient();
-// uncomment the next line to change base path
-// client.basePath = "https://some-other-host"
-// Configure Gate APIv4 key authentication:
-client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
-
-const api = new GateApi.AlphaApi(client);
-const placeOrderRequest = new PlaceOrderRequest(); // PlaceOrderRequest | 
-api.placeAlphaOrder(placeOrderRequest)
-   .then(value => console.log('API called successfully. Returned data: ', value.body),
-         error => console.error(error));
-```
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **placeOrderRequest** | [**PlaceOrderRequest**](PlaceOrderRequest.md)|  | 
-
-### Return type
-
-Promise<{ response: AxiosResponse; body: PlaceOrderResponse; }> [PlaceOrderResponse](PlaceOrderResponse.md)
-
-### Authorization
-
-[apiv4](../README.md#apiv4)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
 - **Accept**: application/json
 
 ## getAlphaOrder

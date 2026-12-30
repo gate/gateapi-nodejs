@@ -14,6 +14,11 @@ Method | HTTP request | Description
 [**getOtcBankSupplementChecklist**](OTCApi.md#getOtcBankSupplementChecklist) | **GET** /otc/bank/bank_supplement_checklist | Query the checklist of materials to supplement for a bank card
 [**submitOtcBankPersonalSupplement**](OTCApi.md#submitOtcBankPersonalSupplement) | **POST** /otc/bank/personal/bank_supplement | Submit Bank Card Supplement Materials (Personal)
 [**submitOtcBankEnterpriseSupplement**](OTCApi.md#submitOtcBankEnterpriseSupplement) | **POST** /otc/bank/enterprise/bank_supplement | Submit Bank Card Supplement Materials (Enterprise)
+[**getOtcBankRequirements**](OTCApi.md#getOtcBankRequirements) | **GET** /otc/bank/requirements | Query bank compliance requirements and quota
+[**getOtcBankDetail**](OTCApi.md#getOtcBankDetail) | **GET** /otc/bank/detail | Query bank details and categorized materials
+[**getOtcBankSupplementSummary**](OTCApi.md#getOtcBankSupplementSummary) | **GET** /otc/bank/supplement_summary | Query pending bank supplementation
+[**submitOtcBankComplianceSupplement**](OTCApi.md#submitOtcBankComplianceSupplement) | **POST** /otc/bank/supplement | Submit bank compliance supplementation
+[**resubmitOtcBank**](OTCApi.md#resubmitOtcBank) | **POST** /otc/bank/resubmit | Resubmit a rejected bank application
 [**createOtcUploadPreUpload**](OTCApi.md#createOtcUploadPreUpload) | **POST** /otc/upload/pre_upload | Pre-upload file (temporary bucket)
 [**markOtcOrderPaid**](OTCApi.md#markOtcOrderPaid) | **POST** /otc/order/paid | Mark fiat order as paid (deposit confirmation)
 [**cancelOtcOrder**](OTCApi.md#cancelOtcOrder) | **POST** /otc/order/cancel | Fiat order cancellation
@@ -29,7 +34,7 @@ Method | HTTP request | Description
 
 Fiat and stablecoin quote
 
-Create fiat and stablecoin quotes, supporting both PAY and GET directions
+Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
 
 ### Example
 
@@ -70,11 +75,11 @@ Promise<{ response: AxiosResponse; body: OtcQuoteResponse; }> [OtcQuoteResponse]
 
 ## createOtcOrder
 
-> Promise<{ response: http.IncomingMessage; body: OtcActionResponse; }> createOtcOrder(otcOrderRequest)
+> Promise<{ response: http.IncomingMessage; body: OtcOrderCreateResponse; }> createOtcOrder(otcOrderRequest)
 
 Create fiat order
 
-Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
 
 ### Example
 
@@ -87,8 +92,7 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-const otcOrderRequest = new OtcOrderRequest(); // OtcOrderRequest | 
-api.createOtcOrder(otcOrderRequest)
+api.createOtcOrder({ type: "BUY", side: "FIAT", cryptoCurrency: "USDT", fiatCurrency: "USD", cryptoAmount: "299700", fiatAmount: "300000", bankId: "2", quoteToken: "YOUR_QUOTE_TOKEN", merchantOrderId: "FIAT-265" })
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -102,7 +106,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-Promise<{ response: AxiosResponse; body: OtcActionResponse; }> [OtcActionResponse](OtcActionResponse.md)
+Promise<{ response: AxiosResponse; body: OtcOrderCreateResponse; }> [OtcOrderCreateResponse](OtcOrderCreateResponse.md)
 
 ### Authorization
 
@@ -119,7 +123,7 @@ Promise<{ response: AxiosResponse; body: OtcActionResponse; }> [OtcActionRespons
 
 Create stablecoin order
 
-Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
 
 ### Example
 
@@ -132,8 +136,7 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-const otcStableCoinOrderRequest = new OtcStableCoinOrderRequest(); // OtcStableCoinOrderRequest | 
-api.createStableCoinOrder(otcStableCoinOrderRequest)
+api.createStableCoinOrder({ payCoin: "USDT", getCoin: "USDC", payAmount: "1000", getAmount: "999", side: "PAY", quoteToken: "YOUR_QUOTE_TOKEN", merchantOrderId: "SC-82" })
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -160,11 +163,11 @@ Promise<{ response: AxiosResponse; body: OtcStableCoinOrderCreateResponse; }> [O
 
 ## getBankListInnerPath
 
-> Promise<{ response: http.IncomingMessage; body: OtcBankListResponse; }> getBankListInnerPath()
+> Promise<{ response: http.IncomingMessage; body: OtcBankListResponse; }> getBankListInnerPath(opts)
 
 Get user bank card list
 
-List the user\&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
 
 ### Example
 
@@ -177,14 +180,19 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-api.getBankListInnerPath()
+api.getBankListInnerPath({ iban: "GB82 WEST 12345698765432", bankName: "example" })
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **iban** | **string**| Full IBAN, up to 128 bytes. Matching ignores whitespace and case. | [optional] [default to undefined]
+ **bankName** | **string**| Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. | [optional] [default to undefined]
+ **isSameNameAccount** | **IsSameNameAccount**| 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. | [optional] [default to undefined]
 
 ### Return type
 
@@ -205,7 +213,7 @@ Promise<{ response: AxiosResponse; body: OtcBankListResponse; }> [OtcBankListRes
 
 Create bank card
 
-Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
 
 ### Example
 
@@ -218,7 +226,7 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-const bankAccountName = "bankAccountName_example"; // string | 
+const bankAccountName = "bankAccountName_example"; // string | Bank account holder name in plain UTF-8.
 const bankName = "bankName_example"; // string | 
 const bankCountry = "bankCountry_example"; // string | 
 const bankAddress = "bankAddress_example"; // string | 
@@ -230,7 +238,14 @@ const opts = {
   'agentBankSwift': "agentBankSwift_example", // string | 
   'documentationFile': "documentationFile_example", // string | Multipart direct upload; mutually exclusive with documentation_file_key
   'documentationFileKey': "documentationFileKey_example", // string | Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted)
-  'fileType': "fileType_example" // string | Required when using documentation_file_key; plaintext MIME or its base64
+  'fileType': "fileType_example", // string | Required when using documentation_file_key; plaintext MIME or its base64
+  'requestId': "requestId_example", // string | Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.
+  'materialSchemaVersion': 56, // number | 2=categorized material schema.
+  'bankMaterials': "bankMaterials_example", // string | JSON object text containing categorized key/file_type references. An empty object does not clear all categories.
+  'bindingReason': "bindingReason_example", // string | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+  'withdrawalRelationship': "withdrawalRelationship_example", // string | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+  'agreementVersion': "agreementVersion_example", // string | Send agreement.version only when requires_confirmation=true.
+  'agreementAccepted': True // boolean | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
 };
 api.createOtcBank(bankAccountName, bankName, bankCountry, bankAddress, iban, swift, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -242,7 +257,7 @@ api.createOtcBank(bankAccountName, bankName, bankCountry, bankAddress, iban, swi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **bankAccountName** | **string**|  | [default to undefined]
+ **bankAccountName** | **string**| Bank account holder name in plain UTF-8. | [default to undefined]
  **bankName** | **string**|  | [default to undefined]
  **bankCountry** | **string**|  | [default to undefined]
  **bankAddress** | **string**|  | [default to undefined]
@@ -254,6 +269,13 @@ Name | Type | Description  | Notes
  **documentationFile** | **string**| Multipart direct upload; mutually exclusive with documentation_file_key | [optional] [default to undefined]
  **documentationFileKey** | **string**| Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) | [optional] [default to undefined]
  **fileType** | **string**| Required when using documentation_file_key; plaintext MIME or its base64 | [optional] [default to undefined]
+ **requestId** | **string**| Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. | [optional] [default to undefined]
+ **materialSchemaVersion** | **MaterialSchemaVersion**| 2&#x3D;categorized material schema. | [optional] [default to undefined]
+ **bankMaterials** | **string**| JSON object text containing categorized key/file_type references. An empty object does not clear all categories. | [optional] [default to undefined]
+ **bindingReason** | **string**| Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. | [optional] [default to undefined]
+ **withdrawalRelationship** | **string**| Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. | [optional] [default to undefined]
+ **agreementVersion** | **string**| Send agreement.version only when requires_confirmation&#x3D;true. | [optional] [default to undefined]
+ **agreementAccepted** | **boolean**| Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. | [optional] [default to undefined]
 
 ### Return type
 
@@ -274,7 +296,7 @@ Promise<{ response: AxiosResponse; body: OtcBankCreateResponse; }> [OtcBankCreat
 
 Delete bank card
 
-Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+Delete a bank account when permitted, including the default account.
 
 ### Example
 
@@ -319,7 +341,7 @@ Promise<{ response: AxiosResponse; body: OtcActionResponse; }> [OtcActionRespons
 
 Set default bank card
 
-Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+Set a bank account as the default if allowed_actions includes set_default.
 
 ### Example
 
@@ -360,11 +382,11 @@ Promise<{ response: AxiosResponse; body: OtcActionResponse; }> [OtcActionRespons
 
 ## getOtcBankSupplementChecklist
 
-> Promise<{ response: http.IncomingMessage; body: OtcBankSupplementChecklistResponse; }> getOtcBankSupplementChecklist(bankId)
+> Promise<{ response: http.IncomingMessage; body: OtcBankSupplementChecklistResponse; }> getOtcBankSupplementChecklist(bankId, opts)
 
 Query the checklist of materials to supplement for a bank card
 
-**①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user\&#39;s **approved advanced verification type** (personal/enterprise); each item\&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
 
 ### Example
 
@@ -377,8 +399,11 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-const bankId = "bankId_example"; // string | Bank card ID (otc_rds / the id returned by the list endpoint).
-api.getOtcBankSupplementChecklist(bankId)
+const bankId = "bankId_example"; // string | ID of the original bank account, from the id field in the bank account list.
+const opts = {
+  'supplementType': "supplementType_example" // 'material_supplement' | 'compliance_supplement' | 
+};
+api.getOtcBankSupplementChecklist(bankId, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -388,7 +413,8 @@ api.getOtcBankSupplementChecklist(bankId)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **bankId** | **string**| Bank card ID (otc_rds / the id returned by the list endpoint). | [default to undefined]
+ **bankId** | **string**| ID of the original bank account, from the id field in the bank account list. | [default to undefined]
+ **supplementType** | **SupplementType**|  | [optional] [default to undefined]
 
 ### Return type
 
@@ -409,7 +435,7 @@ Promise<{ response: AxiosResponse; body: OtcBankSupplementChecklistResponse; }> 
 
 Submit Bank Card Supplement Materials (Personal)
 
-**Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
 
 ### Example
 
@@ -427,7 +453,15 @@ const opts = {
   'idDocumentFront': "idDocumentFront_example", // string | ID document front-side file content (multipart file field, binary/Base64)
   'idDocumentBack': "idDocumentBack_example", // string | ID document back-side file content (multipart file field, binary/Base64)
   'addressProof': "addressProof_example", // string | Proof-of-address file content (multipart file field, binary/Base64)
-  'relationshipProof': "relationshipProof_example" // string | Optional. JSON string of relationship_proof.
+  'relationshipProof': "relationshipProof_example", // string | Optional. JSON string of relationship_proof.
+  'supplementType': "supplementType_example", // string | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+  'requestId': "requestId_example", // string | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.
+  'materialSchemaVersion': 56, // number | 2=categorized material schema.
+  'bindingReason': "bindingReason_example", // string | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+  'withdrawalRelationship': "withdrawalRelationship_example", // string | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+  'agreementVersion': "agreementVersion_example", // string | Send agreement.version only when requires_confirmation=true.
+  'agreementAccepted': True, // boolean | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+  'bankMaterials': "bankMaterials_example" // string | JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.
 };
 api.submitOtcBankPersonalSupplement(bankId, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -444,6 +478,14 @@ Name | Type | Description  | Notes
  **idDocumentBack** | **string**| ID document back-side file content (multipart file field, binary/Base64) | [optional] [default to undefined]
  **addressProof** | **string**| Proof-of-address file content (multipart file field, binary/Base64) | [optional] [default to undefined]
  **relationshipProof** | **string**| Optional. JSON string of relationship_proof. | [optional] [default to undefined]
+ **supplementType** | **SupplementType**| material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. | [optional] [default to undefined]
+ **requestId** | **string**| Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. | [optional] [default to undefined]
+ **materialSchemaVersion** | **MaterialSchemaVersion**| 2&#x3D;categorized material schema. | [optional] [default to undefined]
+ **bindingReason** | **string**| Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. | [optional] [default to undefined]
+ **withdrawalRelationship** | **string**| Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. | [optional] [default to undefined]
+ **agreementVersion** | **string**| Send agreement.version only when requires_confirmation&#x3D;true. | [optional] [default to undefined]
+ **agreementAccepted** | **boolean**| Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. | [optional] [default to undefined]
+ **bankMaterials** | **string**| JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. | [optional] [default to undefined]
 
 ### Return type
 
@@ -464,7 +506,7 @@ Promise<{ response: AxiosResponse; body: OtcActionResponse; }> [OtcActionRespons
 
 Submit Bank Card Supplement Materials (Enterprise)
 
-**Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
 
 ### Example
 
@@ -486,7 +528,15 @@ const opts = {
   'shareHoldingStructure': "shareHoldingStructure_example", // string | Ownership structure chart file content (multipart file field, binary/Base64)
   'fundsStatement': "fundsStatement_example", // string | Proof-of-funds file content (multipart file field, binary/Base64, optional)
   'additional': "additional_example", // string | Other supplementary material file content (multipart file field, binary/Base64, optional)
-  'relationshipProof': "relationshipProof_example" // string | Optional. JSON string of relationship_proof.
+  'relationshipProof': "relationshipProof_example", // string | Optional. JSON string of relationship_proof.
+  'supplementType': "supplementType_example", // string | material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+  'requestId': "requestId_example", // string | Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.
+  'materialSchemaVersion': 56, // number | 2=categorized material schema.
+  'bindingReason': "bindingReason_example", // string | Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+  'withdrawalRelationship': "withdrawalRelationship_example", // string | Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+  'agreementVersion': "agreementVersion_example", // string | Send agreement.version only when requires_confirmation=true.
+  'agreementAccepted': True, // boolean | Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+  'bankMaterials': "bankMaterials_example" // string | JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.
 };
 api.submitOtcBankEnterpriseSupplement(bankId, opts)
    .then(value => console.log('API called successfully. Returned data: ', value.body),
@@ -507,6 +557,14 @@ Name | Type | Description  | Notes
  **fundsStatement** | **string**| Proof-of-funds file content (multipart file field, binary/Base64, optional) | [optional] [default to undefined]
  **additional** | **string**| Other supplementary material file content (multipart file field, binary/Base64, optional) | [optional] [default to undefined]
  **relationshipProof** | **string**| Optional. JSON string of relationship_proof. | [optional] [default to undefined]
+ **supplementType** | **SupplementType**| material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. | [optional] [default to undefined]
+ **requestId** | **string**| Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. | [optional] [default to undefined]
+ **materialSchemaVersion** | **MaterialSchemaVersion**| 2&#x3D;categorized material schema. | [optional] [default to undefined]
+ **bindingReason** | **string**| Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. | [optional] [default to undefined]
+ **withdrawalRelationship** | **string**| Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. | [optional] [default to undefined]
+ **agreementVersion** | **string**| Send agreement.version only when requires_confirmation&#x3D;true. | [optional] [default to undefined]
+ **agreementAccepted** | **boolean**| Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. | [optional] [default to undefined]
+ **bankMaterials** | **string**| JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. | [optional] [default to undefined]
 
 ### Return type
 
@@ -521,13 +579,238 @@ Promise<{ response: AxiosResponse; body: OtcActionResponse; }> [OtcActionRespons
 - **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
+## getOtcBankRequirements
+
+> Promise<{ response: http.IncomingMessage; body: OtcBankRequirementsResponse; }> getOtcBankRequirements(opts)
+
+Query bank compliance requirements and quota
+
+When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.OTCApi(client);
+const opts = {
+  'bankId': "1001", // string | Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account.
+  'bankAccountName': "bankAccountName_example" // string | Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id.
+};
+api.getOtcBankRequirements(opts)
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bankId** | **string**| Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. | [optional] [default to undefined]
+ **bankAccountName** | **string**| Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. | [optional] [default to undefined]
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: OtcBankRequirementsResponse; }> [OtcBankRequirementsResponse](OtcBankRequirementsResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+## getOtcBankDetail
+
+> Promise<{ response: http.IncomingMessage; body: OtcBankDetailResponse; }> getOtcBankDetail(bankId)
+
+Query bank details and categorized materials
+
+Get bank details and documents by category. Account fields are returned directly in data.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.OTCApi(client);
+const bankId = "1001"; // string | ID of the bank account to retrieve, from the id field in the bank account list.
+api.getOtcBankDetail(bankId)
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bankId** | **string**| ID of the bank account to retrieve, from the id field in the bank account list. | [default to undefined]
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: OtcBankDetailResponse; }> [OtcBankDetailResponse](OtcBankDetailResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+## getOtcBankSupplementSummary
+
+> Promise<{ response: http.IncomingMessage; body: OtcBankSupplementSummaryResponse; }> getOtcBankSupplementSummary()
+
+Query pending bank supplementation
+
+Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.OTCApi(client);
+api.getOtcBankSupplementSummary()
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: OtcBankSupplementSummaryResponse; }> [OtcBankSupplementSummaryResponse](OtcBankSupplementSummaryResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+## submitOtcBankComplianceSupplement
+
+> Promise<{ response: http.IncomingMessage; body: OtcBankMutationResponse; }> submitOtcBankComplianceSupplement(otcBankSupplementRequest)
+
+Submit bank compliance supplementation
+
+Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.OTCApi(client);
+const otcBankSupplementRequest = new OtcBankSupplementRequest(); // OtcBankSupplementRequest | 
+api.submitOtcBankComplianceSupplement(otcBankSupplementRequest)
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **otcBankSupplementRequest** | [**OtcBankSupplementRequest**](OtcBankSupplementRequest.md)|  | 
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: OtcBankMutationResponse; }> [OtcBankMutationResponse](OtcBankMutationResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+## resubmitOtcBank
+
+> Promise<{ response: http.IncomingMessage; body: OtcBankMutationResponse; }> resubmitOtcBank(otcBankResubmitRequest)
+
+Resubmit a rejected bank application
+
+Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+
+### Example
+
+```typescript
+const GateApi = require('gate-api');
+const client = new GateApi.ApiClient();
+// uncomment the next line to change base path
+// client.basePath = "https://some-other-host"
+// Configure Gate APIv4 key authentication:
+client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
+
+const api = new GateApi.OTCApi(client);
+const otcBankResubmitRequest = new OtcBankResubmitRequest(); // OtcBankResubmitRequest | 
+api.resubmitOtcBank(otcBankResubmitRequest)
+   .then(value => console.log('API called successfully. Returned data: ', value.body),
+         error => console.error(error));
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **otcBankResubmitRequest** | [**OtcBankResubmitRequest**](OtcBankResubmitRequest.md)|  | 
+
+### Return type
+
+Promise<{ response: AxiosResponse; body: OtcBankMutationResponse; }> [OtcBankMutationResponse](OtcBankMutationResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
 ## createOtcUploadPreUpload
 
 > Promise<{ response: http.IncomingMessage; body: OtcUploadPreUploadResponse; }> createOtcUploadPreUpload(otcUploadPreUploadRequest)
 
 Pre-upload file (temporary bucket)
 
-After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | --- | --- | --- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | --- | --- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
 
 ### Example
 
@@ -776,11 +1059,11 @@ Promise<{ response: AxiosResponse; body: OtcStableCoinOrderListResponse; }> [Otc
 
 ## getStableCoinOrderDetail
 
-> Promise<{ response: http.IncomingMessage; body: OtcStableCoinOrderDetailResponse; }> getStableCoinOrderDetail(orderId)
+> Promise<{ response: http.IncomingMessage; body: OtcStableCoinOrderDetailResponse; }> getStableCoinOrderDetail(opts)
 
 Stablecoin order details
 
-Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
 
 ### Example
 
@@ -793,8 +1076,7 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-const orderId = BigInt('1'); // number | Online stablecoin order ID from the order list field data.lists[].id
-api.getStableCoinOrderDetail(orderId)
+api.getStableCoinOrderDetail({ merchantOrderId: "SC-82" })
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -804,7 +1086,8 @@ api.getStableCoinOrderDetail(orderId)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderId** | **number &#124; bigint**| Online stablecoin order ID from the order list field data.lists[].id | [default to undefined]
+ **orderId** | **number &#124; bigint**| Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. | [optional] [default to undefined]
+ **merchantOrderId** | **string**| Merchant order ID supplied at creation. Specify this or order_id. | [optional] [default to undefined]
 
 ### Return type
 
@@ -821,11 +1104,11 @@ Promise<{ response: AxiosResponse; body: OtcStableCoinOrderDetailResponse; }> [O
 
 ## getOtcOrderDetail
 
-> Promise<{ response: http.IncomingMessage; body: OtcOrderDetailResponse; }> getOtcOrderDetail(orderId)
+> Promise<{ response: http.IncomingMessage; body: OtcOrderDetailResponse; }> getOtcOrderDetail(opts)
 
 Fiat order details
 
-Query fiat order details
+Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
 
 ### Example
 
@@ -838,8 +1121,7 @@ const client = new GateApi.ApiClient();
 client.setApiKeySecret("YOUR_API_KEY", "YOUR_API_SECRET");
 
 const api = new GateApi.OTCApi(client);
-const orderId = "orderId_example"; // string | Order ID
-api.getOtcOrderDetail(orderId)
+api.getOtcOrderDetail({ merchantOrderId: "FIAT-265" })
    .then(value => console.log('API called successfully. Returned data: ', value.body),
          error => console.error(error));
 ```
@@ -849,7 +1131,9 @@ api.getOtcOrderDetail(orderId)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderId** | **string**| Order ID | [default to undefined]
+ **orderId** | **string**| Platform order ID. Specify this or merchant_order_id. | [optional] [default to undefined]
+ **merchantOrderId** | **string**| Merchant order ID supplied at creation. Specify this or order_id. | [optional] [default to undefined]
+ **orderType** | **OrderType**| Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. | [optional] [default to 1]
 
 ### Return type
 

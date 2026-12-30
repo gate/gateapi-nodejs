@@ -53,6 +53,10 @@ export class OtcOrderRequest {
      * Optional remittance designation. If provided, choose a value for your account type: Corporate accounts: `YOU` (remit in your company\'s name), `GATE` (remit in Gate\'s name), `RECIPIENT` (remit in the recipient\'s name), or `VA` (remit via a virtual account). Individual accounts: `GATE` (remit in Gate\'s name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).
      */
     'receiveType'?: OtcOrderRequest.ReceiveType;
+    /**
+     * Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.
+     */
+    'merchantOrderId'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -106,6 +110,11 @@ export class OtcOrderRequest {
             name: 'receiveType',
             baseName: 'receive_type',
             type: 'OtcOrderRequest.ReceiveType',
+        },
+        {
+            name: 'merchantOrderId',
+            baseName: 'merchant_order_id',
+            type: 'string',
         },
     ];
 

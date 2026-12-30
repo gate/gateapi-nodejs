@@ -10,7 +10,7 @@
  */
 
 /**
- * Enterprise supplement `multipart/form-data`. File field names: `certificate`, `share_holders`, `passport`, `share_holding_structure`; optional `funds_statement`, `additional`. Optional string field `relationship_proof` (JSON) is merged into the request.
+ * Ordinary supplementation retains the legacy file fields or relationship_proof below. Compliance supplementation selects evidence from the dynamic checklist and does not require legacy categories. bank_materials is a JSON object string; omit it or use {} to retain evidence. Direct uploads use category or category[] field names, with at most 5 files per category.
  */
 export class OtcBankEnterpriseSupplementMultipartRequest {
     'uid'?: string;
@@ -43,6 +43,38 @@ export class OtcBankEnterpriseSupplementMultipartRequest {
      * Optional. JSON string of relationship_proof.
      */
     'relationshipProof'?: string;
+    /**
+     * material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+     */
+    'supplementType'?: OtcBankEnterpriseSupplementMultipartRequest.SupplementType;
+    /**
+     * Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.
+     */
+    'requestId'?: string;
+    /**
+     * 2=categorized material schema.
+     */
+    'materialSchemaVersion'?: OtcBankEnterpriseSupplementMultipartRequest.MaterialSchemaVersion;
+    /**
+     * Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+     */
+    'bindingReason'?: string;
+    /**
+     * Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+     */
+    'withdrawalRelationship'?: string;
+    /**
+     * Send agreement.version only when requires_confirmation=true.
+     */
+    'agreementVersion'?: string;
+    /**
+     * Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+     */
+    'agreementAccepted'?: boolean;
+    /**
+     * JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.
+     */
+    'bankMaterials'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -92,9 +124,59 @@ export class OtcBankEnterpriseSupplementMultipartRequest {
             baseName: 'relationship_proof',
             type: 'string',
         },
+        {
+            name: 'supplementType',
+            baseName: 'supplement_type',
+            type: 'OtcBankEnterpriseSupplementMultipartRequest.SupplementType',
+        },
+        {
+            name: 'requestId',
+            baseName: 'request_id',
+            type: 'string',
+        },
+        {
+            name: 'materialSchemaVersion',
+            baseName: 'material_schema_version',
+            type: 'OtcBankEnterpriseSupplementMultipartRequest.MaterialSchemaVersion',
+        },
+        {
+            name: 'bindingReason',
+            baseName: 'binding_reason',
+            type: 'string',
+        },
+        {
+            name: 'withdrawalRelationship',
+            baseName: 'withdrawal_relationship',
+            type: 'string',
+        },
+        {
+            name: 'agreementVersion',
+            baseName: 'agreement_version',
+            type: 'string',
+        },
+        {
+            name: 'agreementAccepted',
+            baseName: 'agreement_accepted',
+            type: 'boolean',
+        },
+        {
+            name: 'bankMaterials',
+            baseName: 'bank_materials',
+            type: 'string',
+        },
     ];
 
     static getAttributeTypeMap() {
         return OtcBankEnterpriseSupplementMultipartRequest.attributeTypeMap;
+    }
+}
+
+export namespace OtcBankEnterpriseSupplementMultipartRequest {
+    export enum SupplementType {
+        MaterialSupplement = <any>'material_supplement',
+        ComplianceSupplement = <any>'compliance_supplement',
+    }
+    export enum MaterialSchemaVersion {
+        NUMBER_2 = <any>2,
     }
 }

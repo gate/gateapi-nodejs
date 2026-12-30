@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **quoteCurrency** | **string** | Quote currency | [optional] [default to undefined]
 **fxRate** | **string** | Quote currency to USD exchange rate | [optional] [default to undefined]
 **symbolDesc** | **string** | Symbol description | [optional] [default to undefined]
-**tradeStatus** | **OrderListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] [default to undefined]
+**tradeStatus** | **OrderListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session. | [optional] [default to undefined]
 **tradeMode** | **OrderListItem.TradeMode** | Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. | [optional] [default to undefined]
 **priceType** | **OrderListItem.PriceType** | Price type (market &#x3D; market order, limit &#x3D; limit order) | [optional] [default to undefined]
 **side** | **OrderListItem.Side** | Side (1&#x3D;sell, 2&#x3D;buy) | [optional] [default to undefined]
@@ -48,6 +48,8 @@ Name | Type | Description | Notes
 * `Open` (value: `'open'`)
 
 * `PostMarket` (value: `'post_market'`)
+
+* `NightMarket` (value: `'night_market'`)
 
 
 ## Enum: OrderListItem.TradeMode

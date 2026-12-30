@@ -41,6 +41,10 @@ export class OtcStableCoinOrderRequest {
      * Parameter returned by the quote API
      */
     'quoteToken': string;
+    /**
+     * Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.
+     */
+    'merchantOrderId'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -78,6 +82,11 @@ export class OtcStableCoinOrderRequest {
         {
             name: 'quoteToken',
             baseName: 'quote_token',
+            type: 'string',
+        },
+        {
+            name: 'merchantOrderId',
+            baseName: 'merchant_order_id',
             type: 'string',
         },
     ];

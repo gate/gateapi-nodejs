@@ -9,6 +9,8 @@
  * Do not edit the class manually.
  */
 
+import { OtcBankMaterialViewFile } from './otcBankMaterialViewFile';
+
 /**
  * Supplementary document item
  */
@@ -16,7 +18,56 @@ export class OtcBankSupplementChecklistItem {
     /**
      * Supplementary document submission description
      */
-    'description': string;
+    'description'?: string;
+    /**
+     * Checklist category: proof_account_opening = proof of bank account opening; bank_statement = bank statements for the last three months; address_proof = proof of address; certificate = business or registration evidence; hk_incorporation_certificate = Hong Kong Certificate of Incorporation; share_holders = director and shareholder evidence; hk_annual_return = Hong Kong NAR1 or NNC1; passport = director and shareholder identity evidence; share_holding_structure = ownership chart; additional = additional evidence; id_document_front = legacy identity document front; id_document_back = legacy identity document back; funds_statement = legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories.
+     */
+    'code'?: OtcBankSupplementChecklistItem.Code;
+    /**
+     * true=required; false=optional; an omitted field means applicability is unresolved and must not be treated as false.
+     */
+    'required'?: boolean;
+    /**
+     * bank=current bank; company=company; account=account identity.
+     */
+    'scope'?: OtcBankSupplementChecklistItem.Scope;
+    /**
+     * Minimum number of files; null when applicability is unresolved.
+     */
+    'minFiles'?: number | null;
+    /**
+     * At most 5 files per category.
+     */
+    'maxFiles'?: OtcBankSupplementChecklistItem.MaxFiles;
+    /**
+     * At least 1 byte per file.
+     */
+    'minFileBytes'?: OtcBankSupplementChecklistItem.MinFileBytes;
+    /**
+     * At most 10485760 bytes (10MB) per file.
+     */
+    'maxFileBytes'?: OtcBankSupplementChecklistItem.MaxFileBytes;
+    /**
+     * File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.
+     */
+    'allowedFileTypes'?: Array<OtcBankSupplementChecklistItem.AllowedFileTypes>;
+    /**
+     * available=reusable; unavailable=not reusable; pending=reuse evidence is pending.
+     */
+    'reuseStatus'?: OtcBankSupplementChecklistItem.ReuseStatus;
+    'reusableFiles'?: Array<OtcBankMaterialViewFile>;
+    /**
+     * Reason for reuse availability or unavailability.
+     */
+    'reuseReason'?: string;
+    /**
+     * Chinese label for a legacy checklist item
+     */
+    'zh'?: string;
+    /**
+     * English label for a legacy checklist item
+     */
+    'en'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -26,9 +77,116 @@ export class OtcBankSupplementChecklistItem {
             baseName: 'description',
             type: 'string',
         },
+        {
+            name: 'code',
+            baseName: 'code',
+            type: 'OtcBankSupplementChecklistItem.Code',
+        },
+        {
+            name: 'required',
+            baseName: 'required',
+            type: 'boolean',
+        },
+        {
+            name: 'scope',
+            baseName: 'scope',
+            type: 'OtcBankSupplementChecklistItem.Scope',
+        },
+        {
+            name: 'minFiles',
+            baseName: 'min_files',
+            type: 'number',
+        },
+        {
+            name: 'maxFiles',
+            baseName: 'max_files',
+            type: 'OtcBankSupplementChecklistItem.MaxFiles',
+        },
+        {
+            name: 'minFileBytes',
+            baseName: 'min_file_bytes',
+            type: 'OtcBankSupplementChecklistItem.MinFileBytes',
+        },
+        {
+            name: 'maxFileBytes',
+            baseName: 'max_file_bytes',
+            type: 'OtcBankSupplementChecklistItem.MaxFileBytes',
+        },
+        {
+            name: 'allowedFileTypes',
+            baseName: 'allowed_file_types',
+            type: 'Array<OtcBankSupplementChecklistItem.AllowedFileTypes>',
+        },
+        {
+            name: 'reuseStatus',
+            baseName: 'reuse_status',
+            type: 'OtcBankSupplementChecklistItem.ReuseStatus',
+        },
+        {
+            name: 'reusableFiles',
+            baseName: 'reusable_files',
+            type: 'Array<OtcBankMaterialViewFile>',
+        },
+        {
+            name: 'reuseReason',
+            baseName: 'reuse_reason',
+            type: 'string',
+        },
+        {
+            name: 'zh',
+            baseName: 'zh',
+            type: 'string',
+        },
+        {
+            name: 'en',
+            baseName: 'en',
+            type: 'string',
+        },
     ];
 
     static getAttributeTypeMap() {
         return OtcBankSupplementChecklistItem.attributeTypeMap;
+    }
+}
+
+export namespace OtcBankSupplementChecklistItem {
+    export enum Code {
+        ProofAccountOpening = <any>'proof_account_opening',
+        BankStatement = <any>'bank_statement',
+        AddressProof = <any>'address_proof',
+        Certificate = <any>'certificate',
+        HkIncorporationCertificate = <any>'hk_incorporation_certificate',
+        ShareHolders = <any>'share_holders',
+        HkAnnualReturn = <any>'hk_annual_return',
+        Passport = <any>'passport',
+        ShareHoldingStructure = <any>'share_holding_structure',
+        Additional = <any>'additional',
+        IdDocumentFront = <any>'id_document_front',
+        IdDocumentBack = <any>'id_document_back',
+        FundsStatement = <any>'funds_statement',
+    }
+    export enum Scope {
+        Bank = <any>'bank',
+        Company = <any>'company',
+        Account = <any>'account',
+    }
+    export enum MaxFiles {
+        NUMBER_5 = <any>5,
+    }
+    export enum MinFileBytes {
+        NUMBER_1 = <any>1,
+    }
+    export enum MaxFileBytes {
+        NUMBER_10485760 = <any>10485760,
+    }
+    export enum AllowedFileTypes {
+        ImageJpeg = <any>'image/jpeg',
+        ImagePng = <any>'image/png',
+        ApplicationPdf = <any>'application/pdf',
+    }
+    export enum ReuseStatus {
+        Available = <any>'available',
+        Unavailable = <any>'unavailable',
+        Pending = <any>'pending',
     }
 }

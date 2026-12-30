@@ -42,7 +42,7 @@ export class TradFiSpotOrderRequest {
      */
     'price'?: string;
     /**
-     * Client-defined order ID
+     * Client-defined order ID. Maximum length: 30 characters.
      */
     'clientOrderId'?: string;
 

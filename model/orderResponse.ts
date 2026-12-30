@@ -10,7 +10,7 @@
  */
 
 /**
- * Order response
+ * Order details
  */
 export class OrderResponse {
     /**

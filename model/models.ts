@@ -496,19 +496,45 @@ export * from './orderPreviewV1Resp';
 export * from './orderResp';
 export * from './orderResponse';
 export * from './otcActionResponse';
+export * from './otcBankAddPermission';
+export * from './otcBankAgreement';
+export * from './otcBankComplianceDetail';
 export * from './otcBankCreateMultipartRequest';
+export * from './otcBankCreateRequest';
 export * from './otcBankCreateResponse';
-export * from './otcBankCreateResponseData';
+export * from './otcBankCreateResult';
+export * from './otcBankDetailData';
+export * from './otcBankDetailResponse';
 export * from './otcBankEnterpriseSupplementMultipartRequest';
 export * from './otcBankIdRequest';
+export * from './otcBankLegacyComplianceSupplementRequest';
 export * from './otcBankListItem';
 export * from './otcBankListResponse';
 export * from './otcBankListResult';
+export * from './otcBankMaterialFile';
+export * from './otcBankMaterialRequirement';
+export * from './otcBankMaterialReuse';
+export * from './otcBankMaterialViewFile';
+export * from './otcBankMaterialViews';
+export * from './otcBankMaterials';
+export * from './otcBankMessageParams';
+export * from './otcBankMutationData';
+export * from './otcBankMutationResponse';
 export * from './otcBankPersonalSupplementMultipartRequest';
+export * from './otcBankQuota';
+export * from './otcBankReadiness';
+export * from './otcBankRequirementsData';
+export * from './otcBankRequirementsResponse';
+export * from './otcBankResubmitRequest';
 export * from './otcBankSupplementChecklistItem';
 export * from './otcBankSupplementChecklistResponse';
 export * from './otcBankSupplementChecklistResponseData';
+export * from './otcBankSupplementRequest';
+export * from './otcBankSupplementSummaryData';
+export * from './otcBankSupplementSummaryResponse';
 export * from './otcMarkOrderPaidRequest';
+export * from './otcOrderCreateData';
+export * from './otcOrderCreateResponse';
 export * from './otcOrderDetail';
 export * from './otcOrderDetailResponse';
 export * from './otcOrderListCryptoCurrencyInfo';
@@ -520,6 +546,7 @@ export * from './otcOrderRequest';
 export * from './otcQuoteRequest';
 export * from './otcQuoteResponse';
 export * from './otcQuoteResult';
+export * from './otcStableCoinOrderCreateData';
 export * from './otcStableCoinOrderCreateResponse';
 export * from './otcStableCoinOrderDetail';
 export * from './otcStableCoinOrderDetailResponse';
@@ -593,8 +620,6 @@ export * from './placeBizPushOrder';
 export * from './placeDualInvestmentOrder';
 export * from './placeDualInvestmentOrderParams';
 export * from './placeDualStockInvestmentOrderParams';
-export * from './placeOrderRequest';
-export * from './placeOrderResponse';
 export * from './position';
 export * from './positionClose';
 export * from './positionCloseOrder';
@@ -619,8 +644,6 @@ export * from './profitLossRange';
 export * from './quickEstimatedRepayment';
 export * from './quickRepaymentRequest';
 export * from './quickRepaymentResponse';
-export * from './quoteRequest';
-export * from './quoteResponse';
 export * from './rebateUserInfo';
 export * from './recommend';
 export * from './recommendV2Scheme';
@@ -1368,19 +1391,45 @@ import { OrderPreviewV1Resp } from './orderPreviewV1Resp';
 import { OrderResp } from './orderResp';
 import { OrderResponse } from './orderResponse';
 import { OtcActionResponse } from './otcActionResponse';
+import { OtcBankAddPermission } from './otcBankAddPermission';
+import { OtcBankAgreement } from './otcBankAgreement';
+import { OtcBankComplianceDetail } from './otcBankComplianceDetail';
 import { OtcBankCreateMultipartRequest } from './otcBankCreateMultipartRequest';
+import { OtcBankCreateRequest } from './otcBankCreateRequest';
 import { OtcBankCreateResponse } from './otcBankCreateResponse';
-import { OtcBankCreateResponseData } from './otcBankCreateResponseData';
+import { OtcBankCreateResult } from './otcBankCreateResult';
+import { OtcBankDetailData } from './otcBankDetailData';
+import { OtcBankDetailResponse } from './otcBankDetailResponse';
 import { OtcBankEnterpriseSupplementMultipartRequest } from './otcBankEnterpriseSupplementMultipartRequest';
 import { OtcBankIdRequest } from './otcBankIdRequest';
+import { OtcBankLegacyComplianceSupplementRequest } from './otcBankLegacyComplianceSupplementRequest';
 import { OtcBankListItem } from './otcBankListItem';
 import { OtcBankListResponse } from './otcBankListResponse';
 import { OtcBankListResult } from './otcBankListResult';
+import { OtcBankMaterialFile } from './otcBankMaterialFile';
+import { OtcBankMaterialRequirement } from './otcBankMaterialRequirement';
+import { OtcBankMaterialReuse } from './otcBankMaterialReuse';
+import { OtcBankMaterialViewFile } from './otcBankMaterialViewFile';
+import { OtcBankMaterialViews } from './otcBankMaterialViews';
+import { OtcBankMaterials } from './otcBankMaterials';
+import { OtcBankMessageParams } from './otcBankMessageParams';
+import { OtcBankMutationData } from './otcBankMutationData';
+import { OtcBankMutationResponse } from './otcBankMutationResponse';
 import { OtcBankPersonalSupplementMultipartRequest } from './otcBankPersonalSupplementMultipartRequest';
+import { OtcBankQuota } from './otcBankQuota';
+import { OtcBankReadiness } from './otcBankReadiness';
+import { OtcBankRequirementsData } from './otcBankRequirementsData';
+import { OtcBankRequirementsResponse } from './otcBankRequirementsResponse';
+import { OtcBankResubmitRequest } from './otcBankResubmitRequest';
 import { OtcBankSupplementChecklistItem } from './otcBankSupplementChecklistItem';
 import { OtcBankSupplementChecklistResponse } from './otcBankSupplementChecklistResponse';
 import { OtcBankSupplementChecklistResponseData } from './otcBankSupplementChecklistResponseData';
+import { OtcBankSupplementRequest } from './otcBankSupplementRequest';
+import { OtcBankSupplementSummaryData } from './otcBankSupplementSummaryData';
+import { OtcBankSupplementSummaryResponse } from './otcBankSupplementSummaryResponse';
 import { OtcMarkOrderPaidRequest } from './otcMarkOrderPaidRequest';
+import { OtcOrderCreateData } from './otcOrderCreateData';
+import { OtcOrderCreateResponse } from './otcOrderCreateResponse';
 import { OtcOrderDetail } from './otcOrderDetail';
 import { OtcOrderDetailResponse } from './otcOrderDetailResponse';
 import { OtcOrderListCryptoCurrencyInfo } from './otcOrderListCryptoCurrencyInfo';
@@ -1392,6 +1441,7 @@ import { OtcOrderRequest } from './otcOrderRequest';
 import { OtcQuoteRequest } from './otcQuoteRequest';
 import { OtcQuoteResponse } from './otcQuoteResponse';
 import { OtcQuoteResult } from './otcQuoteResult';
+import { OtcStableCoinOrderCreateData } from './otcStableCoinOrderCreateData';
 import { OtcStableCoinOrderCreateResponse } from './otcStableCoinOrderCreateResponse';
 import { OtcStableCoinOrderDetail } from './otcStableCoinOrderDetail';
 import { OtcStableCoinOrderDetailResponse } from './otcStableCoinOrderDetailResponse';
@@ -1465,8 +1515,6 @@ import { PlaceBizPushOrder } from './placeBizPushOrder';
 import { PlaceDualInvestmentOrder } from './placeDualInvestmentOrder';
 import { PlaceDualInvestmentOrderParams } from './placeDualInvestmentOrderParams';
 import { PlaceDualStockInvestmentOrderParams } from './placeDualStockInvestmentOrderParams';
-import { PlaceOrderRequest } from './placeOrderRequest';
-import { PlaceOrderResponse } from './placeOrderResponse';
 import { Position } from './position';
 import { PositionClose } from './positionClose';
 import { PositionCloseOrder } from './positionCloseOrder';
@@ -1491,8 +1539,6 @@ import { ProfitLossRange } from './profitLossRange';
 import { QuickEstimatedRepayment } from './quickEstimatedRepayment';
 import { QuickRepaymentRequest } from './quickRepaymentRequest';
 import { QuickRepaymentResponse } from './quickRepaymentResponse';
-import { QuoteRequest } from './quoteRequest';
-import { QuoteResponse } from './quoteResponse';
 import { RebateUserInfo } from './rebateUserInfo';
 import { Recommend } from './recommend';
 import { RecommendV2Scheme } from './recommendV2Scheme';
@@ -1915,7 +1961,79 @@ let enumsMap: { [index: string]: any } = {
     'OrderListItem.Status': OrderListItem.Status,
     'OrderLogData.PriceType': OrderLogData.PriceType,
     'OrderLogData.Side': OrderLogData.Side,
+    'OtcBankAddPermission.BlockReason': OtcBankAddPermission.BlockReason,
+    'OtcBankComplianceDetail.Status': OtcBankComplianceDetail.Status,
+    'OtcBankComplianceDetail.IsDefault': OtcBankComplianceDetail.IsDefault,
+    'OtcBankComplianceDetail.IsSameNameAccount': OtcBankComplianceDetail.IsSameNameAccount,
+    'OtcBankComplianceDetail.IsCorporate': OtcBankComplianceDetail.IsCorporate,
+    'OtcBankComplianceDetail.ComplianceStatus': OtcBankComplianceDetail.ComplianceStatus,
+    'OtcBankComplianceDetail.ChannelStatus': OtcBankComplianceDetail.ChannelStatus,
+    'OtcBankComplianceDetail.ChannelPendingReason': OtcBankComplianceDetail.ChannelPendingReason,
+    'OtcBankComplianceDetail.SupplementStatus': OtcBankComplianceDetail.SupplementStatus,
+    'OtcBankComplianceDetail.AllowedActions': OtcBankComplianceDetail.AllowedActions,
+    'OtcBankComplianceDetail.SupplementSource': OtcBankComplianceDetail.SupplementSource,
+    'OtcBankComplianceDetail.LifecycleRejectReason': OtcBankComplianceDetail.LifecycleRejectReason,
+    'OtcBankCreateMultipartRequest.MaterialSchemaVersion': OtcBankCreateMultipartRequest.MaterialSchemaVersion,
+    'OtcBankCreateRequest.MaterialSchemaVersion': OtcBankCreateRequest.MaterialSchemaVersion,
+    'OtcBankCreateResult.Status': OtcBankCreateResult.Status,
+    'OtcBankDetailData.Status': OtcBankDetailData.Status,
+    'OtcBankDetailData.IsDefault': OtcBankDetailData.IsDefault,
+    'OtcBankDetailData.IsSameNameAccount': OtcBankDetailData.IsSameNameAccount,
+    'OtcBankDetailData.IsCorporate': OtcBankDetailData.IsCorporate,
+    'OtcBankDetailData.ComplianceStatus': OtcBankDetailData.ComplianceStatus,
+    'OtcBankDetailData.ChannelStatus': OtcBankDetailData.ChannelStatus,
+    'OtcBankDetailData.ChannelPendingReason': OtcBankDetailData.ChannelPendingReason,
+    'OtcBankDetailData.SupplementStatus': OtcBankDetailData.SupplementStatus,
+    'OtcBankDetailData.AllowedActions': OtcBankDetailData.AllowedActions,
+    'OtcBankDetailData.SupplementSource': OtcBankDetailData.SupplementSource,
+    'OtcBankDetailData.LifecycleRejectReason': OtcBankDetailData.LifecycleRejectReason,
+    'OtcBankEnterpriseSupplementMultipartRequest.SupplementType':
+        OtcBankEnterpriseSupplementMultipartRequest.SupplementType,
+    'OtcBankEnterpriseSupplementMultipartRequest.MaterialSchemaVersion':
+        OtcBankEnterpriseSupplementMultipartRequest.MaterialSchemaVersion,
+    'OtcBankLegacyComplianceSupplementRequest.MaterialSchemaVersion':
+        OtcBankLegacyComplianceSupplementRequest.MaterialSchemaVersion,
+    'OtcBankLegacyComplianceSupplementRequest.SupplementType': OtcBankLegacyComplianceSupplementRequest.SupplementType,
+    'OtcBankListItem.IsSameNameAccount': OtcBankListItem.IsSameNameAccount,
+    'OtcBankListItem.IsCorporate': OtcBankListItem.IsCorporate,
+    'OtcBankListItem.ComplianceStatus': OtcBankListItem.ComplianceStatus,
+    'OtcBankListItem.ChannelStatus': OtcBankListItem.ChannelStatus,
+    'OtcBankListItem.ChannelPendingReason': OtcBankListItem.ChannelPendingReason,
+    'OtcBankListItem.SupplementStatus': OtcBankListItem.SupplementStatus,
+    'OtcBankListItem.AllowedActions': OtcBankListItem.AllowedActions,
+    'OtcBankListItem.SupplementSource': OtcBankListItem.SupplementSource,
+    'OtcBankListItem.LifecycleRejectReason': OtcBankListItem.LifecycleRejectReason,
+    'OtcBankMaterialFile.FileType': OtcBankMaterialFile.FileType,
+    'OtcBankMaterialRequirement.Code': OtcBankMaterialRequirement.Code,
+    'OtcBankMaterialRequirement.Scope': OtcBankMaterialRequirement.Scope,
+    'OtcBankMaterialRequirement.MaxFiles': OtcBankMaterialRequirement.MaxFiles,
+    'OtcBankMaterialRequirement.MinFileBytes': OtcBankMaterialRequirement.MinFileBytes,
+    'OtcBankMaterialRequirement.MaxFileBytes': OtcBankMaterialRequirement.MaxFileBytes,
+    'OtcBankMaterialRequirement.AllowedFileTypes': OtcBankMaterialRequirement.AllowedFileTypes,
+    'OtcBankMaterialRequirement.ReuseStatus': OtcBankMaterialRequirement.ReuseStatus,
+    'OtcBankMaterialViewFile.FileType': OtcBankMaterialViewFile.FileType,
+    'OtcBankMutationData.Status': OtcBankMutationData.Status,
+    'OtcBankMutationData.SupplementStatus': OtcBankMutationData.SupplementStatus,
+    'OtcBankMutationData.DeleteTarget': OtcBankMutationData.DeleteTarget,
+    'OtcBankPersonalSupplementMultipartRequest.SupplementType':
+        OtcBankPersonalSupplementMultipartRequest.SupplementType,
+    'OtcBankPersonalSupplementMultipartRequest.MaterialSchemaVersion':
+        OtcBankPersonalSupplementMultipartRequest.MaterialSchemaVersion,
+    'OtcBankRequirementsData.UserType': OtcBankRequirementsData.UserType,
+    'OtcBankRequirementsData.IsSameNameAccount': OtcBankRequirementsData.IsSameNameAccount,
+    'OtcBankResubmitRequest.MaterialSchemaVersion': OtcBankResubmitRequest.MaterialSchemaVersion,
+    'OtcBankSupplementChecklistItem.Code': OtcBankSupplementChecklistItem.Code,
+    'OtcBankSupplementChecklistItem.Scope': OtcBankSupplementChecklistItem.Scope,
+    'OtcBankSupplementChecklistItem.MaxFiles': OtcBankSupplementChecklistItem.MaxFiles,
+    'OtcBankSupplementChecklistItem.MinFileBytes': OtcBankSupplementChecklistItem.MinFileBytes,
+    'OtcBankSupplementChecklistItem.MaxFileBytes': OtcBankSupplementChecklistItem.MaxFileBytes,
+    'OtcBankSupplementChecklistItem.AllowedFileTypes': OtcBankSupplementChecklistItem.AllowedFileTypes,
+    'OtcBankSupplementChecklistItem.ReuseStatus': OtcBankSupplementChecklistItem.ReuseStatus,
     'OtcBankSupplementChecklistResponseData.UserType': OtcBankSupplementChecklistResponseData.UserType,
+    'OtcBankSupplementChecklistResponseData.IsSameNameAccount':
+        OtcBankSupplementChecklistResponseData.IsSameNameAccount,
+    'OtcBankSupplementChecklistResponseData.SupplementType': OtcBankSupplementChecklistResponseData.SupplementType,
+    'OtcBankSupplementRequest.MaterialSchemaVersion': OtcBankSupplementRequest.MaterialSchemaVersion,
     'OtcOrderRequest.ReceiveType': OtcOrderRequest.ReceiveType,
     'OtcStableCoinOrderDetail.Status': OtcStableCoinOrderDetail.Status,
     'OtcStableCoinOrderDetail.OrderType': OtcStableCoinOrderDetail.OrderType,
@@ -2513,19 +2631,45 @@ let typeMap: { [index: string]: any } = {
     OrderResp: OrderResp,
     OrderResponse: OrderResponse,
     OtcActionResponse: OtcActionResponse,
+    OtcBankAddPermission: OtcBankAddPermission,
+    OtcBankAgreement: OtcBankAgreement,
+    OtcBankComplianceDetail: OtcBankComplianceDetail,
     OtcBankCreateMultipartRequest: OtcBankCreateMultipartRequest,
+    OtcBankCreateRequest: OtcBankCreateRequest,
     OtcBankCreateResponse: OtcBankCreateResponse,
-    OtcBankCreateResponseData: OtcBankCreateResponseData,
+    OtcBankCreateResult: OtcBankCreateResult,
+    OtcBankDetailData: OtcBankDetailData,
+    OtcBankDetailResponse: OtcBankDetailResponse,
     OtcBankEnterpriseSupplementMultipartRequest: OtcBankEnterpriseSupplementMultipartRequest,
     OtcBankIdRequest: OtcBankIdRequest,
+    OtcBankLegacyComplianceSupplementRequest: OtcBankLegacyComplianceSupplementRequest,
     OtcBankListItem: OtcBankListItem,
     OtcBankListResponse: OtcBankListResponse,
     OtcBankListResult: OtcBankListResult,
+    OtcBankMaterialFile: OtcBankMaterialFile,
+    OtcBankMaterialRequirement: OtcBankMaterialRequirement,
+    OtcBankMaterialReuse: OtcBankMaterialReuse,
+    OtcBankMaterialViewFile: OtcBankMaterialViewFile,
+    OtcBankMaterialViews: OtcBankMaterialViews,
+    OtcBankMaterials: OtcBankMaterials,
+    OtcBankMessageParams: OtcBankMessageParams,
+    OtcBankMutationData: OtcBankMutationData,
+    OtcBankMutationResponse: OtcBankMutationResponse,
     OtcBankPersonalSupplementMultipartRequest: OtcBankPersonalSupplementMultipartRequest,
+    OtcBankQuota: OtcBankQuota,
+    OtcBankReadiness: OtcBankReadiness,
+    OtcBankRequirementsData: OtcBankRequirementsData,
+    OtcBankRequirementsResponse: OtcBankRequirementsResponse,
+    OtcBankResubmitRequest: OtcBankResubmitRequest,
     OtcBankSupplementChecklistItem: OtcBankSupplementChecklistItem,
     OtcBankSupplementChecklistResponse: OtcBankSupplementChecklistResponse,
     OtcBankSupplementChecklistResponseData: OtcBankSupplementChecklistResponseData,
+    OtcBankSupplementRequest: OtcBankSupplementRequest,
+    OtcBankSupplementSummaryData: OtcBankSupplementSummaryData,
+    OtcBankSupplementSummaryResponse: OtcBankSupplementSummaryResponse,
     OtcMarkOrderPaidRequest: OtcMarkOrderPaidRequest,
+    OtcOrderCreateData: OtcOrderCreateData,
+    OtcOrderCreateResponse: OtcOrderCreateResponse,
     OtcOrderDetail: OtcOrderDetail,
     OtcOrderDetailResponse: OtcOrderDetailResponse,
     OtcOrderListCryptoCurrencyInfo: OtcOrderListCryptoCurrencyInfo,
@@ -2537,6 +2681,7 @@ let typeMap: { [index: string]: any } = {
     OtcQuoteRequest: OtcQuoteRequest,
     OtcQuoteResponse: OtcQuoteResponse,
     OtcQuoteResult: OtcQuoteResult,
+    OtcStableCoinOrderCreateData: OtcStableCoinOrderCreateData,
     OtcStableCoinOrderCreateResponse: OtcStableCoinOrderCreateResponse,
     OtcStableCoinOrderDetail: OtcStableCoinOrderDetail,
     OtcStableCoinOrderDetailResponse: OtcStableCoinOrderDetailResponse,
@@ -2611,8 +2756,6 @@ let typeMap: { [index: string]: any } = {
     PlaceDualInvestmentOrder: PlaceDualInvestmentOrder,
     PlaceDualInvestmentOrderParams: PlaceDualInvestmentOrderParams,
     PlaceDualStockInvestmentOrderParams: PlaceDualStockInvestmentOrderParams,
-    PlaceOrderRequest: PlaceOrderRequest,
-    PlaceOrderResponse: PlaceOrderResponse,
     Position: Position,
     PositionClose: PositionClose,
     PositionCloseOrder: PositionCloseOrder,
@@ -2637,8 +2780,6 @@ let typeMap: { [index: string]: any } = {
     QuickEstimatedRepayment: QuickEstimatedRepayment,
     QuickRepaymentRequest: QuickRepaymentRequest,
     QuickRepaymentResponse: QuickRepaymentResponse,
-    QuoteRequest: QuoteRequest,
-    QuoteResponse: QuoteResponse,
     RebateUserInfo: RebateUserInfo,
     Recommend: Recommend,
     RecommendV2Scheme: RecommendV2Scheme,

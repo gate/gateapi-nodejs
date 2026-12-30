@@ -31,7 +31,7 @@ export class OtcBankListItem {
      */
     'bankAddress'?: string;
     /**
-     * IBAN number
+     * Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.
      */
     'iban'?: string;
     /**
@@ -59,13 +59,153 @@ export class OtcBankListItem {
      */
     'updateTime'?: string;
     /**
-     * Status
+     * String status: 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.
      */
     'status'?: string;
     /**
      * Whether it is the default bank card. 1 - Yes, 0 - No
      */
     'isDefault'?: number;
+    /**
+     * Bank ID as a decimal string.
+     */
+    'bankId'?: string;
+    /**
+     * Current effective bank ID after a successful replacement.
+     */
+    'currentBankId'?: string;
+    /**
+     * Bank country or region name.
+     */
+    'bankCountryName'?: string;
+    /**
+     * Masked account number, displayed consistently with iban.
+     */
+    'ibanMasked'?: string;
+    /**
+     * 0=non-same-name; 1=same-name, determined by the server.
+     */
+    'isSameNameAccount'?: OtcBankListItem.IsSameNameAccount;
+    /**
+     * 0=individual bank; 1=corporate bank.
+     */
+    'isCorporate'?: OtcBankListItem.IsCorporate;
+    /**
+     * Compliance review: pending=awaiting review; pass=approved; reject=rejected.
+     */
+    'complianceStatus'?: OtcBankListItem.ComplianceStatus;
+    /**
+     * Channel review: pending=awaiting review; pass=approved; reject=rejected.
+     */
+    'channelStatus'?: OtcBankListItem.ChannelStatus;
+    /**
+     * to_authenticate=awaiting authentication; reviewing=channel review in progress; null=no applicable detail.
+     */
+    'channelPendingReason'?: OtcBankListItem.ChannelPendingReason | null;
+    /**
+     * none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.
+     */
+    'supplementStatus'?: OtcBankListItem.SupplementStatus;
+    /**
+     * Latest version of the rejected application for resubmission; do not increment it locally.
+     */
+    'reviewVersion'?: number | bigint;
+    /**
+     * Server-side submission round.
+     */
+    'submissionVersion'?: number;
+    /**
+     * Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
+     */
+    'allowedActions'?: Array<OtcBankListItem.AllowedActions>;
+    /**
+     * Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.
+     */
+    'bindingReason'?: string;
+    /**
+     * Withdrawal relationship explanation, at most 500 characters; empty if unavailable.
+     */
+    'withdrawalRelationship'?: string;
+    /**
+     * Bank ID as a decimal string.
+     */
+    'originalBankId'?: string | null;
+    /**
+     * Bank ID as a decimal string.
+     */
+    'activeSupplementBankId'?: string | null;
+    /**
+     * Bank ID as a decimal string.
+     */
+    'replacedByBankId'?: string | null;
+    /**
+     * Compliance review notes.
+     */
+    'complianceMemo'?: string | null;
+    /**
+     * Channel review notes.
+     */
+    'channelMemo'?: string | null;
+    /**
+     * Current rejection reason.
+     */
+    'rejectReason'?: string | null;
+    /**
+     * Supplement rejection reason.
+     */
+    'supplementRejectReason'?: string | null;
+    /**
+     * Approval time for the current application. UTC.
+     */
+    'approvedAt'?: Date | null;
+    /**
+     * First approval time. UTC.
+     */
+    'firstApprovedAt'?: Date | null;
+    /**
+     * Cooling-off deadline; normally 24 hours for same-name and 48 hours for non-same-name new banks, subject to server policy. UTC.
+     */
+    'coolingOffExpireAt'?: Date | null;
+    /**
+     * Deadline of an active supplementation campaign; null if not configured. UTC.
+     */
+    'deadlineAt'?: Date | null;
+    /**
+     * Remaining cooling-off seconds.
+     */
+    'coolingOffRemainingSeconds'?: number;
+    /**
+     * Whether bank lifecycle conditions allow orders; other trading admission checks still apply.
+     */
+    'canOrder'?: boolean;
+    /**
+     * Whether deletion is currently allowed.
+     */
+    'canDelete'?: boolean;
+    /**
+     * Whether both reviews passed but quota activation is pending.
+     */
+    'activationPending'?: boolean;
+    /**
+     * Whether supplementation is overdue.
+     */
+    'supplementOverdue'?: boolean;
+    /**
+     * BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.
+     */
+    'activationBlockReason'?: string | null;
+    /**
+     * BANK_COOLING_OFF=cooling-off period; BANK_SUPPLEMENT_EXPIRED=overdue supplementation; null when not blocked.
+     */
+    'tradeBlockReason'?: string | null;
+    /**
+     * none=none; legacy_rollout=historical migration; missing_statement=missing bank statement.
+     */
+    'supplementSource'?: OtcBankListItem.SupplementSource;
+    /**
+     * supplement_expired=rejected for overdue supplementation; otherwise null.
+     */
+    'lifecycleRejectReason'?: OtcBankListItem.LifecycleRejectReason | null;
 
     static discriminator: string | undefined = undefined;
 
@@ -140,9 +280,232 @@ export class OtcBankListItem {
             baseName: 'is_default',
             type: 'number',
         },
+        {
+            name: 'bankId',
+            baseName: 'bank_id',
+            type: 'string',
+        },
+        {
+            name: 'currentBankId',
+            baseName: 'current_bank_id',
+            type: 'string',
+        },
+        {
+            name: 'bankCountryName',
+            baseName: 'bank_country_name',
+            type: 'string',
+        },
+        {
+            name: 'ibanMasked',
+            baseName: 'iban_masked',
+            type: 'string',
+        },
+        {
+            name: 'isSameNameAccount',
+            baseName: 'is_same_name_account',
+            type: 'OtcBankListItem.IsSameNameAccount',
+        },
+        {
+            name: 'isCorporate',
+            baseName: 'is_corporate',
+            type: 'OtcBankListItem.IsCorporate',
+        },
+        {
+            name: 'complianceStatus',
+            baseName: 'compliance_status',
+            type: 'OtcBankListItem.ComplianceStatus',
+        },
+        {
+            name: 'channelStatus',
+            baseName: 'channel_status',
+            type: 'OtcBankListItem.ChannelStatus',
+        },
+        {
+            name: 'channelPendingReason',
+            baseName: 'channel_pending_reason',
+            type: 'OtcBankListItem.ChannelPendingReason',
+        },
+        {
+            name: 'supplementStatus',
+            baseName: 'supplement_status',
+            type: 'OtcBankListItem.SupplementStatus',
+        },
+        {
+            name: 'reviewVersion',
+            baseName: 'review_version',
+            type: 'int64',
+        },
+        {
+            name: 'submissionVersion',
+            baseName: 'submission_version',
+            type: 'number',
+        },
+        {
+            name: 'allowedActions',
+            baseName: 'allowed_actions',
+            type: 'Array<OtcBankListItem.AllowedActions>',
+        },
+        {
+            name: 'bindingReason',
+            baseName: 'binding_reason',
+            type: 'string',
+        },
+        {
+            name: 'withdrawalRelationship',
+            baseName: 'withdrawal_relationship',
+            type: 'string',
+        },
+        {
+            name: 'originalBankId',
+            baseName: 'original_bank_id',
+            type: 'string',
+        },
+        {
+            name: 'activeSupplementBankId',
+            baseName: 'active_supplement_bank_id',
+            type: 'string',
+        },
+        {
+            name: 'replacedByBankId',
+            baseName: 'replaced_by_bank_id',
+            type: 'string',
+        },
+        {
+            name: 'complianceMemo',
+            baseName: 'compliance_memo',
+            type: 'string',
+        },
+        {
+            name: 'channelMemo',
+            baseName: 'channel_memo',
+            type: 'string',
+        },
+        {
+            name: 'rejectReason',
+            baseName: 'reject_reason',
+            type: 'string',
+        },
+        {
+            name: 'supplementRejectReason',
+            baseName: 'supplement_reject_reason',
+            type: 'string',
+        },
+        {
+            name: 'approvedAt',
+            baseName: 'approved_at',
+            type: 'Date',
+        },
+        {
+            name: 'firstApprovedAt',
+            baseName: 'first_approved_at',
+            type: 'Date',
+        },
+        {
+            name: 'coolingOffExpireAt',
+            baseName: 'cooling_off_expire_at',
+            type: 'Date',
+        },
+        {
+            name: 'deadlineAt',
+            baseName: 'deadline_at',
+            type: 'Date',
+        },
+        {
+            name: 'coolingOffRemainingSeconds',
+            baseName: 'cooling_off_remaining_seconds',
+            type: 'number',
+        },
+        {
+            name: 'canOrder',
+            baseName: 'can_order',
+            type: 'boolean',
+        },
+        {
+            name: 'canDelete',
+            baseName: 'can_delete',
+            type: 'boolean',
+        },
+        {
+            name: 'activationPending',
+            baseName: 'activation_pending',
+            type: 'boolean',
+        },
+        {
+            name: 'supplementOverdue',
+            baseName: 'supplement_overdue',
+            type: 'boolean',
+        },
+        {
+            name: 'activationBlockReason',
+            baseName: 'activation_block_reason',
+            type: 'string',
+        },
+        {
+            name: 'tradeBlockReason',
+            baseName: 'trade_block_reason',
+            type: 'string',
+        },
+        {
+            name: 'supplementSource',
+            baseName: 'supplement_source',
+            type: 'OtcBankListItem.SupplementSource',
+        },
+        {
+            name: 'lifecycleRejectReason',
+            baseName: 'lifecycle_reject_reason',
+            type: 'OtcBankListItem.LifecycleRejectReason',
+        },
     ];
 
     static getAttributeTypeMap() {
         return OtcBankListItem.attributeTypeMap;
+    }
+}
+
+export namespace OtcBankListItem {
+    export enum IsSameNameAccount {
+        NUMBER_0 = <any>0,
+        NUMBER_1 = <any>1,
+    }
+    export enum IsCorporate {
+        NUMBER_0 = <any>0,
+        NUMBER_1 = <any>1,
+    }
+    export enum ComplianceStatus {
+        Pending = <any>'pending',
+        Pass = <any>'pass',
+        Reject = <any>'reject',
+    }
+    export enum ChannelStatus {
+        Pending = <any>'pending',
+        Pass = <any>'pass',
+        Reject = <any>'reject',
+    }
+    export enum ChannelPendingReason {
+        ToAuthenticate = <any>'to_authenticate',
+        Reviewing = <any>'reviewing',
+    }
+    export enum SupplementStatus {
+        None = <any>'none',
+        ToSubmit = <any>'to_submit',
+        Reviewing = <any>'reviewing',
+        Reject = <any>'reject',
+        Pass = <any>'pass',
+    }
+    export enum AllowedActions {
+        Delete = <any>'delete',
+        View = <any>'view',
+        Supplement = <any>'supplement',
+        Resubmit = <any>'resubmit',
+        SetDefault = <any>'set_default',
+        BindNew = <any>'bind_new',
+    }
+    export enum SupplementSource {
+        None = <any>'none',
+        LegacyRollout = <any>'legacy_rollout',
+        MissingStatement = <any>'missing_statement',
+    }
+    export enum LifecycleRejectReason {
+        SupplementExpired = <any>'supplement_expired',
     }
 }

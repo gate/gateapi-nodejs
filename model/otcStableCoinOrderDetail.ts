@@ -85,6 +85,10 @@ export class OtcStableCoinOrderDetail {
      * Order type label. Always Online for online orders.
      */
     'orderTypeText': OtcStableCoinOrderDetail.OrderTypeText;
+    /**
+     * Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.
+     */
+    'merchantOrderId'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -178,6 +182,11 @@ export class OtcStableCoinOrderDetail {
             name: 'orderTypeText',
             baseName: 'order_type_text',
             type: 'OtcStableCoinOrderDetail.OrderTypeText',
+        },
+        {
+            name: 'merchantOrderId',
+            baseName: 'merchant_order_id',
+            type: 'string',
         },
     ];
 

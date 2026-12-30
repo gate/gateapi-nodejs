@@ -101,7 +101,7 @@ export class SymbolDetailItem {
      */
     'commissionRate'?: string;
     /**
-     * Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.
+     * Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.
      */
     'tradeStatus'?: SymbolDetailItem.TradeStatus;
     /**
@@ -364,6 +364,7 @@ export namespace SymbolDetailItem {
         PreMarket = <any>'pre_market',
         Open = <any>'open',
         PostMarket = <any>'post_market',
+        NightMarket = <any>'night_market',
     }
     export enum TradeMode {
         NUMBER_0 = <any>0,

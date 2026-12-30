@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **symbolDesc** | **string** | Symbol description | [optional] [default to undefined]
 **category** | **SymbolListItem.Category** | Symbol category. - CS: Common stock. - ETF: Exchange-traded funds. - ADRC, ADR: Depositary receipts for foreign companies listed in the U.S. - ETV: Exchange-traded products. - PFD: Preferred stock. - ETS: Exchange-traded securities. - ETN: Exchange-traded notes. - FUND: Funds. | [optional] [default to undefined]
 **assetType** | **SymbolListItem.AssetType** | Asset type. - STOCK: Stock. - ETF: Exchange-traded fund. | [optional] [default to undefined]
-**tradeStatus** | **SymbolListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] [default to undefined]
+**tradeStatus** | **SymbolListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session. | [optional] [default to undefined]
 **tradeMode** | **SymbolListItem.TradeMode** | Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. | [optional] [default to undefined]
 **orderFillTiming** | **SymbolListItem.OrderFillTiming** | Order fill timing (1&#x3D;immediate, 2&#x3D;after pre-market opens, 3&#x3D;after regular session opens) | [optional] [default to undefined]
 **iconLink** | **string** | Icon URL | [optional] [default to undefined]
@@ -80,6 +80,8 @@ Name | Type | Description | Notes
 * `Open` (value: `'open'`)
 
 * `PostMarket` (value: `'post_market'`)
+
+* `NightMarket` (value: `'night_market'`)
 
 
 ## Enum: SymbolListItem.TradeMode

@@ -31,7 +31,7 @@ export class PositionListItem {
      */
     'fxRate'?: string;
     /**
-     * Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.
+     * Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.
      */
     'tradeStatus'?: PositionListItem.TradeStatus;
     /**
@@ -311,5 +311,6 @@ export namespace PositionListItem {
         PreMarket = <any>'pre_market',
         Open = <any>'open',
         PostMarket = <any>'post_market',
+        NightMarket = <any>'night_market',
     }
 }

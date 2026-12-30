@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **buyPriceProtection** | **string** | Buy price protection rate | [optional] [default to undefined]
 **slippageRate** | **string** | Slippage | [optional] [default to undefined]
 **commissionRate** | **string** | Fee Rate | [optional] [default to undefined]
-**tradeStatus** | **SymbolDetailItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] [default to undefined]
+**tradeStatus** | **SymbolDetailItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session. | [optional] [default to undefined]
 **tradeMode** | **SymbolDetailItem.TradeMode** | Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. | [optional] [default to undefined]
 **orderFillTiming** | **SymbolDetailItem.OrderFillTiming** | Order fill timing (1&#x3D;immediate, 2&#x3D;after pre-market opens, 3&#x3D;after regular session opens) | [optional] [default to undefined]
 **symbolDescs** | [**Array<SymbolDetailItemSymbolDescs>**](SymbolDetailItemSymbolDescs.md) | Multilingual symbol description | [optional] [default to undefined]
@@ -86,6 +86,8 @@ Name | Type | Description | Notes
 * `Open` (value: `'open'`)
 
 * `PostMarket` (value: `'post_market'`)
+
+* `NightMarket` (value: `'night_market'`)
 
 
 ## Enum: SymbolDetailItem.TradeMode

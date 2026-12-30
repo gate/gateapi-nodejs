@@ -9,6 +9,8 @@
  * Do not edit the class manually.
  */
 
+import { OtcStableCoinOrderCreateData } from './otcStableCoinOrderCreateData';
+
 export class OtcStableCoinOrderCreateResponse {
     /**
      * Business code; 0 indicates success
@@ -22,6 +24,7 @@ export class OtcStableCoinOrderCreateResponse {
      * Server Unix timestamp in seconds
      */
     'timestamp': number;
+    'data'?: OtcStableCoinOrderCreateData;
 
     static discriminator: string | undefined = undefined;
 
@@ -40,6 +43,11 @@ export class OtcStableCoinOrderCreateResponse {
             name: 'timestamp',
             baseName: 'timestamp',
             type: 'number',
+        },
+        {
+            name: 'data',
+            baseName: 'data',
+            type: 'OtcStableCoinOrderCreateData',
         },
     ];
 

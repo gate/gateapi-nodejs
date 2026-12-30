@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **tradingSession** | **TradFiSpotOrderRequest.TradingSession** | Trading session. Limit orders support only all, while market orders support only regular. | [default to undefined]
 **timeInForce** | **TradFiSpotOrderRequest.TimeInForce** | Time in force. - day: Day order. | [default to undefined]
 **price** | **string** | Order price, used for limit orders | [optional] [default to undefined]
-**clientOrderId** | **string** | Client-defined order ID | [optional] [default to undefined]
+**clientOrderId** | **string** | Client-defined order ID. Maximum length: 30 characters. | [optional] [default to undefined]
 
 ## Enum: TradFiSpotOrderRequest.Side
 

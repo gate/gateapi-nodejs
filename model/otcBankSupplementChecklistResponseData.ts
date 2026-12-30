@@ -9,14 +9,72 @@
  * Do not edit the class manually.
  */
 
+import { OtcBankAddPermission } from './otcBankAddPermission';
+import { OtcBankAgreement } from './otcBankAgreement';
+import { OtcBankComplianceDetail } from './otcBankComplianceDetail';
+import { OtcBankMaterialReuse } from './otcBankMaterialReuse';
+import { OtcBankMessageParams } from './otcBankMessageParams';
+import { OtcBankQuota } from './otcBankQuota';
+import { OtcBankReadiness } from './otcBankReadiness';
 import { OtcBankSupplementChecklistItem } from './otcBankSupplementChecklistItem';
 
 export class OtcBankSupplementChecklistResponseData {
     /**
-     * `personal` or `enterprise`, matching the supplementary document submission type; `items[].description` describes the submission requirements for each item
+     * personal=individual; enterprise=enterprise.
      */
     'userType': OtcBankSupplementChecklistResponseData.UserType;
     'items': Array<OtcBankSupplementChecklistItem>;
+    'quota'?: OtcBankQuota;
+    /**
+     * 0=non-same-name; 1=same-name; null=no holder-name context.
+     */
+    'isSameNameAccount'?: OtcBankSupplementChecklistResponseData.IsSameNameAccount | null;
+    /**
+     * Current material-rule version. A fallback version does not establish submission readiness.
+     */
+    'materialRuleVersion'?: string | null;
+    /**
+     * Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false.
+     */
+    'skipMaterialPage'?: boolean;
+    'materialReuse'?: OtcBankMaterialReuse;
+    'agreement'?: OtcBankAgreement;
+    'readiness'?: OtcBankReadiness;
+    /**
+     * Pending dependencies. items=[] does not mean that no materials are required.
+     */
+    'pendingDependencies'?: Array<string>;
+    /**
+     * Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.
+     */
+    'kycPendingItems'?: Array<string>;
+    'bank'?: OtcBankComplianceDetail;
+    /**
+     * Business error identifier.
+     */
+    'errorKey'?: string;
+    /**
+     * Translation key.
+     */
+    'messageKey'?: string;
+    'messageParams'?: OtcBankMessageParams;
+    /**
+     * Effective limit.
+     */
+    'limit'?: number;
+    'addBankPermission'?: OtcBankAddPermission;
+    /**
+     * Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+     */
+    'errors'?: { [key: string]: string };
+    /**
+     * Bank ID as a decimal string.
+     */
+    'currentBankId'?: string;
+    /**
+     * material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+     */
+    'supplementType'?: OtcBankSupplementChecklistResponseData.SupplementType;
 
     static discriminator: string | undefined = undefined;
 
@@ -31,6 +89,96 @@ export class OtcBankSupplementChecklistResponseData {
             baseName: 'items',
             type: 'Array<OtcBankSupplementChecklistItem>',
         },
+        {
+            name: 'quota',
+            baseName: 'quota',
+            type: 'OtcBankQuota',
+        },
+        {
+            name: 'isSameNameAccount',
+            baseName: 'is_same_name_account',
+            type: 'OtcBankSupplementChecklistResponseData.IsSameNameAccount',
+        },
+        {
+            name: 'materialRuleVersion',
+            baseName: 'material_rule_version',
+            type: 'string',
+        },
+        {
+            name: 'skipMaterialPage',
+            baseName: 'skip_material_page',
+            type: 'boolean',
+        },
+        {
+            name: 'materialReuse',
+            baseName: 'material_reuse',
+            type: 'OtcBankMaterialReuse',
+        },
+        {
+            name: 'agreement',
+            baseName: 'agreement',
+            type: 'OtcBankAgreement',
+        },
+        {
+            name: 'readiness',
+            baseName: 'readiness',
+            type: 'OtcBankReadiness',
+        },
+        {
+            name: 'pendingDependencies',
+            baseName: 'pending_dependencies',
+            type: 'Array<string>',
+        },
+        {
+            name: 'kycPendingItems',
+            baseName: 'kyc_pending_items',
+            type: 'Array<string>',
+        },
+        {
+            name: 'bank',
+            baseName: 'bank',
+            type: 'OtcBankComplianceDetail',
+        },
+        {
+            name: 'errorKey',
+            baseName: 'error_key',
+            type: 'string',
+        },
+        {
+            name: 'messageKey',
+            baseName: 'message_key',
+            type: 'string',
+        },
+        {
+            name: 'messageParams',
+            baseName: 'message_params',
+            type: 'OtcBankMessageParams',
+        },
+        {
+            name: 'limit',
+            baseName: 'limit',
+            type: 'number',
+        },
+        {
+            name: 'addBankPermission',
+            baseName: 'add_bank_permission',
+            type: 'OtcBankAddPermission',
+        },
+        {
+            name: 'errors',
+            baseName: 'errors',
+            type: '{ [key: string]: string; }',
+        },
+        {
+            name: 'currentBankId',
+            baseName: 'current_bank_id',
+            type: 'string',
+        },
+        {
+            name: 'supplementType',
+            baseName: 'supplement_type',
+            type: 'OtcBankSupplementChecklistResponseData.SupplementType',
+        },
     ];
 
     static getAttributeTypeMap() {
@@ -42,5 +190,13 @@ export namespace OtcBankSupplementChecklistResponseData {
     export enum UserType {
         Personal = <any>'personal',
         Enterprise = <any>'enterprise',
+    }
+    export enum IsSameNameAccount {
+        NUMBER_0 = <any>0,
+        NUMBER_1 = <any>1,
+    }
+    export enum SupplementType {
+        MaterialSupplement = <any>'material_supplement',
+        ComplianceSupplement = <any>'compliance_supplement',
     }
 }

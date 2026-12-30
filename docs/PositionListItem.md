@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **quoteCurrency** | **string** | Quote currency | [optional] [default to undefined]
 **quoteCurrencyPrecision** | **number** | Quote currency precision | [optional] [default to undefined]
 **fxRate** | **string** | Quote currency to USD exchange rate | [optional] [default to undefined]
-**tradeStatus** | **PositionListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] [default to undefined]
+**tradeStatus** | **PositionListItem.TradeStatus** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session. | [optional] [default to undefined]
 **symbolDesc** | **string** | Symbol description | [optional] [default to undefined]
 **positionPnl** | **string** | Position P&amp;L | [optional] [default to undefined]
 **todayPnl** | **string** | Today\&#39;s P&amp;L | [optional] [default to undefined]
@@ -54,5 +54,7 @@ Name | Type | Description | Notes
 * `Open` (value: `'open'`)
 
 * `PostMarket` (value: `'post_market'`)
+
+* `NightMarket` (value: `'night_market'`)
 
 

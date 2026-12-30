@@ -32,4 +32,5 @@ Name | Type | Description | Notes
 **gateReferenceCode** | **string** | Be sure to include the reference code when making the transfer so that your order can be processed promptly. (Mutually exclusive with &#x60;gate_transfer_remark&#x60;.) | [optional] [default to undefined]
 **status** | **string** | Status | [default to undefined]
 **createTime** | **string** | Created time | [default to undefined]
+**merchantOrderId** | **string** | Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted. | [optional] [default to undefined]
 

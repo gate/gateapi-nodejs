@@ -122,6 +122,10 @@ export class OtcOrderDetail {
      * Created time
      */
     'createTime': string;
+    /**
+     * Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.
+     */
+    'merchantOrderId'?: string;
 
     static discriminator: string | undefined = undefined;
 
@@ -264,6 +268,11 @@ export class OtcOrderDetail {
         {
             name: 'createTime',
             baseName: 'create_time',
+            type: 'string',
+        },
+        {
+            name: 'merchantOrderId',
+            baseName: 'merchant_order_id',
             type: 'string',
         },
     ];

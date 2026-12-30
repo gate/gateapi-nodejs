@@ -16,7 +16,7 @@ import { OtcUploadPreUploadPolicyFields } from './otcUploadPreUploadPolicyFields
  */
 export class OtcUploadPreUploadData {
     /**
-     * Base64 temporary object path; pass back **unchanged** on business submit—do not decode
+     * Base64 file path. Pass it unchanged for payment receipts. Decode once for the key in bank_materials and relationship_proof.
      */
     'fileKey': string;
     /**

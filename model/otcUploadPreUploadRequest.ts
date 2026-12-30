@@ -18,7 +18,7 @@ export class OtcUploadPreUploadRequest {
      */
     'contentType': OtcUploadPreUploadRequest.ContentType;
     /**
-     * Business scene, optional, defaults to general; determines temporary path and production directory after relocation
+     * general = payment receipt (default), bank = bank documents, assessment = professional verification, credit = limit increase.
      */
     'scene'?: OtcUploadPreUploadRequest.Scene;
 

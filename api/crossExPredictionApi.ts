@@ -78,7 +78,7 @@ export class CrossExPredictionApi {
             url: localVarPath,
         };
 
-        const authSettings = [];
+        const authSettings = ['apiv4'];
         return this.client.request<Array<CrossexPredictionSymbolInfo>>(
             config,
             'Array<CrossexPredictionSymbolInfo>',
